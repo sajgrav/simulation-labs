@@ -5,10 +5,10 @@ Interactive biology models, creative coding and audio visualisers by [Sarah-Jane
 ## Table of contents
 
 1. [Biochemistry](#biochemistry)
-2. [Miscies](#miscies)
+2. [Notebook](#notebook)
 3. [Audioplayers](#audioplayers)
 
-Download the [project ZIP](https://github.com/sajgrav/simulation-labs/archive/refs/heads/main.zip), extract it and open any HTML file in your browser. Fish Sim runs on an ESP32-S3.
+Download the [project ZIP](https://github.com/sajgrav/simulation-labs/archive/refs/heads/main.zip), extract it and open any HTML file in your browser.
 
 ## Biochemistry
 
@@ -17,9 +17,8 @@ Download the [project ZIP](https://github.com/sajgrav/simulation-labs/archive/re
 
 These models illustrate biological concepts. Their outputs are simulated.
 
-## Miscies
+## Notebook
 
-- [Fish Sim](miscies/fish-sim/fish-sim.ino) — an aquarium simulation for the ESP32-S3. Open the sketch in Arduino IDE and send `f` through the Serial Monitor at 115200 baud to feed the fish.
 - [Notebooks](miscies/notebooks/notes-index.html) — organise notes and links in a browser-based scratchpad. Notes are stored locally in your browser.
 
 ## Audioplayers
