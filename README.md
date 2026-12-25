@@ -1,6 +1,6 @@
 # Simulation Labs
 
-Interactive biology models, creative coding and audio visualisers by [Sarah-Jane Gravina](https://sajgrav.github.io/scientific-portfolio/).
+Interactive biology models, creative coding and audio visualisers at [Simulation Labs](https://sajgrav.github.io/scientific-portfolio/).
 
 ## Table of contents
 
