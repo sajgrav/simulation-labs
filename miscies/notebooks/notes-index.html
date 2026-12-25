@@ -1,0 +1,4354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="petri">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAJGAJ / BENCH CLUB — NOTEBOOK.EXE</title>
+  <meta name="theme-color" content="#161c0b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NOTEBOOK.EXE">
+  <link rel="icon" id="appFavicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23161c0b'/%3E%3Crect x='5' y='2' width='6' height='2' fill='%23e64ea9'/%3E%3Crect x='6' y='4' width='4' height='3' fill='%23c20c58'/%3E%3Crect x='4' y='7' width='8' height='6' fill='%23d5e876'/%3E%3Crect x='3' y='12' width='10' height='2' fill='%23e64ea9'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23161c0b'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23161c0b'/%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SAJGAJ%20%2F%20BENCH%20CLUB%20%E2%80%94%20NOTEBOOK.EXE%22%2C%22short_name%22%3A%22NOTEBOOK.EXE%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23161c0b%22%2C%22theme_color%22%3A%22%23161c0b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%2520shape-rendering%3D'crispEdges'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520fill%3D'%2523161c0b'%2F%253E%253Crect%2520x%3D'160'%2520y%3D'64'%2520width%3D'192'%2520height%3D'64'%2520fill%3D'%2523e64ea9'%2F%253E%253Crect%2520x%3D'192'%2520y%3D'128'%2520width%3D'128'%2520height%3D'96'%2520fill%3D'%2523c20c58'%2F%253E%253Crect%2520x%3D'128'%2520y%3D'224'%2520width%3D'256'%2520height%3D'192'%2520fill%3D'%2523d5e876'%2F%253E%253Crect%2520x%3D'96'%2520y%3D'384'%2520width%3D'320'%2520height%3D'64'%2520fill%3D'%2523e64ea9'%2F%253E%253Crect%2520x%3D'192'%2520y%3D'288'%2520width%3D'32'%2520height%3D'32'%2520fill%3D'%2523161c0b'%2F%253E%253Crect%2520x%3D'288'%2520y%3D'288'%2520width%3D'32'%2520height%3D'32'%2520fill%3D'%2523161c0b'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <style>
+    /* =========================================================
+       SAJGAJ / mwa x — 5 EXACT PIXEL PALETTES
+       ========================================================= */
+    :root {
+      --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --editor-size: 14.5px;
+      --grid-color: rgba(213, 232, 118, 0.08);
+      --scanline-color: rgba(0, 0, 0, 0.14);
+      --shadow-offset: 6px;
+    }
+    /* 1. Petri Pop — LAB BENCH */
+    html[data-theme="petri"] {
+      --bg-desktop: #0e1207;
+      --desktop-dot: rgba(94, 107, 33, 0.35);
+      --bg-win: #161c0b;
+      --bg-panel: #1c240e;
+      --bg-elevated: #232d12;
+      --bg-editor: #161c0b;
+      --ink: #d5e876;
+      --ink-muted: #a6b956;
+      --ink-dim: #5e6b21;
+      --accent: #e64ea9;
+      --accent-2: #c20c58;
+      --accent-ink: #161c0b;
+      --border: #5e6b21;
+      --border-strong: #d5e876;
+      --title-bg: #d5e876;
+      --title-ink: #161c0b;
+      --sel-bg: #e64ea9;
+      --sel-ink: #161c0b;
+      --grid-color: rgba(213, 232, 118, 0.075);
+      --shadow-color: #080b04;
+    }
+    /* 2. Orchid Glitch — TITLE SCREEN */
+    html[data-theme="orchid"] {
+      --bg-desktop: #0e1207;
+      --desktop-dot: rgba(204, 83, 229, 0.25);
+      --bg-win: #161c0b;
+      --bg-panel: #1b2111;
+      --bg-elevated: #242919;
+      --bg-editor: #161c0b;
+      --ink: #d5e876;
+      --ink-muted: #ba82a8;
+      --ink-dim: #8a5e7d;
+      --accent: #cc53e5;
+      --accent-2: #e64ea9;
+      --accent-ink: #161c0b;
+      --border: #cc53e5;
+      --border-strong: #d5e876;
+      --title-bg: #cc53e5;
+      --title-ink: #161c0b;
+      --sel-bg: #e64ea9;
+      --sel-ink: #161c0b;
+      --grid-color: rgba(204, 83, 229, 0.1);
+      --shadow-color: #080b04;
+    }
+    /* 3. Matcha Moss — DAY MODE */
+    html[data-theme="matcha"] {
+      --bg-desktop: #bdd05e;
+      --desktop-dot: rgba(94, 107, 33, 0.28);
+      --bg-win: #d5e876;
+      --bg-panel: #cbdf6b;
+      --bg-elevated: #c1d562;
+      --bg-editor: #dff092;
+      --ink: #161c0b;
+      --ink-muted: #394316;
+      --ink-dim: #5e6b21;
+      --accent: #e64ea9;
+      --accent-2: #738033;
+      --accent-ink: #161c0b;
+      --border: #5e6b21;
+      --border-strong: #161c0b;
+      --title-bg: #161c0b;
+      --title-ink: #d5e876;
+      --sel-bg: #e64ea9;
+      --sel-ink: #161c0b;
+      --grid-color: rgba(22, 28, 11, 0.08);
+      --scanline-color: rgba(22, 28, 11, 0.045);
+      --shadow-color: #5e6b21;
+    }
+    /* 4. Berry Agar — DARK MODE */
+    html[data-theme="berry"] {
+      --bg-desktop: #0e1207;
+      --desktop-dot: rgba(212, 97, 147, 0.22);
+      --bg-win: #161c0b;
+      --bg-panel: #1d1a19;
+      --bg-elevated: #282024;
+      --bg-editor: #161c0b;
+      --ink: #ba82a8;
+      --ink-muted: #d46193;
+      --ink-dim: #8c5273;
+      --accent: #e64ea9;
+      --accent-2: #c20c58;
+      --accent-ink: #161c0b;
+      --border: #c20c58;
+      --border-strong: #d46193;
+      --title-bg: #d46193;
+      --title-ink: #161c0b;
+      --sel-bg: #c20c58;
+      --sel-ink: #d5e876;
+      --grid-color: rgba(186, 130, 168, 0.085);
+      --shadow-color: #080b04;
+    }
+    /* 5. Mauve Meadow — NOTEBOOK */
+    html[data-theme="mauve"] {
+      --bg-desktop: #a36c91;
+      --desktop-dot: rgba(22, 28, 11, 0.16);
+      --bg-win: #ba82a8;
+      --bg-panel: #b0769e;
+      --bg-elevated: #a46a92;
+      --bg-editor: #c897b8;
+      --ink: #161c0b;
+      --ink-muted: #2d2619;
+      --ink-dim: #5e6b21;
+      --accent: #d5e876;
+      --accent-2: #d46193;
+      --accent-ink: #161c0b;
+      --border: #161c0b;
+      --border-strong: #161c0b;
+      --title-bg: #161c0b;
+      --title-ink: #d5e876;
+      --sel-bg: #d5e876;
+      --sel-ink: #161c0b;
+      --grid-color: rgba(22, 28, 11, 0.08);
+      --scanline-color: rgba(22, 28, 11, 0.045);
+      --shadow-color: #161c0b;
+    }
+    /* =========================================================
+       BASE RESET & DESKTOP STAGE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--sel-bg); color: var(--sel-ink); }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-desktop);
+      background-image: radial-gradient(var(--desktop-dot) 1.25px, transparent 1.25px);
+      background-size: 16px 16px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.45;
+      overflow: hidden;
+    }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .app-stage {
+      height: 100%;
+      width: 100%;
+      padding: 12px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    /* =========================================================
+       MAIN RETRO WINDOW
+       ========================================================= */
+    .window {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1400px;
+      height: 100%;
+      background: var(--bg-win);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
+      overflow: hidden;
+    }
+    .scanlines-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        var(--scanline-color) 2px,
+        var(--scanline-color) 3px
+      );
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    body.scanlines-on .scanlines-overlay { opacity: 1; }
+    /* =========================================================
+       TITLE BAR (WITH INLINE EDITABLE BRANDING)
+       ========================================================= */
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 10px;
+      background: var(--title-bg);
+      color: var(--title-ink);
+      border-bottom: 2px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .titlebar-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-input {
+      background: transparent;
+      color: var(--title-ink);
+      border: 1px solid transparent;
+      padding: 2px 5px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-width: 140px;
+      max-width: 100%;
+      flex: 0 1 360px;
+      outline: none;
+    }
+    .brand-input:hover {
+      border-color: currentColor;
+      border-style: dashed;
+    }
+    .brand-input:focus {
+      border-color: currentColor;
+      border-style: solid;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .titlebar-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border: 1px solid currentColor;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .win-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .win-btn {
+      min-width: 22px;
+      height: 20px;
+      padding: 0 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      color: var(--title-ink);
+      border: 1.5px solid var(--title-ink);
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .win-btn:hover {
+      background: var(--title-ink);
+      color: var(--title-bg);
+    }
+    /* =========================================================
+       PALETTE SWITCHER STRIP
+       ========================================================= */
+    .palette-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--bg-panel);
+      border-bottom: 2px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+      flex-shrink: 0;
+    }
+    .palette-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0 4px 0 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      background: var(--bg-win);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.08s ease, border-color 0.1s ease;
+    }
+    .theme-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-pill.active {
+      border-color: var(--border-strong);
+      box-shadow: 2px 2px 0 var(--accent);
+      background: var(--bg-elevated);
+    }
+    .theme-pill.custom-pill {
+      border-style: dashed;
+    }
+    .theme-pill.custom-pill.active {
+      border-style: solid;
+    }
+    .theme-pill-icon { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+    .mini-swatches { display: inline-flex; border: 1px solid var(--border); }
+    .mini-swatches span { width: 7px; height: 16px; display: block; }
+    .custom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .custom-grid { grid-template-columns: 1fr; }
+    }
+    .color-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border);
+    }
+    .color-field-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+    .color-field-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .color-field-hex {
+      font-size: 10px;
+      color: var(--ink-muted);
+      text-transform: lowercase;
+    }
+    .color-field input[type="color"] {
+      width: 34px;
+      height: 26px;
+      padding: 0;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    /* =========================================================
+       TOOLBAR / MENU STRIP
+       ========================================================= */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 6px 8px;
+      background: var(--bg-win);
+      border-bottom: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tb-group { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .tb-sep { width: 1px; height: 20px; background: var(--border); margin: 0 3px; }
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      background: var(--bg-panel);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .tb-btn:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .tb-btn:active { transform: translate(1px, 1px); }
+    .tb-btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--border-strong);
+    }
+    .tb-btn.primary:hover { filter: brightness(1.06); }
+    .tb-btn.is-on {
+      background: var(--accent-2);
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+    html[data-theme="mauve"] .tb-btn.is-on { background: var(--ink); color: var(--accent); }
+    html[data-theme="matcha"] .tb-btn.is-on { background: var(--ink); color: var(--bg-win); }
+    .tb-spacer { flex: 1 1 auto; }
+    /* =========================================================
+       WORKSPACE (SIDEBAR + MODULAR EDITOR)
+       ========================================================= */
+    .workspace {
+      flex: 1 1 auto;
+      display: flex;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 265px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      border-right: 2px solid var(--border);
+      min-height: 0;
+    }
+    body.sidebar-collapsed .sidebar { display: none; }
+    .sidebar-head {
+      padding: 8px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-input {
+      width: 100%;
+      padding: 5px 24px 5px 8px;
+      background: var(--bg-win);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-size: 11.5px;
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--ink-dim); }
+    .search-input:focus { border-color: var(--accent); }
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .search-clear.show { display: inline-flex; }
+    .note-list {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .note-item {
+      position: relative;
+      padding: 7px 8px;
+      background: var(--bg-win);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .note-item:hover { border-color: var(--accent); }
+    .note-item.active {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      box-shadow: 2px 2px 0 var(--accent);
+    }
+    .note-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .note-item-title {
+      font-weight: 800;
+      font-size: 12px;
+      line-height: 1.25;
+      color: var(--ink);
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pin-mark { color: var(--accent); font-size: 11px; flex-shrink: 0; }
+    .note-item-actions {
+      display: inline-flex;
+      gap: 2px;
+      flex-shrink: 0;
+      opacity: 0.72;
+    }
+    .note-item:hover .note-item-actions,
+    .note-item.active .note-item-actions { opacity: 1; }
+    .mini-act {
+      width: 20px;
+      height: 19px;
+      padding: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      font-size: 11px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-act:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--bg-panel);
+    }
+    .mini-act.danger:hover { border-color: var(--accent-2); color: var(--accent); }
+    .mini-act.pinned { color: var(--accent); }
+    .note-item-preview {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .note-item-meta {
+      font-size: 9.5px;
+      color: var(--ink-dim);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      letter-spacing: 0.03em;
+    }
+    .note-empty {
+      padding: 18px 10px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      border: 1.5px dashed var(--border);
+      margin-top: 6px;
+    }
+    .sidebar-foot {
+      padding: 7px 8px;
+      border-top: 1.5px solid var(--border);
+      font-size: 10px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    /* =========================================================
+       MODULAR NOTE EDITOR PANE
+       ========================================================= */
+    .editor-pane {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: var(--bg-editor);
+    }
+    .note-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--bg-win);
+      border-bottom: 1.5px dashed var(--border);
+      flex-shrink: 0;
+    }
+    .note-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+    .note-file-prefix {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .note-title-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: 1.5px solid transparent;
+      padding: 3px 6px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+    }
+    .note-title-input:hover { border-color: var(--border); border-style: dashed; }
+    .note-title-input:focus {
+      border-color: var(--accent);
+      border-style: solid;
+      background: var(--bg-panel);
+    }
+    .add-module-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .add-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-right: 2px;
+    }
+    .editor-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px 36px;
+      background: var(--bg-editor);
+    }
+    body.grid-on .editor-scroll {
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .modules-stack {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* =========================================================
+       MODULE CARD
+       ========================================================= */
+    .module-card {
+      background: var(--bg-win);
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--shadow-color);
+      display: flex;
+      flex-direction: column;
+    }
+    .module-card:focus-within {
+      border-color: var(--border-strong);
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+    .module-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      background: var(--bg-panel);
+      border-bottom: 1.5px solid var(--border);
+    }
+    .module-card.collapsed .module-head {
+      border-bottom: none;
+    }
+    .mod-collapse {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      background: var(--bg-win);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mod-collapse:hover { border-color: var(--accent); }
+    .mod-type-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 2px 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-win);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .mod-type-tag.checklist { color: var(--border-strong); }
+    .mod-type-tag.snippet { color: var(--accent-2); }
+    html[data-theme="matcha"] .mod-type-tag.snippet,
+    html[data-theme="mauve"] .mod-type-tag.snippet { color: var(--ink); background: var(--accent); }
+    .mod-heading-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 2px 5px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+    }
+    .mod-heading-input:hover { border-color: var(--border); border-style: dashed; }
+    .mod-heading-input:focus {
+      border-color: var(--accent);
+      border-style: solid;
+      background: var(--bg-win);
+    }
+    .mod-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .mod-btn {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      background: var(--bg-win);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mod-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--bg-elevated);
+    }
+    .mod-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .mod-btn.danger:hover:not(:disabled) { border-color: var(--accent-2); color: var(--accent); }
+    .module-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .module-card.collapsed .module-body { display: none; }
+    /* Text Module */
+    .mod-textarea {
+      width: 100%;
+      min-height: 76px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: var(--editor-size);
+      line-height: 1.62;
+      padding: 2px 0;
+      tab-size: 2;
+    }
+    .mod-textarea::placeholder { color: var(--ink-dim); }
+    /* Checklist Module */
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .check-box {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      flex-shrink: 0;
+      background: var(--bg-panel);
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+    }
+    .check-box::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      transform: scale(0);
+      transition: transform 0.08s ease;
+    }
+    .check-box:checked::before { transform: scale(1); }
+    .check-text-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 2px 5px;
+      font-size: var(--editor-size);
+      color: var(--ink);
+      outline: none;
+    }
+    .check-text-input:hover { border-color: var(--border); border-style: dashed; }
+    .check-text-input:focus { border-color: var(--accent); border-style: solid; background: var(--bg-panel); }
+    .check-row.done .check-text-input {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+      opacity: 0.78;
+    }
+    .check-del {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-dim);
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .check-del:hover { color: var(--accent); border-color: var(--accent-2); }
+    .check-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .check-progress {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+    /* Quick Link / Snippet Module */
+    .snippet-url-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .snippet-url-input {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 5px 8px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-size: 12px;
+      outline: none;
+    }
+    .snippet-url-input:focus { border-color: var(--accent); }
+    .snippet-url-input::placeholder { color: var(--ink-dim); }
+    .snippet-code {
+      width: 100%;
+      min-height: 68px;
+      padding: 9px 11px;
+      background: var(--bg-panel);
+      border: 1.5px dashed var(--border);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: calc(var(--editor-size) - 1px);
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      tab-size: 2;
+    }
+    .snippet-code:focus { border-style: solid; border-color: var(--accent); }
+    .snippet-code::placeholder { color: var(--ink-dim); }
+    .snippet-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    /* Bottom Add Block Dock */
+    .bottom-add-dock {
+      max-width: 920px;
+      margin: 14px auto 0;
+      padding: 9px 12px;
+      border: 1.5px dashed var(--border);
+      background: var(--bg-panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-panel); border-left: 1px solid var(--border); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border: 2px solid var(--bg-panel); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    /* =========================================================
+       STATUS BAR
+       ========================================================= */
+    .statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding: 5px 10px;
+      background: var(--bg-panel);
+      border-top: 2px solid var(--border-strong);
+      font-size: 11px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .status-group { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .status-cell { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .status-dot { width: 8px; height: 8px; background: var(--accent); display: inline-block; }
+    .status-dot.saved { background: var(--border-strong); }
+    .status-strong { color: var(--ink); font-weight: 700; }
+    /* =========================================================
+       TOAST
+       ========================================================= */
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 48px;
+      z-index: 950;
+      padding: 8px 12px;
+      background: var(--title-bg);
+      color: var(--title-ink);
+      border: 2px solid var(--border-strong);
+      box-shadow: 4px 4px 0 var(--shadow-color);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transform: translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    /* =========================================================
+       MODALS
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 960;
+      background: rgba(14, 18, 7, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-win);
+      border: 2px solid var(--border-strong);
+      box-shadow: 6px 6px 0 var(--shadow-color);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: var(--title-bg);
+      color: var(--title-ink);
+      border-bottom: 2px solid var(--border-strong);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .modal-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 12.5px; }
+    .modal-input {
+      width: 100%;
+      padding: 7px 9px;
+      background: var(--bg-panel);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+    .modal-input:focus { border-color: var(--accent); }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1.5px solid var(--border);
+      background: var(--bg-panel);
+      flex-wrap: wrap;
+    }
+    .swatch-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-panel);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .swatch-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .swatch-card-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 12.5px; }
+    .swatch-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .swatch-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-win);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-size: 10px;
+      text-align: center;
+    }
+    .swatch-chip:hover { border-color: var(--accent); }
+    .swatch-color { height: 28px; width: 100%; display: block; }
+    .swatch-hex { padding: 3px 2px; color: var(--ink); font-weight: 700; }
+    .kbd-grid { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; font-size: 12px; }
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .pwa-box {
+      border: 1.5px dashed var(--border);
+      background: var(--bg-panel);
+      padding: 11px 14px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .pwa-box strong { color: var(--ink); }
+    .pwa-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      list-style: square;
+    }
+    .pwa-list li::marker {
+      color: var(--accent);
+    }
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 40;
+    }
+    @media (max-width: 780px) {
+      .app-stage { padding: 4px; }
+      .window { box-shadow: none; }
+      .titlebar-badge { display: none; }
+      .brand-input { flex: 1 1 auto; font-size: 11px; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        width: min(290px, 86vw);
+        box-shadow: 6px 0 0 rgba(0, 0, 0, 0.35);
+      }
+      body.sidebar-collapsed .sidebar { display: none; }
+      body.mobile-drawer-open .sidebar { display: flex; }
+      body.mobile-drawer-open .mobile-backdrop { display: block; }
+      .editor-scroll { padding: 10px 10px 28px; }
+      .tb-sep { display: none; }
+      .swatch-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    /* =========================================================
+       PRINT STYLESHEET
+       ========================================================= */
+    .print-mirror { display: none; }
+    @media print {
+      @page { margin: 16mm; }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #161c0b !important;
+      }
+      .app-stage { padding: 0 !important; display: block !important; }
+      .window { border: none !important; box-shadow: none !important; max-width: none !important; height: auto !important; background: #fff !important; }
+      .titlebar, .palette-strip, .toolbar, .sidebar, .statusbar, .scanlines-overlay,
+      .toast, .modal-backdrop, .mobile-backdrop, .note-file-prefix,
+      .add-module-bar, .bottom-add-dock, .modules-stack { display: none !important; }
+      .note-header { background: #fff !important; border-bottom: 2px solid #161c0b !important; padding: 0 0 8px 0 !important; margin-bottom: 12px !important; }
+      .note-title-input { color: #161c0b !important; font-size: 20px !important; padding: 0 !important; }
+      .editor-scroll { background: #fff !important; padding: 0 !important; overflow: visible !important; }
+      .print-mirror {
+        display: block !important;
+        white-space: pre-wrap;
+        font-family: var(--font-mono);
+        font-size: 11pt;
+        line-height: 1.55;
+        color: #161c0b;
+      }
+    }
+    /* =========================================================
+       PIXEL STICKER PAD & CANVAS LAYER
+       ========================================================= */
+    .editor-canvas-wrap {
+      position: relative;
+      min-height: 100%;
+      width: 100%;
+    }
+    .sticker-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: visible;
+    }
+    body.stickers-hidden .sticker-layer {
+      display: none !important;
+    }
+    .placed-sticker {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: auto;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transform-origin: center center;
+      padding: 4px;
+      border: 1.5px dashed transparent;
+      transition: border-color 0.08s ease;
+    }
+    .placed-sticker:active {
+      cursor: grabbing;
+    }
+    .placed-sticker:hover {
+      border-color: var(--accent);
+    }
+    .placed-sticker.selected {
+      border-color: var(--border-strong);
+      background: rgba(213, 232, 118, 0.08);
+    }
+    body.stickers-locked .placed-sticker {
+      pointer-events: none !important;
+      border-color: transparent !important;
+      background: transparent !important;
+    }
+    .placed-sticker svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(2px 2px 0 rgba(22, 28, 11, 0.55));
+      pointer-events: none;
+    }
+    .sticker-hud {
+      position: fixed;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 5px;
+      background: var(--title-bg);
+      color: var(--title-ink);
+      border: 2px solid var(--border-strong);
+      box-shadow: 3px 3px 0 var(--shadow-color);
+      font-size: 11px;
+    }
+    .sticker-hud.show {
+      display: inline-flex;
+    }
+    .sticker-hud button {
+      min-width: 22px;
+      height: 21px;
+      padding: 0 5px;
+      background: var(--bg-win);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .sticker-hud button:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    /* Sticker Pad Drawer */
+    .sticker-pad {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 278px;
+      max-width: calc(100% - 24px);
+      max-height: calc(100% - 24px);
+      z-index: 40;
+      background: var(--bg-win);
+      border: 2px solid var(--border-strong);
+      box-shadow: 5px 5px 0 var(--shadow-color);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sticker-pad.open {
+      display: flex;
+    }
+    .sticker-pad-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      background: var(--title-bg);
+      color: var(--title-ink);
+      border-bottom: 2px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+    .sticker-pad-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--bg-panel);
+      border-bottom: 1.5px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .sticker-pad-hint {
+      padding: 5px 8px 0;
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px;
+      overflow-y: auto;
+    }
+    .sticker-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px 6px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      cursor: grab;
+      transition: transform 0.08s ease, border-color 0.1s ease;
+    }
+    .sticker-tile:hover {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+      transform: translateY(-1px);
+    }
+    .sticker-tile:active {
+      cursor: grabbing;
+    }
+    .sticker-tile svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+      filter: drop-shadow(1.5px 1.5px 0 rgba(22, 28, 11, 0.5));
+      pointer-events: none;
+    }
+    .sticker-tile-name {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: center;
+      color: var(--ink-muted);
+      line-height: 1.1;
+      pointer-events: none;
+    }
+    .sticker-pad-foot {
+      padding: 6px 8px;
+      border-top: 1.5px solid var(--border);
+      background: var(--bg-panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+    @media print {
+      .sticker-pad, .sticker-hud { display: none !important; }
+    }
+    /* =========================================================
+       RIGHT-HAND PERSISTENT SCRATCHPAD PANEL & RESIZER
+       ========================================================= */
+    .right-resizer {
+      width: 6px;
+      flex-shrink: 0;
+      cursor: col-resize;
+      background: var(--bg-panel);
+      border-left: 1.5px solid var(--border);
+      border-right: 1px solid var(--border);
+      position: relative;
+      z-index: 10;
+      touch-action: none;
+    }
+    .right-resizer:hover,
+    body.resizing-right .right-resizer {
+      background: var(--accent);
+    }
+    body.right-collapsed .right-resizer,
+    body.right-collapsed .right-panel {
+      display: none;
+    }
+    .right-panel {
+      width: 360px;
+      min-width: 240px;
+      max-width: 620px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-win);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .right-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--bg-panel);
+      border-bottom: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+    .right-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 2px 5px;
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      background: var(--bg-win);
+      flex-shrink: 0;
+    }
+    .right-title-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 2px 5px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      outline: none;
+    }
+    .right-title-input:hover {
+      border-color: var(--border);
+      border-style: dashed;
+    }
+    .right-title-input:focus {
+      border-color: var(--accent);
+      border-style: solid;
+      background: var(--bg-win);
+    }
+    .right-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 5px 8px;
+      background: var(--bg-win);
+      border-bottom: 1.5px dashed var(--border);
+      flex-shrink: 0;
+    }
+    .right-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-editor);
+      overflow: hidden;
+    }
+    body.grid-on .right-body {
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .right-textarea {
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: var(--editor-size);
+      line-height: 1.65;
+      padding: 12px 14px 24px;
+      tab-size: 2;
+      overflow-y: auto;
+    }
+    .right-textarea::placeholder {
+      color: var(--ink-dim);
+    }
+    .right-checklist-wrap {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 10px 12px 20px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .right-panel[data-mode="checklist"] .right-textarea {
+      display: none;
+    }
+    .right-panel[data-mode="checklist"] .right-checklist-wrap {
+      display: flex;
+    }
+    .right-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      background: var(--bg-panel);
+      border-top: 1.5px solid var(--border);
+      font-size: 10px;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    body.resizing-right {
+      cursor: col-resize !important;
+      user-select: none !important;
+    }
+    @media (max-width: 1020px) {
+      .right-resizer {
+        display: none !important;
+      }
+      .right-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 52;
+        width: min(360px, 90vw) !important;
+        border-left: 2px solid var(--border-strong);
+        box-shadow: -6px 0 0 rgba(0, 0, 0, 0.35);
+      }
+      body.right-collapsed .right-panel {
+        display: none;
+      }
+      body.right-drawer-open .right-panel {
+        display: flex;
+      }
+      body.right-drawer-open .mobile-backdrop {
+        display: block;
+      }
+    }
+    @media print {
+      .right-resizer, .right-panel { display: none !important; }
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body class="grid-on">
+  <div class="scanlines-overlay" aria-hidden="true"></div>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <div class="app-stage">
+    <main class="window" role="application" aria-label="SAJGAJ / Bench Club Notebook">
+      <!-- TITLE BAR -->
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <span id="titleIconSlot" class="titlebar-icon" aria-hidden="true"></span>
+          <input
+            type="text"
+            id="brandInput"
+            class="brand-input"
+            value="SAJGAJ / BENCH CLUB — NOTEBOOK.EXE"
+            title="Click to edit window branding"
+            aria-label="Editable window header branding"
+            spellcheck="false"
+          >
+          <span class="titlebar-badge" id="titleModeBadge">LAB BENCH</span>
+        </div>
+        <div class="win-controls">
+          <button type="button" class="win-btn" id="btnToggleSidebar" title="Toggle Notes Sidebar" aria-label="Toggle notes sidebar">◧</button>
+          <button type="button" class="win-btn" id="btnToggleRightPanel" title="Toggle Persistent Scratchpad Panel" aria-label="Toggle right scratchpad panel">◨</button>
+          <button type="button" class="win-btn" id="btnOpenInstall" title="Desktop App / PWA Files" aria-label="Desktop app setup">⬇ App</button>
+          <button type="button" class="win-btn" id="btnOpenPalettes" title="View Pixel Palettes & Hex Codes" aria-label="View pixel palettes">◈</button>
+          <button type="button" class="win-btn" id="btnOpenHelp" title="Shortcuts & Bench Club Info" aria-label="Help and shortcuts">?</button>
+        </div>
+      </header>
+      <!-- LIVE 5-PALETTE SWITCHER -->
+      <section class="palette-strip" aria-label="Pixel palette theme switcher">
+        <span class="palette-label">Palettes:</span>
+        <div id="paletteStripButtons" style="display:inline-flex;gap:6px;align-items:center;"></div>
+      </section>
+      <!-- RETRO TOOLBAR -->
+      <nav class="toolbar" aria-label="Notebook actions">
+        <div class="tb-group">
+          <button type="button" class="tb-btn primary" id="btnNewNote" title="New Note (Ctrl/Cmd+N)">+ New</button>
+          <button type="button" class="tb-btn" id="btnPinCurrent" title="Pin or unpin current note">★ Pin</button>
+          <button type="button" class="tb-btn" id="btnCopyNote" title="Copy current note text">Copy</button>
+        </div>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <div class="tb-group">
+          <button type="button" class="tb-btn" id="btnDownloadTxt" title="Download current note as .txt">.TXT</button>
+          <button type="button" class="tb-btn" id="btnDownloadMd" title="Download current note as .md">.MD</button>
+          <button type="button" class="tb-btn" id="btnPrint" title="Print current note">Print</button>
+        </div>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <div class="tb-group">
+          <button type="button" class="tb-btn" id="btnExportJson" title="Export all notes as JSON backup">Export JSON</button>
+          <button type="button" class="tb-btn" id="btnImportJson" title="Import JSON backup">Import JSON</button>
+          <button type="button" class="tb-btn" id="clearNotebook">Clear all notes</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="sr-only" aria-label="Import JSON backup file">
+        </div>
+        <span class="tb-spacer" aria-hidden="true"></span>
+        <div class="tb-group">
+          <button type="button" class="tb-btn" id="btnToggleStickerPad" title="Open Pixel Sticker Pad">✦ Stickers <span id="stickerBtnCount" style="opacity:0.8;"></span></button>
+          <button type="button" class="tb-btn" id="btnFontSize" title="Cycle editor font size">A: M</button>
+          <button type="button" class="tb-btn is-on" id="btnToggleGrid" title="Toggle subtle paper grid">Grid</button>
+          <button type="button" class="tb-btn" id="btnToggleScanlines" title="Toggle subtle CRT scanlines">CRT</button>
+        </div>
+      </nav>
+      <!-- WORKSPACE -->
+      <div class="workspace">
+        <!-- MULTI-NOTE SIDEBAR -->
+        <aside class="sidebar" id="sidebar" aria-label="Notes list">
+          <div class="sidebar-head">
+            <div class="sidebar-title-row">
+              <span>NOTES.DIR</span>
+              <span id="noteCountLabel">1 ITEM</span>
+            </div>
+            <div class="search-wrap">
+              <input type="search" id="searchInput" class="search-input" placeholder="Search notes..." aria-label="Search notes">
+              <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">×</button>
+            </div>
+          </div>
+          <div class="note-list" id="noteList" role="listbox" aria-label="Saved notes"></div>
+          <div class="sidebar-foot">
+            <span>LOCAL STORAGE</span>
+            <span id="storageBadge">OFFLINE READY</span>
+          </div>
+        </aside>
+        <!-- MODULAR EDITOR -->
+        <section class="editor-pane" aria-label="Modular note editor">
+          <div class="note-header">
+            <div class="note-title-wrap">
+              <span class="note-file-prefix">FILE://</span>
+              <input
+                type="text"
+                id="noteTitleInput"
+                class="note-title-input"
+                placeholder="Untitled Note"
+                title="Click to edit note title"
+                aria-label="Note title"
+                spellcheck="false"
+              >
+            </div>
+            <div class="add-module-bar" aria-label="Add a new block">
+              <span class="add-label">+ Block:</span>
+              <button type="button" class="tb-btn" data-add-module="text">+ Text</button>
+              <button type="button" class="tb-btn" data-add-module="checklist">+ Checklist</button>
+              <button type="button" class="tb-btn" data-add-module="snippet">+ Link / Snippet</button>
+            </div>
+          </div>
+          <div class="editor-scroll" id="editorScroll">
+            <div class="editor-canvas-wrap" id="editorCanvasWrap">
+              <div class="modules-stack" id="modulesStack"></div>
+              <div class="bottom-add-dock">
+                <span class="add-label" style="margin:0;">Append another module:</span>
+                <div style="display:inline-flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="tb-btn" data-add-module="text">+ Text Block</button>
+                  <button type="button" class="tb-btn" data-add-module="checklist">+ Checklist</button>
+                  <button type="button" class="tb-btn" data-add-module="snippet">+ Link / Snippet</button>
+                </div>
+              </div>
+              <div class="sticker-layer" id="stickerLayer" aria-label="Placed stickers"></div>
+            </div>
+            <div id="printMirror" class="print-mirror" aria-hidden="true"></div>
+          </div>
+          <!-- FLOATING STICKER PAD DRAWER -->
+          <aside class="sticker-pad" id="stickerPad" aria-label="Pixel Sticker Pad">
+            <div class="sticker-pad-head">
+              <span>✦ STICKER PAD · 30</span>
+              <button type="button" class="win-btn" id="btnCloseStickerPad" aria-label="Close Sticker Pad">×</button>
+            </div>
+            <div class="sticker-pad-controls">
+              <button type="button" class="tb-btn" id="btnLockStickers" title="Lock stickers so clicks pass through to text">🔓 Unlocked</button>
+              <button type="button" class="tb-btn is-on" id="btnHideStickers" title="Show or hide stickers">Visible</button>
+            </div>
+            <div class="sticker-pad-hint">Click to drop on note, or drag straight onto your canvas. Click any placed sticker to resize, tilt, flip, or delete.</div>
+            <div class="sticker-grid" id="stickerGrid"></div>
+            <div class="sticker-pad-foot">
+              <span id="stickerPadCount">0 ON NOTE</span>
+              <button type="button" class="tb-btn" id="btnClearStickers" style="padding:2px 6px;font-size:10px;">Clear stickers</button>
+            </div>
+          </aside>
+        </section>
+        <!-- DRAGGABLE DIVIDER -->
+        <div class="right-resizer" id="rightResizer" role="separator" aria-orientation="vertical" aria-label="Resize scratchpad panel" title="Drag to resize scratchpad"></div>
+        <!-- PERSISTENT RIGHT-HAND SCRATCHPAD PANEL -->
+        <aside class="right-panel" id="rightPanel" data-mode="text" aria-label="Persistent Scratchpad">
+          <header class="right-head">
+            <span class="right-badge">PINNED</span>
+            <input
+              type="text"
+              id="rightTitleInput"
+              class="right-title-input"
+              value="SCRATCHPAD"
+              placeholder="SCRATCHPAD"
+              title="Click to edit scratchpad heading"
+              aria-label="Scratchpad heading"
+              spellcheck="false"
+            >
+            <button type="button" class="mod-btn" id="btnCollapseRight" title="Collapse scratchpad panel" aria-label="Collapse scratchpad">»</button>
+          </header>
+          <div class="right-toolbar">
+            <div style="display:inline-flex;gap:3px;">
+              <button type="button" class="tb-btn is-on" id="btnRightModeText" style="padding:3px 7px;font-size:10.5px;">Text</button>
+              <button type="button" class="tb-btn" id="btnRightModeCheck" style="padding:3px 7px;font-size:10.5px;">Tasks</button>
+            </div>
+            <div style="display:inline-flex;gap:3px;">
+              <button type="button" class="tb-btn" id="btnRightCopy" style="padding:3px 7px;font-size:10.5px;" title="Copy scratchpad">Copy</button>
+              <button type="button" class="tb-btn" id="btnRightClear" style="padding:3px 7px;font-size:10.5px;" title="Clear scratchpad">Clear</button>
+            </div>
+          </div>
+          <div class="right-body">
+            <textarea
+              id="rightTextarea"
+              class="right-textarea"
+              placeholder="Persistent desk scratchpad — stays open while you switch notes...&#10;&#10;Jot phone numbers, links, brainwaves, or drafts here."
+              aria-label="Persistent scratchpad text"
+            ></textarea>
+            <div class="right-checklist-wrap" id="rightChecklistWrap">
+              <div class="checklist-items" id="rightChecklistItems"></div>
+              <div class="check-footer">
+                <button type="button" class="tb-btn" id="btnRightAddTask" style="padding:3px 7px;font-size:10.5px;">+ Add task</button>
+                <span class="check-progress" id="rightTaskProgress">0/0 DONE</span>
+              </div>
+            </div>
+          </div>
+          <footer class="right-foot">
+            <span id="rightStats">0 WORDS · 0 CHARS</span>
+            <span>PERSISTS ACROSS NOTES</span>
+          </footer>
+        </aside>
+      </div>
+      <!-- STATUS BAR -->
+      <footer class="statusbar" aria-live="polite">
+        <div class="status-group">
+          <span class="status-cell">
+            <span class="status-dot saved" id="saveDot"></span>
+            <span class="status-strong" id="saveStatus">SAVED</span>
+          </span>
+          <span class="status-cell" id="moduleCount">0 BLOCKS</span>
+          <span class="status-cell" id="wordCount">0 WORDS</span>
+          <span class="status-cell" id="charCount">0 CHARS</span>
+        </div>
+        <div class="status-group">
+          <span class="status-cell">THEME: <span class="status-strong" id="statusThemeName">Petri Pop</span></span>
+          <span class="status-cell">ENCODING: UTF-8</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <!-- SELECTED STICKER MINI TOOLBAR -->
+  <div class="sticker-hud" id="stickerHud" role="toolbar" aria-label="Selected sticker controls">
+    <button type="button" id="stHudSize" title="Cycle size (S/M/L/XL)">M</button>
+    <button type="button" id="stHudRotL" title="Tilt left">↺</button>
+    <button type="button" id="stHudRotR" title="Tilt right">↻</button>
+    <button type="button" id="stHudFlip" title="Flip horizontally">⇄</button>
+    <button type="button" id="stHudFront" title="Bring forward">↑</button>
+    <button type="button" id="stHudDel" title="Delete sticker">×</button>
+  </div>
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- DELETE NOTE MODAL -->
+  <dialog id="clearDialog" aria-labelledby="clearTitle" style="padding:0;margin:auto;border:0;background:transparent;color:var(--ink);max-width:94vw">
+    <div class="modal" style="width:min(410px,92vw)">
+      <div class="modal-head" id="clearTitle">CLEAR ALL NOTES?</div>
+      <div class="modal-body"><p id="clearSummary"></p><p>Your scratchpad and settings will stay. This can’t be undone.</p>
+        <button type="button" class="tb-btn" id="backupFirst">Download backup</button>
+      </div>
+      <div class="modal-actions" style="flex-wrap:wrap">
+        <button class="tb-btn" id="cancelClear" autofocus>Cancel</button>
+        <button class="tb-btn primary" id="confirmClear">Clear all notes</button>
+      </div>
+    </div>
+  </dialog>
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-head">
+        <span id="deleteModalTitle">CONFIRM DELETE</span>
+        <button type="button" class="win-btn" data-close-modal="deleteModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;">Delete <strong id="deleteTargetName">this note</strong>? This removes it from your browser's local storage.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="tb-btn" data-close-modal="deleteModal">Cancel</button>
+        <button type="button" class="tb-btn primary" id="btnConfirmDelete">Delete Note</button>
+      </div>
+    </div>
+  </div>
+  <!-- RENAME NOTE MODAL -->
+  <div class="modal-backdrop" id="renameModal" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-head">
+        <span id="renameModalTitle">RENAME NOTE</span>
+        <button type="button" class="win-btn" data-close-modal="renameModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <label for="renameInput" style="font-size:11px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">New Note Title</label>
+        <input type="text" id="renameInput" class="modal-input" placeholder="Note title">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="tb-btn" data-close-modal="renameModal">Cancel</button>
+        <button type="button" class="tb-btn primary" id="btnConfirmRename">Save Name</button>
+      </div>
+    </div>
+  </div>
+  <!-- IMPORT JSON MODAL -->
+  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-head">
+        <span id="importModalTitle">IMPORT JSON BACKUP</span>
+        <button type="button" class="win-btn" data-close-modal="importModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;" id="importSummaryText">Found notes ready to import.</p>
+        <p style="margin:0;color:var(--ink-muted);font-size:11.5px;">Choose <strong>Merge</strong> to keep your current notes alongside the backup, or <strong>Replace</strong> to swap in the backup completely.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="tb-btn" data-close-modal="importModal">Cancel</button>
+        <button type="button" class="tb-btn" id="btnImportReplace">Replace All</button>
+        <button type="button" class="tb-btn primary" id="btnImportMerge">Merge Notes</button>
+      </div>
+    </div>
+  </div>
+  <!-- INSTALL DESKTOP APP / PWA MODAL -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-head">
+        <span id="installModalTitle">INSTALL AS DESKTOP APP (PWA)</span>
+        <button type="button" class="win-btn" data-close-modal="installModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="pwa-box">
+          <ul class="pwa-list">
+            <li><strong>Open it anywhere:</strong> Just double-click <code>index.html</code> to start writing straight away, no setup needed.</li>
+            <li><strong>Keep your notes safe:</strong> Everything auto-saves privately on your own computer in your browser (use <strong>Export JSON</strong> to back them up or move devices).</li>
+            <li><strong>Use it like a real app (optional):</strong> If you're visiting the GitHub Pages link in Chrome or Edge, click the <strong>Install</strong> icon in the address bar to pin it to your dock or taskbar in its own window.</li>
+            <li><strong>Offline bonus files (optional):</strong> Download <code>manifest.json</code> and <code>sw.js</code> below and upload them beside <code>index.html</code> in your GitHub repo so the app still opens smoothly even without Wi-Fi.</li>
+          </ul>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="tb-btn primary" id="btnDownloadManifest">Download manifest.json</button>
+          <button type="button" class="tb-btn" id="btnDownloadSw">Download sw.js</button>
+          <button type="button" class="tb-btn" id="btnTriggerInstall" style="display:none;">Install Window Now</button>
+        </div>
+        <div id="pwaStatusNote" style="font-size:11px;color:var(--ink-muted);"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="tb-btn primary" data-close-modal="installModal">Close</button>
+      </div>
+    </div>
+  </div>
+  <!-- PALETTES REFERENCE MODAL -->
+  <div class="modal-backdrop" id="palettesModal" role="dialog" aria-modal="true" aria-labelledby="palettesModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="palettesModalTitle">PIXEL PALETTES — 05 SETS / 09 COLOURS</span>
+        <button type="button" class="win-btn" data-close-modal="palettesModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;color:var(--ink-muted);font-size:11.5px;">Click any swatch to copy its hex code. Click <strong>Use</strong> to switch your notebook theme immediately.</p>
+        <div id="paletteReferenceList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="tb-btn primary" data-close-modal="palettesModal">Close</button>
+      </div>
+    </div>
+  </div>
+  <!-- CUSTOM THEME EDITOR MODAL -->
+  <div class="modal-backdrop" id="customThemeModal" role="dialog" aria-modal="true" aria-labelledby="customThemeModalTitle">
+    <div class="modal" style="max-width: 460px;">
+      <div class="modal-head">
+        <span id="customThemeModalTitle">CUSTOM THEME EDITOR</span>
+        <button type="button" class="win-btn" data-close-modal="customThemeModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;color:var(--ink-muted);font-size:11.5px;">Tweak your personal 6th palette live. The 5 preset palettes stay untouched and your custom colours auto-save locally.</p>
+        <div class="custom-grid" id="customColorGrid"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="tb-btn" id="btnResetCustomTheme">Reset Custom</button>
+        <button type="button" class="tb-btn primary" data-close-modal="customThemeModal">Done</button>
+      </div>
+    </div>
+  </div>
+  <!-- CLEAR SCRATCHPAD MODAL -->
+  <div class="modal-backdrop" id="clearPadModal" role="dialog" aria-modal="true" aria-labelledby="clearPadModalTitle">
+    <div class="modal" style="max-width: 390px;">
+      <div class="modal-head">
+        <span id="clearPadModalTitle">CLEAR SCRATCHPAD</span>
+        <button type="button" class="win-btn" data-close-modal="clearPadModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;">Clear all content inside <strong id="clearPadName">SCRATCHPAD</strong>? Your regular notes and stickers won't be affected.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="tb-btn" data-close-modal="clearPadModal">Cancel</button>
+        <button type="button" class="tb-btn primary" id="btnConfirmClearPad">Clear Scratchpad</button>
+      </div>
+    </div>
+  </div>
+  <!-- HELP & SHORTCUTS MODAL -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal" style="max-width: 480px;">
+      <div class="modal-head">
+        <span id="helpModalTitle">BENCH CLUB — SHORTCUTS &amp; INFO</span>
+        <button type="button" class="win-btn" data-close-modal="helpModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="kbd-grid">
+          <kbd>Ctrl/Cmd + N</kbd><span>Create a new note</span>
+          <kbd>Ctrl/Cmd + S</kbd><span>Force save &amp; show confirmation</span>
+          <kbd>Ctrl/Cmd + K</kbd><span>Focus the note search box</span>
+          <kbd>Tab</kbd><span>Insert 2 spaces in Text/Snippet blocks</span>
+          <kbd>Enter</kbd><span>Add next item in a Checklist block</span>
+          <kbd>Esc</kbd><span>Close any open dialog</span>
+        </div>
+        <div style="border-top:1.5px dashed var(--border);padding-top:10px;font-size:11.5px;color:var(--ink-muted);">
+          <strong style="color:var(--ink);">Editable everywhere:</strong> Click the title bar text to customize your window branding, click any note title to rename it, and click any module heading to rewrite it inline. Everything auto-saves locally in <code>localStorage</code>.
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="tb-btn primary" data-close-modal="helpModal">Got It</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+      /* =========================================================
+         EXACT 5 PIXEL PALETTES & PIXEL-ART SVG ICONS
+         ========================================================= */
+      const PALETTES = [
+        {
+          id: 'petri',
+          name: 'Petri Pop',
+          sub: 'LAB BENCH',
+          themeColor: '#161c0b',
+          swatches: ['#161c0b', '#d5e876', '#5e6b21', '#e64ea9', '#c20c58'],
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#161c0b"/>
+            <rect x="5" y="1" width="6" height="1" fill="#e64ea9"/>
+            <rect x="5" y="2" width="1" height="4" fill="#c20c58"/>
+            <rect x="10" y="2" width="1" height="4" fill="#c20c58"/>
+            <rect x="6" y="2" width="4" height="4" fill="#e64ea9"/>
+            <rect x="4" y="6" width="8" height="2" fill="#e64ea9"/>
+            <rect x="3" y="8" width="10" height="5" fill="#d5e876"/>
+            <rect x="2" y="9" width="1" height="4" fill="#c20c58"/>
+            <rect x="13" y="9" width="1" height="4" fill="#c20c58"/>
+            <rect x="3" y="13" width="10" height="1" fill="#e64ea9"/>
+            <rect x="5" y="10" width="2" height="1" fill="#161c0b"/>
+            <rect x="9" y="10" width="2" height="1" fill="#161c0b"/>
+            <rect x="7" y="11" width="2" height="1" fill="#5e6b21"/>
+            <rect x="4" y="12" width="8" height="1" fill="#c20c58"/>
+          </svg>`
+        },
+        {
+          id: 'orchid',
+          name: 'Orchid Glitch',
+          sub: 'TITLE SCREEN',
+          themeColor: '#161c0b',
+          swatches: ['#161c0b', '#cc53e5', '#ba82a8', '#e64ea9', '#d5e876'],
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#161c0b"/>
+            <rect x="2" y="3" width="3" height="2" fill="#d5e876"/>
+            <rect x="11" y="3" width="3" height="2" fill="#d5e876"/>
+            <rect x="2" y="5" width="4" height="3" fill="#cc53e5"/>
+            <rect x="10" y="5" width="4" height="3" fill="#cc53e5"/>
+            <rect x="3" y="6" width="2" height="1" fill="#ba82a8"/>
+            <rect x="11" y="6" width="2" height="1" fill="#ba82a8"/>
+            <rect x="5" y="4" width="1" height="2" fill="#d5e876"/>
+            <rect x="10" y="4" width="1" height="2" fill="#d5e876"/>
+            <rect x="7" y="4" width="2" height="8" fill="#e64ea9"/>
+            <rect x="7" y="6" width="2" height="2" fill="#d5e876"/>
+            <rect x="4" y="9" width="3" height="3" fill="#cc53e5"/>
+            <rect x="9" y="9" width="3" height="3" fill="#cc53e5"/>
+            <rect x="4" y="12" width="2" height="1" fill="#d5e876"/>
+            <rect x="10" y="12" width="2" height="1" fill="#d5e876"/>
+            <rect x="5" y="10" width="1" height="1" fill="#ba82a8"/>
+            <rect x="10" y="10" width="1" height="1" fill="#ba82a8"/>
+          </svg>`
+        },
+        {
+          id: 'matcha',
+          name: 'Matcha Moss',
+          sub: 'DAY MODE',
+          themeColor: '#d5e876',
+          swatches: ['#d5e876', '#5e6b21', '#738033', '#161c0b', '#e64ea9'],
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#d5e876"/>
+            <rect x="5" y="3" width="6" height="1" fill="#5e6b21"/>
+            <rect x="3" y="4" width="10" height="2" fill="#738033"/>
+            <rect x="2" y="6" width="12" height="2" fill="#5e6b21"/>
+            <rect x="4" y="5" width="2" height="1" fill="#d5e876"/>
+            <rect x="9" y="4" width="2" height="1" fill="#d5e876"/>
+            <rect x="7" y="6" width="2" height="1" fill="#d5e876"/>
+            <rect x="5" y="8" width="6" height="5" fill="#e64ea9"/>
+            <rect x="6" y="13" width="4" height="1" fill="#e64ea9"/>
+            <rect x="6" y="10" width="1" height="2" fill="#161c0b"/>
+            <rect x="9" y="10" width="1" height="2" fill="#161c0b"/>
+          </svg>`
+        },
+        {
+          id: 'berry',
+          name: 'Berry Agar',
+          sub: 'DARK MODE',
+          themeColor: '#161c0b',
+          swatches: ['#161c0b', '#ba82a8', '#d46193', '#c20c58', '#e64ea9'],
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#161c0b"/>
+            <rect x="6" y="2" width="1" height="2" fill="#ba82a8"/>
+            <rect x="9" y="2" width="1" height="2" fill="#ba82a8"/>
+            <rect x="7" y="3" width="2" height="2" fill="#d46193"/>
+            <rect x="4" y="5" width="8" height="7" fill="#c20c58"/>
+            <rect x="3" y="6" width="10" height="5" fill="#c20c58"/>
+            <rect x="5" y="12" width="6" height="1" fill="#e64ea9"/>
+            <rect x="4" y="6" width="2" height="2" fill="#e64ea9"/>
+            <rect x="6" y="8" width="1" height="1" fill="#161c0b"/>
+            <rect x="9" y="8" width="1" height="1" fill="#161c0b"/>
+            <rect x="7" y="10" width="2" height="1" fill="#d46193"/>
+          </svg>`
+        },
+        {
+          id: 'mauve',
+          name: 'Mauve Meadow',
+          sub: 'NOTEBOOK',
+          themeColor: '#ba82a8',
+          swatches: ['#ba82a8', '#161c0b', '#d46193', '#5e6b21', '#d5e876'],
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#ba82a8"/>
+            <rect x="7" y="2" width="2" height="2" fill="#d5e876"/>
+            <rect x="4" y="3" width="2" height="2" fill="#d5e876"/>
+            <rect x="10" y="3" width="2" height="2" fill="#d5e876"/>
+            <rect x="3" y="5" width="10" height="3" fill="#d5e876"/>
+            <rect x="5" y="8" width="6" height="2" fill="#d5e876"/>
+            <rect x="6" y="5" width="4" height="3" fill="#ba82a8"/>
+            <rect x="7" y="6" width="2" height="1" fill="#d46193"/>
+            <rect x="7" y="10" width="2" height="4" fill="#161c0b"/>
+            <rect x="4" y="11" width="3" height="2" fill="#5e6b21"/>
+            <rect x="9" y="11" width="3" height="2" fill="#5e6b21"/>
+            <rect x="4" y="12" width="2" height="1" fill="#161c0b"/>
+            <rect x="10" y="12" width="2" height="1" fill="#161c0b"/>
+          </svg>`
+        }
+      ];
+      /* =========================================================
+         PIXEL-ART SVG STICKER LIBRARY (30 STICKERS)
+         ========================================================= */
+      const STICKER_SCALES = [
+        { label: 'S', px: 42 },
+        { label: 'M', px: 62 },
+        { label: 'L', px: 86 },
+        { label: 'XL', px: 114 }
+      ];
+      // Each character paints one pixel. A pale one-pixel edge keeps dark details readable.
+      function pixelPet(id, name, art) {
+        const inks = {k:'#26172f',w:'#fff9df',p:'#feb3d8',r:'#e64ea9',d:'#ad275f',l:'#d5e876',g:'#738033',y:'#ffcf62',a:'#ff925e',b:'#85e6f4',v:'#bd9bf7',u:'#7962c2'};
+        const rows = art.split(' '), width = Math.max(...rows.map(row=>row.length));
+        const size = Math.max(width,rows.length)+2;
+        const dots=[], edge=[];
+        rows.forEach((row,j)=>[...row].forEach((key,i)=>{
+          if (!inks[key]) return;
+          const x=i+Math.floor((size-width)/2),y=j+Math.floor((size-rows.length)/2);
+          edge.push('M'+(x-1)+' '+(y-1)+'h3v3h-3Z');
+          dots.push('<path fill="'+inks[key]+'" d="M'+x+' '+y+'h1v1h-1Z"/>');
+        }));
+        return {id,name,svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+size+' '+size+'" shape-rendering="crispEdges"><path fill="#fff9df" d="'+edge.join('')+'"/>'+dots.join('')+'</svg>'};
+      }
+      const STICKERS = [
+        pixelPet('lunaMoth','Luna moth','.....k...k .....k...k .kkk..kyk..kkk klllk.kyk.klllk kwlllkkykklllwk kglyplkyklpylgk .kggllkykllggk ..kkglkyklgkk .klllgkykglllk .klrylk.klyrlk ..kglk...klgk ..klk.....klk .kgk.......kgk .kk.........kk'),
+        pixelPet('axolotl','Axolotl','r...........r .rr.kkkkk.rr. d.rkpppppkr.d .rkpppppppkr. rrkpkkpkkpkrr .rkpkwpkwpkr. d.krppppprk.d .rkppkkkppkr. r..kkkkkkk..r ...kpwwwpk..p ..rkpwwwpkkpr ....kppppprk .....kkkkkk'),
+        pixelPet('froglet','Froglet','..kkk...kkk .klwlk.klwlk .klkkklkkklk lkllkkllkkllk klllllllllllk kppplllllpppk klllklllklllk klllkklkklllk .kglllllllgk ..kkkkkkkkk'),
+        pixelPet('helix','DNA twist','kp.....bk .rpwwwbu. ..rp.bu.. ...rbu... ...ubr... ..ub.pr.. .ubwwwpr. kb.....pk .ubwwwpr. ..ub.pr.. ...ubr... ...rbu... ..rp.bu.. .rpwwwbu. kp.....bk'),
+        pixelPet('mito','Mito buddy','......kkkkkk ....kkaayyyak ..kkaaykayyak .kayyakakyaak kayyakakakak kayakakakak kaykakayaak kaakaayakk .kaayakk ..kkkk'),
+        pixelPet('petriPal','Petri pal','...kkkkkkk ..kwwbbbbbk .kbppbblllbk kbbrrbbgglbbk kbbybbvbbbpbk kbbblbuvbbrbk .kbbbbbbbybk .bkkkkkkkkkb .kbwwbbbbbbk ..kkkkkkkkk'),
+        pixelPet('beeBud','Bumblebee','..kk..kk .kbbkkbbk .kwbkkwbk ..kkkkkk .kyykkkykk kyyakkaaykkk kykykkkyykk kypykkyyyk .kyykkkyk ..kkkkkk'),
+        pixelPet('ladybird','Ladybird','..k...k ...kkk ..kwkwk .kkkkkkk krddkddrk krkrkrkrk krddkddrk kddrkrddk .krkkkrk ..kkkkk'),
+        pixelPet('snaily','Snaily','.........k.k ...kkkk..k.k ..kvvvvk.k.k .kvuuuvk.klk .kvupuvkkllk .kvuuuvkllpk .kuvvvukllk kllllllllk .kkkkkkkk'),
+        pixelPet('sproutCat','Sprout cat','..lll...gg ...ggg.ll ....gglg ......g .kk...g...kk .krk.....krk .kppkkkkkppk .kpppppppppk kppkkpppkkppk kppkwpppkwppk krrpppkppprrk .kpppkpkpppk ..kkkkkkkkk'),
+        pixelPet('jellyBud','Jellybean','...kkkkk ..kpwwppk .kpwpppppk kpppppppppk kpkkpppkkpk krpppkppprk .krkrkrkrk ..k.k.k.k ..v.u.v.u .v..u..v.u .u...v.u..v'),
+        pixelPet('moonNap','Moon nap','....kkkk ..kkyyk .kyyyk .kyyk....p kyyyk...ppp kyyyk....p kykyyk kyykkykk..k kyypyyyykkk .kyyyyyyyk ..kaaaaak ...kkkkk'),
+        pixelPet('berryPop','Berry pop','.....g ..ggglggg ...glllg ..kkgkgkk .kpwrrrprk kpwrrrrrrrk kryrryrryrk krrrrrrrrdk .kryrrrydk ..krryrdk ...krrdk ....kkk'),
+        pixelPet('tinySaturn','Saturn','....kkkk ...kvvvvk..yy ..kvvvvvyyya .kppppyyyak .kvvyyyaavk ..yyyauuuk .yyaavvvk yy..kkkk'),
+        pixelPet('littleGhost','Boo','...kkkkk ..kwwwwwk .kwwwwwwwk .kwkkwkkwk .kwkkwkkwk .kpwwwwwpk kwwwwkwwwwk kwvwwwwwvwk .kvwwwwwvk .kvvkwkvvk .kkk.k.kkk'),
+        pixelPet('microPal','Microbe','..g..g..g ...g.g.g .gkkkkkkkg .klllllllk gklkkllklkg .klkkllklk gklplllplkg .kllkkkllk .gkkkkkkkg ...g.g.g ..g..g..g'),
+        pixelPet('bowPink','Pink bow','.kkk.....kkk kpppk...kpppk kpwppkkkppwpk krppkpppkpprk krrrkprpkrrrk .kkkkrkrkkkk ...kpr.krk ..kprk.kprk .krpk...krpk .kkk.....kkk'),
+        pixelPet('cherryPair','Cherries','......gggg .....g.glll ....g..g ...g....g ..g.....g .kkk...kkk kpwrr.kpwrr krrrdkkrrrdk krrrdkkrrrdk .kddk..kddk ..kk....kk'),
+        {
+          id: 'meltySmiley',
+          name: 'Melty X-X',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="1" width="8" height="1" fill="#161c0b"/>
+            <rect x="2" y="2" width="2" height="1" fill="#161c0b"/>
+            <rect x="12" y="2" width="2" height="1" fill="#161c0b"/>
+            <rect x="1" y="4" width="1" height="6" fill="#161c0b"/>
+            <rect x="14" y="4" width="1" height="6" fill="#161c0b"/>
+            <rect x="2" y="3" width="1" height="1" fill="#161c0b"/>
+            <rect x="13" y="3" width="1" height="1" fill="#161c0b"/>
+            <rect x="4" y="2" width="8" height="1" fill="#d5e876"/>
+            <rect x="3" y="3" width="10" height="1" fill="#d5e876"/>
+            <rect x="2" y="4" width="12" height="6" fill="#d5e876"/>
+            <rect x="3" y="10" width="10" height="2" fill="#d5e876"/>
+            <rect x="4" y="12" width="2" height="2" fill="#d5e876"/>
+            <rect x="9" y="12" width="2" height="3" fill="#d5e876"/>
+            <rect x="6" y="12" width="1" height="1" fill="#d5e876"/>
+            <rect x="11" y="12" width="1" height="1" fill="#d5e876"/>
+            <rect x="2" y="10" width="1" height="2" fill="#161c0b"/>
+            <rect x="13" y="10" width="1" height="2" fill="#161c0b"/>
+            <rect x="3" y="12" width="1" height="2" fill="#161c0b"/>
+            <rect x="4" y="14" width="2" height="1" fill="#161c0b"/>
+            <rect x="6" y="13" width="1" height="1" fill="#161c0b"/>
+            <rect x="7" y="12" width="2" height="1" fill="#161c0b"/>
+            <rect x="8" y="13" width="1" height="2" fill="#161c0b"/>
+            <rect x="9" y="15" width="2" height="1" fill="#161c0b"/>
+            <rect x="11" y="13" width="1" height="2" fill="#161c0b"/>
+            <rect x="12" y="12" width="1" height="1" fill="#161c0b"/>
+            <rect x="4" y="5" width="1" height="1" fill="#161c0b"/>
+            <rect x="6" y="5" width="1" height="1" fill="#161c0b"/>
+            <rect x="5" y="6" width="1" height="1" fill="#161c0b"/>
+            <rect x="4" y="7" width="1" height="1" fill="#161c0b"/>
+            <rect x="6" y="7" width="1" height="1" fill="#161c0b"/>
+            <rect x="9" y="5" width="1" height="1" fill="#161c0b"/>
+            <rect x="11" y="5" width="1" height="1" fill="#161c0b"/>
+            <rect x="10" y="6" width="1" height="1" fill="#161c0b"/>
+            <rect x="9" y="7" width="1" height="1" fill="#161c0b"/>
+            <rect x="11" y="7" width="1" height="1" fill="#161c0b"/>
+            <rect x="4" y="9" width="2" height="1" fill="#161c0b"/>
+            <rect x="6" y="10" width="3" height="1" fill="#161c0b"/>
+            <rect x="9" y="9" width="3" height="1" fill="#161c0b"/>
+            <rect x="10" y="10" width="1" height="1" fill="#e64ea9"/>
+            <rect x="4" y="3" width="2" height="1" fill="#f4f7df"/>
+          </svg>`
+        },
+        {
+          id: 'twinkle',
+          name: 'Twinkles',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="1" width="2" height="9" fill="#161c0b"/>
+            <rect x="2" y="4" width="8" height="3" fill="#161c0b"/>
+            <rect x="5" y="2" width="1" height="7" fill="var(--border-strong)"/>
+            <rect x="3" y="5" width="5" height="1" fill="var(--border-strong)"/>
+            <rect x="5" y="5" width="1" height="1" fill="#ffffff"/>
+            <rect x="11" y="7" width="2" height="6" fill="#161c0b"/>
+            <rect x="9" y="9" width="6" height="2" fill="#161c0b"/>
+            <rect x="11" y="8" width="1" height="4" fill="var(--accent)"/>
+            <rect x="10" y="9" width="3" height="1" fill="var(--accent)"/>
+            <rect x="3" y="11" width="1" height="3" fill="#161c0b"/>
+            <rect x="2" y="12" width="3" height="1" fill="#161c0b"/>
+            <rect x="3" y="12" width="1" height="1" fill="var(--accent)"/>
+            <rect x="11" y="2" width="1" height="1" fill="var(--border-strong)"/>
+            <rect x="13" y="4" width="1" height="1" fill="var(--accent)"/>
+          </svg>`
+        },
+        {
+          id: 'star4',
+          name: '4-Pt Star',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="1" width="2" height="14" fill="#161c0b"/>
+            <rect x="1" y="7" width="14" height="2" fill="#161c0b"/>
+            <rect x="5" y="5" width="6" height="6" fill="#161c0b"/>
+            <rect x="7" y="2" width="2" height="12" fill="var(--border-strong)"/>
+            <rect x="2" y="7" width="12" height="2" fill="var(--border-strong)"/>
+            <rect x="6" y="6" width="4" height="4" fill="var(--accent)"/>
+            <rect x="7" y="7" width="2" height="2" fill="#ffffff"/>
+          </svg>`
+        },
+        {
+          id: 'star5',
+          name: '5-Pt Star',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="1" width="2" height="2" fill="#161c0b"/>
+            <rect x="6" y="3" width="4" height="2" fill="#161c0b"/>
+            <rect x="1" y="5" width="14" height="3" fill="#161c0b"/>
+            <rect x="3" y="8" width="10" height="3" fill="#161c0b"/>
+            <rect x="2" y="11" width="4" height="3" fill="#161c0b"/>
+            <rect x="10" y="11" width="4" height="3" fill="#161c0b"/>
+            <rect x="7" y="2" width="2" height="3" fill="#d5e876"/>
+            <rect x="2" y="6" width="12" height="1" fill="#d5e876"/>
+            <rect x="4" y="7" width="8" height="3" fill="#d5e876"/>
+            <rect x="3" y="10" width="3" height="3" fill="#d5e876"/>
+            <rect x="10" y="10" width="3" height="3" fill="#d5e876"/>
+            <rect x="6" y="6" width="2" height="1" fill="#ffffff"/>
+            <rect x="6" y="8" width="4" height="1" fill="var(--accent)"/>
+          </svg>`
+        },
+        {
+          id: 'heart',
+          name: 'Pixel Heart',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="2" width="4" height="1" fill="#161c0b"/>
+            <rect x="9" y="2" width="4" height="1" fill="#161c0b"/>
+            <rect x="2" y="3" width="12" height="1" fill="#161c0b"/>
+            <rect x="1" y="4" width="14" height="5" fill="#161c0b"/>
+            <rect x="2" y="9" width="12" height="2" fill="#161c0b"/>
+            <rect x="4" y="11" width="8" height="2" fill="#161c0b"/>
+            <rect x="6" y="13" width="4" height="2" fill="#161c0b"/>
+            <rect x="3" y="3" width="3" height="1" fill="var(--accent)"/>
+            <rect x="10" y="3" width="3" height="1" fill="var(--accent)"/>
+            <rect x="2" y="4" width="12" height="4" fill="var(--accent)"/>
+            <rect x="3" y="8" width="10" height="2" fill="var(--accent)"/>
+            <rect x="5" y="10" width="6" height="2" fill="var(--accent)"/>
+            <rect x="7" y="12" width="2" height="1" fill="var(--accent)"/>
+            <rect x="3" y="4" width="2" height="2" fill="#ffffff"/>
+            <rect x="5" y="4" width="1" height="1" fill="#ffffff"/>
+          </svg>`
+        },
+        {
+          id: 'heartHollow',
+          name: 'Sparkle Heart',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="2" width="4" height="2" fill="#161c0b"/>
+            <rect x="9" y="2" width="4" height="2" fill="#161c0b"/>
+            <rect x="2" y="4" width="2" height="4" fill="#161c0b"/>
+            <rect x="12" y="4" width="2" height="4" fill="#161c0b"/>
+            <rect x="7" y="4" width="2" height="2" fill="#161c0b"/>
+            <rect x="3" y="8" width="2" height="2" fill="#161c0b"/>
+            <rect x="11" y="8" width="2" height="2" fill="#161c0b"/>
+            <rect x="5" y="10" width="2" height="2" fill="#161c0b"/>
+            <rect x="9" y="10" width="2" height="2" fill="#161c0b"/>
+            <rect x="7" y="12" width="2" height="2" fill="#161c0b"/>
+            <rect x="3" y="3" width="3" height="1" fill="var(--accent)"/>
+            <rect x="10" y="3" width="3" height="1" fill="var(--accent)"/>
+            <rect x="3" y="4" width="1" height="4" fill="var(--accent)"/>
+            <rect x="12" y="4" width="1" height="4" fill="var(--accent)"/>
+            <rect x="4" y="8" width="1" height="2" fill="var(--accent)"/>
+            <rect x="11" y="8" width="1" height="2" fill="var(--accent)"/>
+            <rect x="6" y="10" width="1" height="2" fill="var(--accent)"/>
+            <rect x="9" y="10" width="1" height="2" fill="var(--accent)"/>
+            <rect x="7" y="12" width="2" height="1" fill="var(--accent)"/>
+            <rect x="6" y="6" width="1" height="3" fill="var(--border-strong)"/>
+            <rect x="5" y="7" width="3" height="1" fill="var(--border-strong)"/>
+            <rect x="10" y="5" width="1" height="1" fill="#ffffff"/>
+          </svg>`
+        },
+        {
+          id: 'butterfly',
+          name: 'Orchid Moth',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="2" width="5" height="6" fill="#161c0b"/>
+            <rect x="10" y="2" width="5" height="6" fill="#161c0b"/>
+            <rect x="3" y="8" width="4" height="5" fill="#161c0b"/>
+            <rect x="9" y="8" width="4" height="5" fill="#161c0b"/>
+            <rect x="6" y="3" width="4" height="10" fill="#161c0b"/>
+            <rect x="2" y="3" width="3" height="2" fill="#d5e876"/>
+            <rect x="11" y="3" width="3" height="2" fill="#d5e876"/>
+            <rect x="2" y="5" width="4" height="2" fill="#cc53e5"/>
+            <rect x="10" y="5" width="4" height="2" fill="#cc53e5"/>
+            <rect x="7" y="4" width="2" height="8" fill="#e64ea9"/>
+            <rect x="7" y="6" width="2" height="2" fill="#d5e876"/>
+            <rect x="4" y="9" width="2" height="3" fill="#ba82a8"/>
+            <rect x="10" y="9" width="2" height="3" fill="#ba82a8"/>
+            <rect x="5" y="1" width="1" height="1" fill="#d5e876"/>
+            <rect x="10" y="1" width="1" height="1" fill="#d5e876"/>
+          </svg>`
+        },
+        {
+          id: 'flask',
+          name: 'Mini Flask',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="1" width="6" height="2" fill="#161c0b"/>
+            <rect x="5" y="3" width="6" height="4" fill="#161c0b"/>
+            <rect x="2" y="7" width="12" height="8" fill="#161c0b"/>
+            <rect x="6" y="2" width="4" height="1" fill="#e64ea9"/>
+            <rect x="6" y="3" width="4" height="3" fill="#c20c58"/>
+            <rect x="4" y="7" width="8" height="2" fill="#e64ea9"/>
+            <rect x="3" y="9" width="10" height="4" fill="#d5e876"/>
+            <rect x="3" y="13" width="10" height="1" fill="#e64ea9"/>
+            <rect x="5" y="10" width="2" height="1" fill="#161c0b"/>
+            <rect x="9" y="10" width="2" height="1" fill="#161c0b"/>
+            <rect x="7" y="11" width="2" height="1" fill="#5e6b21"/>
+          </svg>`
+        },
+        {
+          id: 'mushroom',
+          name: 'Shroom',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="2" width="8" height="2" fill="#161c0b"/>
+            <rect x="2" y="4" width="12" height="5" fill="#161c0b"/>
+            <rect x="4" y="9" width="8" height="6" fill="#161c0b"/>
+            <rect x="5" y="3" width="6" height="1" fill="#5e6b21"/>
+            <rect x="3" y="4" width="10" height="2" fill="#738033"/>
+            <rect x="3" y="6" width="10" height="2" fill="#5e6b21"/>
+            <rect x="4" y="5" width="2" height="1" fill="#d5e876"/>
+            <rect x="9" y="4" width="2" height="1" fill="#d5e876"/>
+            <rect x="7" y="6" width="2" height="1" fill="#d5e876"/>
+            <rect x="5" y="9" width="6" height="5" fill="#e64ea9"/>
+            <rect x="6" y="11" width="1" height="2" fill="#161c0b"/>
+            <rect x="9" y="11" width="1" height="2" fill="#161c0b"/>
+          </svg>`
+        },
+        {
+          id: 'flower',
+          name: 'Meadow Bloom',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="1" width="4" height="2" fill="#161c0b"/>
+            <rect x="3" y="3" width="10" height="6" fill="#161c0b"/>
+            <rect x="6" y="9" width="4" height="6" fill="#161c0b"/>
+            <rect x="3" y="11" width="3" height="3" fill="#161c0b"/>
+            <rect x="10" y="11" width="3" height="3" fill="#161c0b"/>
+            <rect x="7" y="2" width="2" height="2" fill="#d5e876"/>
+            <rect x="4" y="4" width="8" height="4" fill="#d5e876"/>
+            <rect x="6" y="5" width="4" height="2" fill="#ba82a8"/>
+            <rect x="7" y="5" width="2" height="2" fill="#d46193"/>
+            <rect x="7" y="9" width="2" height="5" fill="#5e6b21"/>
+            <rect x="4" y="12" width="2" height="1" fill="#738033"/>
+            <rect x="10" y="12" width="2" height="1" fill="#738033"/>
+          </svg>`
+        },
+        {
+          id: 'flame',
+          name: 'Pixel Flame',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="1" width="2" height="3" fill="#161c0b"/>
+            <rect x="5" y="3" width="6" height="4" fill="#161c0b"/>
+            <rect x="3" y="6" width="10" height="6" fill="#161c0b"/>
+            <rect x="4" y="12" width="8" height="3" fill="#161c0b"/>
+            <rect x="7" y="2" width="2" height="3" fill="#e64ea9"/>
+            <rect x="6" y="4" width="4" height="3" fill="#c20c58"/>
+            <rect x="4" y="7" width="8" height="5" fill="#c20c58"/>
+            <rect x="5" y="12" width="6" height="2" fill="#c20c58"/>
+            <rect x="5" y="8" width="6" height="4" fill="#e64ea9"/>
+            <rect x="6" y="10" width="4" height="3" fill="#d5e876"/>
+            <rect x="7" y="11" width="2" height="2" fill="#ffffff"/>
+          </svg>`
+        },
+        {
+          id: 'alienBerry',
+          name: 'Alien Berry',
+          svg: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="1" width="2" height="3" fill="#161c0b"/>
+            <rect x="9" y="1" width="2" height="3" fill="#161c0b"/>
+            <rect x="3" y="4" width="10" height="9" fill="#161c0b"/>
+            <rect x="5" y="13" width="6" height="2" fill="#161c0b"/>
+            <rect x="6" y="2" width="1" height="2" fill="#ba82a8"/>
+            <rect x="9" y="2" width="1" height="2" fill="#ba82a8"/>
+            <rect x="7" y="3" width="2" height="2" fill="#d46193"/>
+            <rect x="4" y="5" width="8" height="7" fill="#c20c58"/>
+            <rect x="6" y="12" width="4" height="2" fill="#e64ea9"/>
+            <rect x="4" y="6" width="2" height="2" fill="#e64ea9"/>
+            <rect x="5" y="7" width="2" height="2" fill="#d5e876"/>
+            <rect x="9" y="7" width="2" height="2" fill="#d5e876"/>
+            <rect x="6" y="8" width="1" height="1" fill="#161c0b"/>
+            <rect x="10" y="8" width="1" height="1" fill="#161c0b"/>
+            <rect x="7" y="10" width="2" height="1" fill="#161c0b"/>
+          </svg>`
+        }
+      ];
+      const STORAGE_KEY = 'sajgaj_bench_club_notepad_v2';
+      const LEGACY_STORAGE_KEY = 'sajgaj_bench_club_notepad_v1';
+      const DEFAULT_BRAND = 'SAJGAJ / BENCH CLUB — NOTEBOOK.EXE';
+      const FONT_SIZES = [
+        { label: 'S', px: 12.5 },
+        { label: 'M', px: 14.5 },
+        { label: 'L', px: 16.5 },
+        { label: 'XL', px: 19 }
+      ];
+      const uid = (prefix = 'id') => prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      function makeModule(type, overrides = {}) {
+        if (type === 'checklist') {
+          return {
+            id: overrides.id || uid('m'),
+            type: 'checklist',
+            heading: typeof overrides.heading === 'string' ? overrides.heading : 'Checklist',
+            collapsed: Boolean(overrides.collapsed),
+            items: Array.isArray(overrides.items) && overrides.items.length
+              ? overrides.items.map(it => ({
+                  id: it.id || uid('c'),
+                  text: typeof it.text === 'string' ? it.text : '',
+                  done: Boolean(it.done)
+                }))
+              : [{ id: uid('c'), text: '', done: false }]
+          };
+        }
+        if (type === 'snippet') {
+          return {
+            id: overrides.id || uid('m'),
+            type: 'snippet',
+            heading: typeof overrides.heading === 'string' ? overrides.heading : 'Quick Link / Snippet',
+            collapsed: Boolean(overrides.collapsed),
+            url: typeof overrides.url === 'string' ? overrides.url : '',
+            content: typeof overrides.content === 'string' ? overrides.content : ''
+          };
+        }
+        return {
+          id: overrides.id || uid('m'),
+          type: 'text',
+          heading: typeof overrides.heading === 'string' ? overrides.heading : 'Notes',
+          collapsed: Boolean(overrides.collapsed),
+          content: typeof overrides.content === 'string' ? overrides.content : ''
+        };
+      }
+      function defaultStarterNote() {
+        const now = new Date().toISOString();
+        return {
+          id: uid('n'),
+          title: 'Bench Club Scratchpad',
+          pinned: true,
+          createdAt: now,
+          updatedAt: now,
+          modules: [
+            makeModule('text', {
+              heading: 'Welcome to the Modular Bench',
+              content:
+`Every note is now built from crisp, re-orderable modules.
+Click directly into ANY heading — even the window title bar above — to rename it inline.
+Try using the ↑ / ↓ arrows, collapse toggle (▾), duplicate (⧉), or + Block buttons to shape each note into your own lab log, zine outline, or daily desk pad.`
+            }),
+            makeModule('checklist', {
+              heading: "Today's Lab Bench Log",
+              items: [
+                { id: uid('c'), text: 'Test all 5 pixel palettes in the strip above', done: false },
+                { id: uid('c'), text: 'Click a module heading to rename it inline', done: false },
+                { id: uid('c'), text: 'Export a JSON backup when your notes grow', done: false }
+              ]
+            }),
+            makeModule('snippet', {
+              heading: 'Quick Link / Code Snippet',
+              url: 'https://pages.github.com/',
+              content: 'Shortcuts: Ctrl/Cmd+N (new note) · Ctrl/Cmd+S (save) · Ctrl/Cmd+K (search)'
+            })
+          ],
+          stickers: []
+        };
+      }
+      /* =========================================================
+         STATE, MIGRATION & SAFE STORAGE
+         ========================================================= */
+      const DEFAULT_CUSTOM_COLORS = {
+        bg: '#161c0b',
+        surface: '#222b12',
+        primary: '#d5e876',
+        accent: '#e64ea9',
+        ink: '#f0f7c4',
+        border: '#738033'
+      };
+      const CUSTOM_THEME_FIELDS = [
+        { key: 'bg', label: 'Background' },
+        { key: 'surface', label: 'Surface / Card' },
+        { key: 'primary', label: 'Primary / Heading' },
+        { key: 'accent', label: 'Accent' },
+        { key: 'ink', label: 'Ink / Text' },
+        { key: 'border', label: 'Border' }
+      ];
+      function getCustomIconSvg(c) {
+        return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+          <rect width="16" height="16" fill="${c.bg}"/>
+          <rect x="3" y="3" width="10" height="10" fill="${c.surface}"/>
+          <rect x="4" y="4" width="4" height="4" fill="${c.primary}"/>
+          <rect x="8" y="4" width="4" height="4" fill="${c.accent}"/>
+          <rect x="4" y="8" width="4" height="4" fill="${c.border}"/>
+          <rect x="8" y="8" width="4" height="4" fill="${c.ink}"/>
+        </svg>`;
+      }
+      const CUSTOM_VAR_KEYS = [
+        '--bg-desktop', '--desktop-dot', '--bg-win', '--bg-panel', '--bg-elevated',
+        '--bg-editor', '--ink', '--ink-muted', '--ink-dim', '--accent', '--accent-2',
+        '--accent-ink', '--border', '--border-strong', '--title-bg', '--title-ink',
+        '--sel-bg', '--sel-ink', '--grid-color', '--shadow-color'
+      ];
+      function isValidHex(val) {
+        return typeof val === 'string' && /^#[0-9a-fA-F]{6}$/.test(val.trim());
+      }
+      function sanitizeCustomColors(raw) {
+        const out = { ...DEFAULT_CUSTOM_COLORS };
+        if (raw && typeof raw === 'object') {
+          CUSTOM_THEME_FIELDS.forEach(f => {
+            if (isValidHex(raw[f.key])) out[f.key] = raw[f.key].toLowerCase();
+          });
+        }
+        return out;
+      }
+      function hexToRgb(hex) {
+        const h = hex.replace('#', '');
+        return [
+          parseInt(h.slice(0, 2), 16),
+          parseInt(h.slice(2, 4), 16),
+          parseInt(h.slice(4, 6), 16)
+        ];
+      }
+      function getContrastInk(hex) {
+        const [r, g, b] = hexToRgb(hex);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum > 0.56 ? '#161c0b' : '#f4f7df';
+      }
+      function shadeHex(hex, amount) {
+        const [r, g, b] = hexToRgb(hex);
+        const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+        const toH = v => clamp(v).toString(16).padStart(2, '0');
+        return `#${toH(r + amount)}${toH(g + amount)}${toH(b + amount)}`;
+      }
+      function applyCustomCssVars(colors) {
+        const root = document.documentElement;
+        const [r, g, b] = hexToRgb(colors.ink);
+        const [br, bg, bb] = hexToRgb(colors.border);
+        const isLight = getContrastInk(colors.bg) === '#161c0b';
+        root.style.setProperty('--bg-desktop', shadeHex(colors.bg, isLight ? -16 : -10));
+        root.style.setProperty('--desktop-dot', `rgba(${br}, ${bg}, ${bb}, 0.32)`);
+        root.style.setProperty('--bg-win', colors.bg);
+        root.style.setProperty('--bg-panel', colors.surface);
+        root.style.setProperty('--bg-elevated', shadeHex(colors.surface, isLight ? -12 : 14));
+        root.style.setProperty('--bg-editor', colors.bg);
+        root.style.setProperty('--ink', colors.ink);
+        root.style.setProperty('--ink-muted', `rgba(${r}, ${g}, ${b}, 0.74)`);
+        root.style.setProperty('--ink-dim', `rgba(${r}, ${g}, ${b}, 0.48)`);
+        root.style.setProperty('--accent', colors.accent);
+        root.style.setProperty('--accent-2', colors.primary);
+        root.style.setProperty('--accent-ink', getContrastInk(colors.accent));
+        root.style.setProperty('--border', colors.border);
+        root.style.setProperty('--border-strong', colors.primary);
+        root.style.setProperty('--title-bg', colors.primary);
+        root.style.setProperty('--title-ink', getContrastInk(colors.primary));
+        root.style.setProperty('--sel-bg', colors.accent);
+        root.style.setProperty('--sel-ink', getContrastInk(colors.accent));
+        root.style.setProperty('--grid-color', `rgba(${r}, ${g}, ${b}, 0.085)`);
+        root.style.setProperty('--shadow-color', isLight ? colors.border : '#080b04');
+      }
+      function clearCustomCssVars() {
+        const root = document.documentElement;
+        CUSTOM_VAR_KEYS.forEach(k => root.style.removeProperty(k));
+      }
+      let state = {
+        theme: 'petri',
+        customColors: { ...DEFAULT_CUSTOM_COLORS },
+        brandText: DEFAULT_BRAND,
+        notes: [],
+        activeId: null,
+        fontSizeIdx: 1,
+        gridOn: true,
+        scanlinesOn: false,
+        sidebarCollapsed: false,
+        stickersLocked: false,
+        stickersHidden: false,
+        sidePad: {
+          heading: 'SCRATCHPAD',
+          mode: 'text',
+          content: '',
+          items: [
+            { id: 'sp_1', text: 'Quick desk errand or reminder', done: false }
+          ],
+          width: 360,
+          collapsed: false
+        }
+      };
+      let selectedStickerId = null;
+      let draggingStickerState = null;
+      let saveTimer = null;
+      let toastTimer = null;
+      let pendingDeleteId = null;
+      let pendingRenameId = null;
+      let pendingImportNotes = null;
+      let deferredInstallPrompt = null;
+      function sanitizeSidePad(raw) {
+        const def = {
+          heading: 'SCRATCHPAD',
+          mode: 'text',
+          content: '',
+          items: [],
+          width: 360,
+          collapsed: false
+        };
+        if (!raw || typeof raw !== 'object') return def;
+        return {
+          heading: typeof raw.heading === 'string' ? raw.heading : 'SCRATCHPAD',
+          mode: raw.mode === 'checklist' ? 'checklist' : 'text',
+          content: typeof raw.content === 'string' ? raw.content : '',
+          items: Array.isArray(raw.items)
+            ? raw.items.map(it => ({
+                id: it && typeof it.id === 'string' && it.id ? it.id : uid('sp'),
+                text: it && typeof it.text === 'string' ? it.text : '',
+                done: Boolean(it && it.done)
+              }))
+            : [],
+          width: Number.isFinite(raw.width) ? Math.max(240, Math.min(620, Math.round(raw.width))) : 360,
+          collapsed: Boolean(raw.collapsed)
+        };
+      }
+      function sanitizeSticker(st) {
+        if (!st || typeof st !== 'object') return null;
+        if (!STICKERS.some(p => p.id === st.type)) return null;
+        return {
+          id: typeof st.id === 'string' && st.id.trim() ? st.id : uid('st'),
+          type: st.type,
+          x: Number.isFinite(st.x) ? Math.max(0, Math.round(st.x)) : 40,
+          y: Number.isFinite(st.y) ? Math.max(0, Math.round(st.y)) : 40,
+          scaleIdx: Number.isInteger(st.scaleIdx) ? Math.max(0, Math.min(STICKER_SCALES.length - 1, st.scaleIdx)) : 1,
+          rot: Number.isFinite(st.rot) ? Math.round(st.rot) : 0,
+          flip: Boolean(st.flip),
+          z: Number.isFinite(st.z) ? Math.round(st.z) : 1
+        };
+      }
+      function sanitizeModule(m) {
+        if (!m || typeof m !== 'object') return null;
+        if (m.type === 'checklist') return makeModule('checklist', m);
+        if (m.type === 'snippet') return makeModule('snippet', m);
+        return makeModule('text', m);
+      }
+      function sanitizeNote(n) {
+        if (!n || typeof n !== 'object') return null;
+        const now = new Date().toISOString();
+        let modules = [];
+        if (Array.isArray(n.modules) && n.modules.length > 0) {
+          modules = n.modules.map(sanitizeModule).filter(Boolean);
+        } else {
+          // Safe migration from legacy plain-text note format ({ content: "..." })
+          modules = [
+            makeModule('text', {
+              heading: 'Imported Notes',
+              content: typeof n.content === 'string' ? n.content : ''
+            })
+          ];
+        }
+        if (modules.length === 0) {
+          modules = [makeModule('text', { heading: 'Notes', content: '' })];
+        }
+        return {
+          id: typeof n.id === 'string' && n.id.trim() ? n.id : uid('n'),
+          title: typeof n.title === 'string' ? n.title : 'Untitled Note',
+          pinned: Boolean(n.pinned),
+          createdAt: typeof n.createdAt === 'string' ? n.createdAt : now,
+          updatedAt: typeof n.updatedAt === 'string' ? n.updatedAt : now,
+          modules,
+          stickers: Array.isArray(n.stickers) ? n.stickers.map(sanitizeSticker).filter(Boolean) : []
+        };
+      }
+      function loadState() {
+        try {
+          const rawV2 = localStorage.getItem(STORAGE_KEY);
+          const rawLegacy = !rawV2 ? localStorage.getItem(LEGACY_STORAGE_KEY) : null;
+          const raw = rawV2 || rawLegacy;
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.notes) && parsed.notes.length > 0) {
+              state.customColors = sanitizeCustomColors(parsed.customColors);
+              state.theme = (parsed.theme === 'custom' || PALETTES.some(p => p.id === parsed.theme)) ? parsed.theme : 'petri';
+              state.brandText = typeof parsed.brandText === 'string' && parsed.brandText.trim()
+                ? parsed.brandText
+                : DEFAULT_BRAND;
+              state.notes = parsed.notes.map(sanitizeNote).filter(Boolean);
+              state.activeId = state.notes.some(n => n.id === parsed.activeId)
+                ? parsed.activeId
+                : state.notes[0].id;
+              state.fontSizeIdx = Number.isInteger(parsed.fontSizeIdx)
+                ? Math.max(0, Math.min(FONT_SIZES.length - 1, parsed.fontSizeIdx))
+                : 1;
+              state.gridOn = typeof parsed.gridOn === 'boolean' ? parsed.gridOn : true;
+              state.scanlinesOn = Boolean(parsed.scanlinesOn);
+              state.sidebarCollapsed = Boolean(parsed.sidebarCollapsed);
+              state.stickersLocked = Boolean(parsed.stickersLocked);
+              state.stickersHidden = Boolean(parsed.stickersHidden);
+              if (parsed.sidePad) state.sidePad = sanitizeSidePad(parsed.sidePad);
+              if (rawLegacy) {
+                persistState(true);
+              }
+              return;
+            }
+          }
+        } catch (err) {
+          updateStorageBadge('MEMORY ONLY');
+        }
+        const starter = defaultStarterNote();
+        state.notes = [starter];
+        state.activeId = starter.id;
+        persistState(true);
+      }
+      function persistState(silent) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          updateStorageBadge('OFFLINE READY');
+          if (!silent) markSaved();
+          return true;
+        } catch (err) {
+          updateStorageBadge('SAVE BLOCKED');
+          if (!silent) showToast('Local storage unavailable');
+        }
+      }
+      function scheduleSave() {
+        el.saveDot.classList.remove('saved');
+        el.saveStatus.textContent = 'SAVING...';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          persistState(false);
+        }, 260);
+      }
+      function markSaved() {
+        el.saveDot.classList.add('saved');
+        const t = new Date();
+        const hh = String(t.getHours()).padStart(2, '0');
+        const mm = String(t.getMinutes()).padStart(2, '0');
+        el.saveStatus.textContent = `SAVED ${hh}:${mm}`;
+      }
+      function updateStorageBadge(text) {
+        const badge = document.getElementById('storageBadge');
+        if (badge) badge.textContent = text;
+      }
+      /* =========================================================
+         DOM REFERENCES
+         ========================================================= */
+      const el = {
+        brandInput: document.getElementById('brandInput'),
+        paletteStripButtons: document.getElementById('paletteStripButtons'),
+        paletteReferenceList: document.getElementById('paletteReferenceList'),
+        titleIconSlot: document.getElementById('titleIconSlot'),
+        titleModeBadge: document.getElementById('titleModeBadge'),
+        statusThemeName: document.getElementById('statusThemeName'),
+        noteList: document.getElementById('noteList'),
+        noteCountLabel: document.getElementById('noteCountLabel'),
+        searchInput: document.getElementById('searchInput'),
+        searchClear: document.getElementById('searchClear'),
+        noteTitleInput: document.getElementById('noteTitleInput'),
+        modulesStack: document.getElementById('modulesStack'),
+        printMirror: document.getElementById('printMirror'),
+        saveDot: document.getElementById('saveDot'),
+        saveStatus: document.getElementById('saveStatus'),
+        moduleCount: document.getElementById('moduleCount'),
+        wordCount: document.getElementById('wordCount'),
+        charCount: document.getElementById('charCount'),
+        btnNewNote: document.getElementById('btnNewNote'),
+        btnPinCurrent: document.getElementById('btnPinCurrent'),
+        btnCopyNote: document.getElementById('btnCopyNote'),
+        btnDownloadTxt: document.getElementById('btnDownloadTxt'),
+        btnDownloadMd: document.getElementById('btnDownloadMd'),
+        btnPrint: document.getElementById('btnPrint'),
+        btnExportJson: document.getElementById('btnExportJson'),
+        btnImportJson: document.getElementById('btnImportJson'),
+        importFileInput: document.getElementById('importFileInput'),
+        btnFontSize: document.getElementById('btnFontSize'),
+        btnToggleGrid: document.getElementById('btnToggleGrid'),
+        btnToggleScanlines: document.getElementById('btnToggleScanlines'),
+        btnToggleSidebar: document.getElementById('btnToggleSidebar'),
+        btnOpenInstall: document.getElementById('btnOpenInstall'),
+        btnOpenPalettes: document.getElementById('btnOpenPalettes'),
+        btnOpenHelp: document.getElementById('btnOpenHelp'),
+        customThemeModal: document.getElementById('customThemeModal'),
+        customColorGrid: document.getElementById('customColorGrid'),
+        btnResetCustomTheme: document.getElementById('btnResetCustomTheme'),
+        editorScroll: document.getElementById('editorScroll'),
+        editorCanvasWrap: document.getElementById('editorCanvasWrap'),
+        stickerLayer: document.getElementById('stickerLayer'),
+        stickerPad: document.getElementById('stickerPad'),
+        stickerGrid: document.getElementById('stickerGrid'),
+        stickerPadCount: document.getElementById('stickerPadCount'),
+        stickerBtnCount: document.getElementById('stickerBtnCount'),
+        btnToggleStickerPad: document.getElementById('btnToggleStickerPad'),
+        btnCloseStickerPad: document.getElementById('btnCloseStickerPad'),
+        btnLockStickers: document.getElementById('btnLockStickers'),
+        btnHideStickers: document.getElementById('btnHideStickers'),
+        btnClearStickers: document.getElementById('btnClearStickers'),
+        stickerHud: document.getElementById('stickerHud'),
+        stHudSize: document.getElementById('stHudSize'),
+        stHudRotL: document.getElementById('stHudRotL'),
+        stHudRotR: document.getElementById('stHudRotR'),
+        stHudFlip: document.getElementById('stHudFlip'),
+        stHudFront: document.getElementById('stHudFront'),
+        stHudDel: document.getElementById('stHudDel'),
+        rightPanel: document.getElementById('rightPanel'),
+        rightResizer: document.getElementById('rightResizer'),
+        rightTitleInput: document.getElementById('rightTitleInput'),
+        rightTextarea: document.getElementById('rightTextarea'),
+        rightChecklistItems: document.getElementById('rightChecklistItems'),
+        rightTaskProgress: document.getElementById('rightTaskProgress'),
+        rightStats: document.getElementById('rightStats'),
+        btnToggleRightPanel: document.getElementById('btnToggleRightPanel'),
+        btnCollapseRight: document.getElementById('btnCollapseRight'),
+        btnRightModeText: document.getElementById('btnRightModeText'),
+        btnRightModeCheck: document.getElementById('btnRightModeCheck'),
+        btnRightCopy: document.getElementById('btnRightCopy'),
+        btnRightClear: document.getElementById('btnRightClear'),
+        btnRightAddTask: document.getElementById('btnRightAddTask'),
+        clearPadModal: document.getElementById('clearPadModal'),
+        clearPadName: document.getElementById('clearPadName'),
+        btnConfirmClearPad: document.getElementById('btnConfirmClearPad'),
+        btnDownloadManifest: document.getElementById('btnDownloadManifest'),
+        btnDownloadSw: document.getElementById('btnDownloadSw'),
+        btnTriggerInstall: document.getElementById('btnTriggerInstall'),
+        pwaStatusNote: document.getElementById('pwaStatusNote'),
+        mobileBackdrop: document.getElementById('mobileBackdrop'),
+        toast: document.getElementById('toast'),
+        deleteModal: document.getElementById('deleteModal'),
+        deleteTargetName: document.getElementById('deleteTargetName'),
+        btnConfirmDelete: document.getElementById('btnConfirmDelete'),
+        renameModal: document.getElementById('renameModal'),
+        renameInput: document.getElementById('renameInput'),
+        btnConfirmRename: document.getElementById('btnConfirmRename'),
+        importModal: document.getElementById('importModal'),
+        importSummaryText: document.getElementById('importSummaryText'),
+        btnImportMerge: document.getElementById('btnImportMerge'),
+        btnImportReplace: document.getElementById('btnImportReplace'),
+        installModal: document.getElementById('installModal'),
+        palettesModal: document.getElementById('palettesModal'),
+        helpModal: document.getElementById('helpModal')
+      };
+      /* =========================================================
+         SERIALIZATION & HELPERS
+         ========================================================= */
+      function getActiveNote() {
+        return state.notes.find(n => n.id === state.activeId) || state.notes[0] || null;
+      }
+      function serializeNoteToPlainText(note) {
+        const lines = [];
+        const title = (note.title || 'Untitled Note').trim();
+        lines.push(title);
+        lines.push('='.repeat(Math.max(title.length, 12)));
+        lines.push('');
+        (note.modules || []).forEach((m, idx) => {
+          const heading = (m.heading || 'Untitled Section').trim();
+          lines.push(`[ ${heading} ]`);
+          if (m.type === 'checklist') {
+            (m.items || []).forEach(it => {
+              lines.push(`  ${it.done ? '[x]' : '[ ]'} ${it.text || ''}`);
+            });
+          } else if (m.type === 'snippet') {
+            if (m.url) lines.push(`Link: ${m.url}`);
+            if (m.content) lines.push(m.content);
+          } else {
+            if (m.content) lines.push(m.content);
+          }
+          if (idx < note.modules.length - 1) lines.push('');
+        });
+        return lines.join('\n');
+      }
+      function serializeNoteToMarkdown(note) {
+        const lines = [];
+        lines.push(`# ${(note.title || 'Untitled Note').trim()}`);
+        lines.push('');
+        (note.modules || []).forEach((m, idx) => {
+          const heading = (m.heading || 'Untitled Section').trim();
+          lines.push(`## ${heading}`);
+          lines.push('');
+          if (m.type === 'checklist') {
+            (m.items || []).forEach(it => {
+              lines.push(`- [${it.done ? 'x' : ' '}] ${it.text || ''}`);
+            });
+          } else if (m.type === 'snippet') {
+            if (m.url) {
+              lines.push(`[${m.url}](${m.url})`);
+              lines.push('');
+            }
+            if (m.content) {
+              lines.push('```');
+              lines.push(m.content);
+              lines.push('```');
+            }
+          } else {
+            if (m.content) lines.push(m.content);
+          }
+          if (idx < note.modules.length - 1) lines.push('');
+        });
+        return lines.join('\n');
+      }
+      function getNoteSearchBlob(note) {
+        const parts = [note.title || ''];
+        (note.modules || []).forEach(m => {
+          parts.push(m.heading || '');
+          if (m.type === 'checklist') {
+            (m.items || []).forEach(it => parts.push(it.text || ''));
+          } else {
+            if (m.url) parts.push(m.url);
+            if (m.content) parts.push(m.content);
+          }
+        });
+        return parts.join(' ').toLowerCase();
+      }
+      function getNotePreview(note) {
+        const first = (note.modules || [])[0];
+        if (!first) return 'Empty note...';
+        let txt = '';
+        if (first.type === 'checklist') {
+          const firstItem = (first.items || []).find(it => (it.text || '').trim());
+          txt = firstItem ? `${firstItem.done ? '☑' : '☐'} ${firstItem.text}` : first.heading;
+        } else if (first.type === 'snippet') {
+          txt = first.content || first.url || first.heading;
+        } else {
+          txt = first.content || first.heading;
+        }
+        const cleaned = (txt || '').replace(/\s+/g, ' ').trim();
+        return cleaned ? cleaned.slice(0, 68) : 'Empty block...';
+      }
+      function countWords(str) {
+        const t = (str || '').trim();
+        return t ? t.split(/\s+/).length : 0;
+      }
+      function getNoteTextMetrics(note) {
+        let words = 0;
+        let chars = 0;
+        (note.modules || []).forEach(m => {
+          const chunks = [m.heading || ''];
+          if (m.type === 'checklist') {
+            (m.items || []).forEach(it => chunks.push(it.text || ''));
+          } else {
+            chunks.push(m.content || '');
+            if (m.url) chunks.push(m.url);
+          }
+          chunks.forEach(c => {
+            words += countWords(c);
+            chars += c.length;
+          });
+        });
+        return { words, chars };
+      }
+      function updateStats() {
+        const note = getActiveNote();
+        if (!note) return;
+        const { words, chars } = getNoteTextMetrics(note);
+        const count = (note.modules || []).length;
+        el.moduleCount.textContent = `${count} ${count === 1 ? 'BLOCK' : 'BLOCKS'}`;
+        el.wordCount.textContent = `${words} ${words === 1 ? 'WORD' : 'WORDS'}`;
+        el.charCount.textContent = `${chars} ${chars === 1 ? 'CHAR' : 'CHARS'}`;
+        el.printMirror.textContent = serializeNoteToPlainText(note);
+      }
+      function autoResize(ta) {
+        if (!ta) return;
+        ta.style.height = 'auto';
+        ta.style.height = Math.max(68, ta.scrollHeight + 2) + 'px';
+      }
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function slugify(str) {
+        return (str || 'note')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'note';
+      }
+      function formatShortDate(iso) {
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        } catch {
+          return '';
+        }
+      }
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2100);
+      }
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+      function copyText(text, successMsg) {
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(successMsg);
+          } catch {
+            showToast('Copy failed');
+          }
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+      function openModal(modal) { modal.classList.add('open'); }
+      function closeModal(modal) { modal.classList.remove('open'); }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      }
+      function safeOpenUrl(rawUrl) {
+        const u = (rawUrl || '').trim();
+        if (!u) {
+          showToast('Enter a URL first');
+          return;
+        }
+        const normalized = /^https?:\/\//i.test(u) ? u : `https://${u}`;
+        try {
+          const parsed = new URL(normalized);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            window.open(parsed.href, '_blank', 'noopener,noreferrer');
+          } else {
+            showToast('Only http/https links supported');
+          }
+        } catch {
+          showToast('Invalid URL');
+        }
+      }
+      /* =========================================================
+         RENDERING
+         ========================================================= */
+      function renderPaletteStrip() {
+        const presetHtml = PALETTES.map(p => {
+          const swatchesHtml = p.swatches.map(hex => `<span style="background:${hex}"></span>`).join('');
+          return `
+            <button type="button" class="theme-pill${state.theme === p.id ? ' active' : ''}" data-theme-id="${p.id}" title="${p.name} — ${p.sub}" aria-label="Switch to ${p.name} (${p.sub})">
+              <span class="theme-pill-icon" aria-hidden="true">${p.svg}</span>
+              <span class="mini-swatches" aria-hidden="true">${swatchesHtml}</span>
+            </button>
+          `;
+        }).join('');
+        const c = state.customColors;
+        const customSwatches = [c.bg, c.surface, c.primary, c.accent, c.ink]
+          .map(hex => `<span style="background:${hex}"></span>`).join('');
+        const customBtnHtml = `
+          <button type="button" class="theme-pill custom-pill${state.theme === 'custom' ? ' active' : ''}" id="btnCustomTheme" title="Custom Theme — click to edit colours" aria-label="Custom theme editor">
+            <span class="theme-pill-icon" aria-hidden="true">${getCustomIconSvg(c)}</span>
+            <span class="mini-swatches" aria-hidden="true">${customSwatches}</span>
+          </button>
+        `;
+        el.paletteStripButtons.innerHTML = presetHtml + customBtnHtml;
+        el.paletteStripButtons.querySelectorAll('[data-theme-id]').forEach(btn => {
+          btn.addEventListener('click', () => applyTheme(btn.dataset.themeId));
+        });
+        const customBtn = document.getElementById('btnCustomTheme');
+        if (customBtn) {
+          customBtn.addEventListener('click', () => {
+            applyTheme('custom', true);
+            renderCustomThemeEditor();
+            openModal(el.customThemeModal);
+          });
+        }
+      }
+      function renderCustomThemeEditor() {
+        const c = state.customColors;
+        el.customColorGrid.innerHTML = CUSTOM_THEME_FIELDS.map(f => `
+          <label class="color-field">
+            <span class="color-field-meta">
+              <span class="color-field-label">${f.label}</span>
+              <span class="color-field-hex" data-hex-readout="${f.key}">${c[f.key]}</span>
+            </span>
+            <input type="color" data-custom-color="${f.key}" value="${c[f.key]}" aria-label="${f.label} colour">
+          </label>
+        `).join('');
+        el.customColorGrid.querySelectorAll('[data-custom-color]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const key = inp.dataset.customColor;
+            state.customColors[key] = inp.value.toLowerCase();
+            const readout = el.customColorGrid.querySelector(`[data-hex-readout="${key}"]`);
+            if (readout) readout.textContent = state.customColors[key];
+            if (state.theme === 'custom') {
+              applyCustomCssVars(state.customColors);
+              el.titleIconSlot.innerHTML = getCustomIconSvg(state.customColors);
+              const metaTheme = document.querySelector('meta[name="theme-color"]');
+              if (metaTheme) metaTheme.setAttribute('content', state.customColors.bg);
+            }
+            renderPaletteStrip();
+            scheduleSave();
+          });
+        });
+      }
+      function renderPaletteReference() {
+        el.paletteReferenceList.innerHTML = PALETTES.map(p => {
+          const chips = p.swatches.map(hex => `
+            <button type="button" class="swatch-chip" data-copy-hex="${hex}" title="Copy ${hex}">
+              <span class="swatch-color" style="background:${hex}"></span>
+              <span class="swatch-hex">${hex}</span>
+            </button>
+          `).join('');
+          return `
+            <div class="swatch-card">
+              <div class="swatch-card-head">
+                <div class="swatch-card-title">
+                  <span style="width:24px;height:24px;display:inline-block;flex-shrink:0;">${p.svg}</span>
+                  <span>${p.name}</span>
+                  <span style="font-size:10px;color:var(--ink-muted);letter-spacing:0.06em;">${p.sub}</span>
+                </div>
+                <button type="button" class="tb-btn${state.theme === p.id ? ' primary' : ''}" data-use-theme="${p.id}">${state.theme === p.id ? 'Active' : 'Use'}</button>
+              </div>
+              <div class="swatch-row">${chips}</div>
+            </div>
+          `;
+        }).join('');
+        el.paletteReferenceList.querySelectorAll('[data-copy-hex]').forEach(btn => {
+          btn.addEventListener('click', () => copyText(btn.dataset.copyHex, `Copied ${btn.dataset.copyHex}`));
+        });
+        el.paletteReferenceList.querySelectorAll('[data-use-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyTheme(btn.dataset.useTheme);
+            renderPaletteReference();
+          });
+        });
+      }
+      function applyTheme(themeId, silent) {
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (themeId === 'custom') {
+          state.theme = 'custom';
+          document.documentElement.setAttribute('data-theme', 'custom');
+          applyCustomCssVars(state.customColors);
+          if (metaTheme) metaTheme.setAttribute('content', state.customColors.bg);
+          el.titleIconSlot.innerHTML = getCustomIconSvg(state.customColors);
+          el.titleModeBadge.textContent = 'CUSTOM';
+          el.statusThemeName.textContent = 'Custom';
+          renderPaletteStrip();
+          persistState(true);
+          if (!silent) showToast('Theme: Custom');
+          return;
+        }
+        clearCustomCssVars();
+        const pal = PALETTES.find(p => p.id === themeId) || PALETTES[0];
+        state.theme = pal.id;
+        document.documentElement.setAttribute('data-theme', pal.id);
+        if (metaTheme) metaTheme.setAttribute('content', pal.themeColor);
+        el.titleIconSlot.innerHTML = pal.svg;
+        el.titleModeBadge.textContent = pal.sub;
+        el.statusThemeName.textContent = pal.name;
+        renderPaletteStrip();
+        persistState(true);
+        if (!silent) showToast(`Theme: ${pal.name}`);
+      }
+      function applyEditorPrefs() {
+        const fs = FONT_SIZES[state.fontSizeIdx] || FONT_SIZES[1];
+        document.documentElement.style.setProperty('--editor-size', fs.px + 'px');
+        el.btnFontSize.textContent = `A: ${fs.label}`;
+        el.brandInput.value = state.brandText || DEFAULT_BRAND;
+        document.title = state.brandText || DEFAULT_BRAND;
+        document.body.classList.toggle('grid-on', state.gridOn);
+        el.btnToggleGrid.classList.toggle('is-on', state.gridOn);
+        document.body.classList.toggle('scanlines-on', state.scanlinesOn);
+        el.btnToggleScanlines.classList.toggle('is-on', state.scanlinesOn);
+        document.body.classList.toggle('sidebar-collapsed', state.sidebarCollapsed && window.innerWidth > 780);
+        el.modulesStack.querySelectorAll('textarea').forEach(autoResize);
+      }
+      function getFilteredNotes() {
+        const q = el.searchInput.value.trim().toLowerCase();
+        const sorted = [...state.notes].sort((a, b) => {
+          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          return new Date(b.updatedAt) - new Date(a.updatedAt);
+        });
+        if (!q) return sorted;
+        return sorted.filter(n => getNoteSearchBlob(n).includes(q));
+      }
+      function renderNoteList() {
+        const list = getFilteredNotes();
+        const total = state.notes.length;
+        el.noteCountLabel.textContent = total === 1 ? '1 ITEM' : `${total} ITEMS`;
+        el.searchClear.classList.toggle('show', el.searchInput.value.length > 0);
+        if (list.length === 0) {
+          el.noteList.innerHTML = `<div class="note-empty">No matching notes.<br>Try another keyword or click <strong>+ New</strong>.</div>`;
+          return;
+        }
+        el.noteList.innerHTML = list.map(note => {
+          const isActive = note.id === state.activeId;
+          const preview = getNotePreview(note);
+          const dateStr = formatShortDate(note.updatedAt);
+          const blockCount = (note.modules || []).length;
+          return `
+            <div class="note-item${isActive ? ' active' : ''}" role="option" aria-selected="${isActive}" data-note-id="${escapeHtml(note.id)}">
+              <div class="note-item-top">
+                <div class="note-item-title">
+                  ${note.pinned ? '<span class="pin-mark" title="Pinned">★</span>' : ''}
+                  <span>${escapeHtml(note.title || 'Untitled Note')}</span>
+                </div>
+                <div class="note-item-actions">
+                  <button type="button" class="mini-act${note.pinned ? ' pinned' : ''}" data-act="pin" data-id="${escapeHtml(note.id)}" title="${note.pinned ? 'Unpin' : 'Pin'} note" aria-label="${note.pinned ? 'Unpin' : 'Pin'} note">★</button>
+                  <button type="button" class="mini-act" data-act="rename" data-id="${escapeHtml(note.id)}" title="Rename note" aria-label="Rename note">✎</button>
+                  <button type="button" class="mini-act danger" data-act="delete" data-id="${escapeHtml(note.id)}" title="Delete note" aria-label="Delete note">×</button>
+                </div>
+              </div>
+              <div class="note-item-preview">${escapeHtml(preview)}</div>
+              <div class="note-item-meta">
+                <span>${blockCount} ${blockCount === 1 ? 'block' : 'blocks'}</span>
+                <span>${escapeHtml(dateStr)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        el.noteList.querySelectorAll('.note-item').forEach(item => {
+          item.addEventListener('click', (e) => {
+            if (e.target.closest('[data-act]')) return;
+            selectNote(item.dataset.noteId);
+            if (window.innerWidth <= 780) document.body.classList.remove('mobile-drawer-open');
+          });
+        });
+        el.noteList.querySelectorAll('[data-act]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const { act, id } = btn.dataset;
+            if (act === 'pin') togglePin(id);
+            if (act === 'rename') openRenameModal(id);
+            if (act === 'delete') openDeleteModal(id);
+          });
+        });
+      }
+      function renderActiveNote() {
+        const note = getActiveNote();
+        if (!note) return;
+        el.noteTitleInput.value = note.title || '';
+        el.btnPinCurrent.textContent = note.pinned ? '★ Pinned' : '☆ Pin';
+        el.btnPinCurrent.classList.toggle('is-on', note.pinned);
+        renderModules(note);
+        selectedStickerId = null;
+        renderPlacedStickers();
+        updateStats();
+      }
+      function renderModules(note) {
+        if (!note.modules || note.modules.length === 0) {
+          note.modules = [makeModule('text', { heading: 'Notes', content: '' })];
+        }
+        const total = note.modules.length;
+        el.modulesStack.innerHTML = note.modules.map((m, idx) => {
+          const typeLabel = m.type === 'checklist' ? 'CHECK' : (m.type === 'snippet' ? 'SNIPPET' : 'TEXT');
+          let bodyHtml = '';
+          if (m.type === 'checklist') {
+            const doneCount = (m.items || []).filter(it => it.done).length;
+            const totalItems = (m.items || []).length;
+            const rowsHtml = (m.items || []).map(it => `
+              <div class="check-row${it.done ? ' done' : ''}" data-item-id="${escapeHtml(it.id)}">
+                <input type="checkbox" class="check-box" data-check-toggle="${escapeHtml(it.id)}" ${it.done ? 'checked' : ''} aria-label="Toggle item">
+                <input type="text" class="check-text-input" data-check-text="${escapeHtml(it.id)}" value="${escapeHtml(it.text || '')}" placeholder="Checklist item...">
+                <button type="button" class="check-del" data-check-del="${escapeHtml(it.id)}" title="Remove item" aria-label="Remove item">×</button>
+              </div>
+            `).join('');
+            bodyHtml = `
+              <div class="checklist-items">${rowsHtml}</div>
+              <div class="check-footer">
+                <button type="button" class="tb-btn" data-add-check-item="${escapeHtml(m.id)}">+ Add item</button>
+                <span class="check-progress">${doneCount}/${totalItems} DONE</span>
+              </div>
+            `;
+          } else if (m.type === 'snippet') {
+            bodyHtml = `
+              <div class="snippet-url-row">
+                <input type="text" class="snippet-url-input" data-mod-url="${escapeHtml(m.id)}" value="${escapeHtml(m.url || '')}" placeholder="Optional URL (e.g. https://github.com/...)" aria-label="Quick link URL">
+                <button type="button" class="tb-btn" data-open-url="${escapeHtml(m.id)}">Open ↗</button>
+              </div>
+              <textarea class="snippet-code" data-mod-content="${escapeHtml(m.id)}" placeholder="Paste a command, quote, code snippet, or reference note...">${escapeHtml(m.content || '')}</textarea>
+              <div class="snippet-foot">
+                <button type="button" class="tb-btn" data-copy-snippet="${escapeHtml(m.id)}">Copy Snippet</button>
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <textarea class="mod-textarea" data-mod-content="${escapeHtml(m.id)}" placeholder="Write your section notes here...">${escapeHtml(m.content || '')}</textarea>
+            `;
+          }
+          return `
+            <article class="module-card${m.collapsed ? ' collapsed' : ''}" data-mod-id="${escapeHtml(m.id)}">
+              <header class="module-head">
+                <button type="button" class="mod-collapse" data-mod-act="collapse" data-mod-id="${escapeHtml(m.id)}" title="${m.collapsed ? 'Expand' : 'Collapse'} module" aria-label="${m.collapsed ? 'Expand' : 'Collapse'} module">${m.collapsed ? '▸' : '▾'}</button>
+                <span class="mod-type-tag ${m.type}">${typeLabel}</span>
+                <input type="text" class="mod-heading-input" data-mod-heading="${escapeHtml(m.id)}" value="${escapeHtml(m.heading || '')}" placeholder="Section heading..." aria-label="Editable module heading" spellcheck="false">
+                <div class="mod-actions">
+                  <button type="button" class="mod-btn" data-mod-act="up" data-mod-id="${escapeHtml(m.id)}" title="Move up" aria-label="Move module up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                  <button type="button" class="mod-btn" data-mod-act="down" data-mod-id="${escapeHtml(m.id)}" title="Move down" aria-label="Move module down" ${idx === total - 1 ? 'disabled' : ''}>↓</button>
+                  <button type="button" class="mod-btn" data-mod-act="dup" data-mod-id="${escapeHtml(m.id)}" title="Duplicate module" aria-label="Duplicate module">⧉</button>
+                  <button type="button" class="mod-btn danger" data-mod-act="del" data-mod-id="${escapeHtml(m.id)}" title="Delete module" aria-label="Delete module">×</button>
+                </div>
+              </header>
+              <div class="module-body">${bodyHtml}</div>
+            </article>
+          `;
+        }).join('');
+        bindModuleEvents(note);
+        el.modulesStack.querySelectorAll('textarea').forEach(autoResize);
+      }
+      function bindModuleEvents(note) {
+        // Heading edits
+        el.modulesStack.querySelectorAll('[data-mod-heading]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const mod = note.modules.find(m => m.id === inp.dataset.modHeading);
+            if (!mod) return;
+            mod.heading = inp.value;
+            note.updatedAt = new Date().toISOString();
+            updateStats();
+            renderNoteList();
+            scheduleSave();
+          });
+        });
+        // URL edits
+        el.modulesStack.querySelectorAll('[data-mod-url]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const mod = note.modules.find(m => m.id === inp.dataset.modUrl);
+            if (!mod) return;
+            mod.url = inp.value;
+            note.updatedAt = new Date().toISOString();
+            updateStats();
+            scheduleSave();
+          });
+        });
+        // Open URL buttons
+        el.modulesStack.querySelectorAll('[data-open-url]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mod = note.modules.find(m => m.id === btn.dataset.openUrl);
+            if (mod) safeOpenUrl(mod.url);
+          });
+        });
+        // Copy Snippet buttons
+        el.modulesStack.querySelectorAll('[data-copy-snippet]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mod = note.modules.find(m => m.id === btn.dataset.copySnippet);
+            if (!mod) return;
+            const out = mod.url ? `${mod.url}\n${mod.content || ''}`.trim() : (mod.content || '');
+            copyText(out, 'Snippet copied');
+          });
+        });
+        // Textarea content edits + Tab indent
+        el.modulesStack.querySelectorAll('[data-mod-content]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            const mod = note.modules.find(m => m.id === ta.dataset.modContent);
+            if (!mod) return;
+            mod.content = ta.value;
+            note.updatedAt = new Date().toISOString();
+            autoResize(ta);
+            updateStats();
+            renderNoteList();
+            scheduleSave();
+          });
+          ta.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+              e.preventDefault();
+              const start = ta.selectionStart;
+              const end = ta.selectionEnd;
+              ta.value = ta.value.slice(0, start) + '  ' + ta.value.slice(end);
+              ta.selectionStart = ta.selectionEnd = start + 2;
+              const mod = note.modules.find(m => m.id === ta.dataset.modContent);
+              if (mod) {
+                mod.content = ta.value;
+                note.updatedAt = new Date().toISOString();
+                updateStats();
+                scheduleSave();
+              }
+            }
+          });
+        });
+        // Checklist controls
+        el.modulesStack.querySelectorAll('[data-check-toggle]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const card = cb.closest('[data-mod-id]');
+            const mod = note.modules.find(m => m.id === card.dataset.modId);
+            if (!mod) return;
+            const item = mod.items.find(it => it.id === cb.dataset.checkToggle);
+            if (!item) return;
+            item.done = cb.checked;
+            cb.closest('.check-row').classList.toggle('done', item.done);
+            const prog = card.querySelector('.check-progress');
+            if (prog) {
+              const done = mod.items.filter(it => it.done).length;
+              prog.textContent = `${done}/${mod.items.length} DONE`;
+            }
+            note.updatedAt = new Date().toISOString();
+            scheduleSave();
+          });
+        });
+        el.modulesStack.querySelectorAll('[data-check-text]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const card = inp.closest('[data-mod-id]');
+            const mod = note.modules.find(m => m.id === card.dataset.modId);
+            if (!mod) return;
+            const item = mod.items.find(it => it.id === inp.dataset.checkText);
+            if (!item) return;
+            item.text = inp.value;
+            note.updatedAt = new Date().toISOString();
+            updateStats();
+            renderNoteList();
+            scheduleSave();
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const card = inp.closest('[data-mod-id]');
+              const mod = note.modules.find(m => m.id === card.dataset.modId);
+              if (!mod) return;
+              const newItem = { id: uid('c'), text: '', done: false };
+              const idx = mod.items.findIndex(it => it.id === inp.dataset.checkText);
+              mod.items.splice(idx + 1, 0, newItem);
+              note.updatedAt = new Date().toISOString();
+              renderModules(note);
+              updateStats();
+              scheduleSave();
+              const focusEl = el.modulesStack.querySelector(`[data-check-text="${newItem.id}"]`);
+              if (focusEl) focusEl.focus();
+            }
+          });
+        });
+        el.modulesStack.querySelectorAll('[data-check-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('[data-mod-id]');
+            const mod = note.modules.find(m => m.id === card.dataset.modId);
+            if (!mod) return;
+            mod.items = mod.items.filter(it => it.id !== btn.dataset.checkDel);
+            if (mod.items.length === 0) {
+              mod.items.push({ id: uid('c'), text: '', done: false });
+            }
+            note.updatedAt = new Date().toISOString();
+            renderModules(note);
+            updateStats();
+            scheduleSave();
+          });
+        });
+        el.modulesStack.querySelectorAll('[data-add-check-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mod = note.modules.find(m => m.id === btn.dataset.addCheckItem);
+            if (!mod) return;
+            const newItem = { id: uid('c'), text: '', done: false };
+            mod.items.push(newItem);
+            note.updatedAt = new Date().toISOString();
+            renderModules(note);
+            updateStats();
+            scheduleSave();
+            const focusEl = el.modulesStack.querySelector(`[data-check-text="${newItem.id}"]`);
+            if (focusEl) focusEl.focus();
+          });
+        });
+        // Header actions (collapse, up, down, duplicate, delete)
+        el.modulesStack.querySelectorAll('[data-mod-act]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.modAct;
+            const modId = btn.dataset.modId;
+            const idx = note.modules.findIndex(m => m.id === modId);
+            if (idx === -1) return;
+            if (act === 'collapse') {
+              note.modules[idx].collapsed = !note.modules[idx].collapsed;
+              renderModules(note);
+              persistState(false);
+            } else if (act === 'up' && idx > 0) {
+              const [moved] = note.modules.splice(idx, 1);
+              note.modules.splice(idx - 1, 0, moved);
+              note.updatedAt = new Date().toISOString();
+              renderModules(note);
+              scheduleSave();
+              showToast('Moved block up');
+            } else if (act === 'down' && idx < note.modules.length - 1) {
+              const [moved] = note.modules.splice(idx, 1);
+              note.modules.splice(idx + 1, 0, moved);
+              note.updatedAt = new Date().toISOString();
+              renderModules(note);
+              scheduleSave();
+              showToast('Moved block down');
+            } else if (act === 'dup') {
+              const orig = note.modules[idx];
+              const copy = JSON.parse(JSON.stringify(orig));
+              copy.id = uid('m');
+              copy.heading = (copy.heading || 'Section') + ' (copy)';
+              if (Array.isArray(copy.items)) {
+                copy.items.forEach(it => { it.id = uid('c'); });
+              }
+              note.modules.splice(idx + 1, 0, copy);
+              note.updatedAt = new Date().toISOString();
+              renderModules(note);
+              renderNoteList();
+              updateStats();
+              scheduleSave();
+              showToast('Block duplicated');
+            } else if (act === 'del') {
+              if (note.modules.length === 1) {
+                note.modules[0] = makeModule('text', { heading: 'Notes', content: '' });
+                showToast('Cleared last block');
+              } else {
+                note.modules.splice(idx, 1);
+                showToast('Block deleted');
+              }
+              note.updatedAt = new Date().toISOString();
+              renderModules(note);
+              renderNoteList();
+              updateStats();
+              scheduleSave();
+            }
+          });
+        });
+      }
+      /* =========================================================
+         NOTE & MODULE ACTIONS
+         ========================================================= */
+      function addModuleToActive(type) {
+        const note = getActiveNote();
+        if (!note) return;
+        const mod = makeModule(type);
+        note.modules.push(mod);
+        note.updatedAt = new Date().toISOString();
+        renderModules(note);
+        renderNoteList();
+        updateStats();
+        scheduleSave();
+        const headingEl = el.modulesStack.querySelector(`[data-mod-heading="${mod.id}"]`);
+        if (headingEl) {
+          headingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          headingEl.focus();
+          headingEl.select();
+        }
+        showToast(`Added ${type} block`);
+      }
+      function selectNote(id) {
+        if (!state.notes.some(n => n.id === id)) return;
+        state.activeId = id;
+        renderActiveNote();
+        renderNoteList();
+        persistState(true);
+      }
+      function createNewNote() {
+        const now = new Date().toISOString();
+        const note = {
+          id: uid('n'),
+          title: 'Untitled Note',
+          pinned: false,
+          createdAt: now,
+          updatedAt: now,
+          modules: [makeModule('text', { heading: 'Notes', content: '' })],
+          stickers: []
+        };
+        state.notes.unshift(note);
+        state.activeId = note.id;
+        el.searchInput.value = '';
+        renderNoteList();
+        renderActiveNote();
+        const saved = persistState(false);
+        el.noteTitleInput.focus();
+        el.noteTitleInput.select();
+        if (saved) showToast('New note created');
+        if (window.innerWidth <= 780) document.body.classList.remove('mobile-drawer-open');
+        return saved;
+      }
+      function togglePin(id) {
+        const note = state.notes.find(n => n.id === id);
+        if (!note) return;
+        note.pinned = !note.pinned;
+        renderNoteList();
+        if (note.id === state.activeId) {
+          el.btnPinCurrent.textContent = note.pinned ? '★ Pinned' : '☆ Pin';
+          el.btnPinCurrent.classList.toggle('is-on', note.pinned);
+        }
+        persistState(false);
+        showToast(note.pinned ? 'Note pinned' : 'Note unpinned');
+      }
+      function openRenameModal(id) {
+        const note = state.notes.find(n => n.id === id);
+        if (!note) return;
+        pendingRenameId = id;
+        el.renameInput.value = note.title || '';
+        openModal(el.renameModal);
+        setTimeout(() => { el.renameInput.focus(); el.renameInput.select(); }, 30);
+      }
+      function confirmRename() {
+        const note = state.notes.find(n => n.id === pendingRenameId);
+        if (!note) return;
+        note.title = el.renameInput.value.trim() || 'Untitled Note';
+        note.updatedAt = new Date().toISOString();
+        pendingRenameId = null;
+        closeModal(el.renameModal);
+        renderNoteList();
+        if (note.id === state.activeId) el.noteTitleInput.value = note.title;
+        persistState(false);
+        showToast('Note renamed');
+      }
+      function openDeleteModal(id) {
+        const note = state.notes.find(n => n.id === id);
+        if (!note) return;
+        pendingDeleteId = id;
+        el.deleteTargetName.textContent = `"${note.title || 'Untitled Note'}"`;
+        openModal(el.deleteModal);
+      }
+      function confirmDelete() {
+        if (!pendingDeleteId) return;
+        const idx = state.notes.findIndex(n => n.id === pendingDeleteId);
+        if (idx === -1) return;
+        state.notes.splice(idx, 1);
+        pendingDeleteId = null;
+        closeModal(el.deleteModal);
+        if (state.notes.length === 0) {
+          const fresh = defaultStarterNote();
+          state.notes.push(fresh);
+          state.activeId = fresh.id;
+        } else if (!state.notes.some(n => n.id === state.activeId)) {
+          state.activeId = state.notes[0].id;
+        }
+        renderNoteList();
+        renderActiveNote();
+        persistState(false);
+        showToast('Note deleted');
+      }
+      function exportJsonBackup() {
+        const payload = {
+          app: state.brandText || DEFAULT_BRAND,
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
+          customColors: state.customColors,
+          brandText: state.brandText,
+          sidePad: state.sidePad,
+          notes: state.notes
+        };
+        const stamp = new Date().toISOString().slice(0, 10);
+        triggerDownload(`bench-club-notes-${stamp}.json`, JSON.stringify(payload, null, 2), 'application/json');
+        showToast('JSON backup exported');
+      }
+      function handleImportFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const incomingRaw = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.notes) ? parsed.notes : null);
+            if (!incomingRaw || incomingRaw.length === 0) {
+              showToast('No notes found in JSON');
+              return;
+            }
+            const clean = incomingRaw.map(sanitizeNote).filter(Boolean);
+            if (clean.length === 0) {
+              showToast('Invalid note entries in JSON');
+              return;
+            }
+            pendingImportNotes = clean;
+            el.importSummaryText.textContent = `Found ${clean.length} ${clean.length === 1 ? 'note' : 'notes'} ready to import from "${file.name}".`;
+            openModal(el.importModal);
+          } catch {
+            showToast('Could not parse JSON file');
+          }
+        };
+        reader.readAsText(file);
+        el.importFileInput.value = '';
+      }
+      /* =========================================================
+         PWA MANIFEST & SERVICE WORKER HELPERS
+         ========================================================= */
+      function buildManifestJson() {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' shape-rendering='crispEdges'%3E%3Crect width='512' height='512' fill='%23161c0b'/%3E%3Crect x='160' y='64' width='192' height='64' fill='%23e64ea9'/%3E%3Crect x='192' y='128' width='128' height='96' fill='%23c20c58'/%3E%3Crect x='128' y='224' width='256' height='192' fill='%23d5e876'/%3E%3Crect x='96' y='384' width='320' height='64' fill='%23e64ea9'/%3E%3Crect x='192' y='288' width='32' height='32' fill='%23161c0b'/%3E%3Crect x='288' y='288' width='32' height='32' fill='%23161c0b'/%3E%3C/svg%3E";
+        return JSON.stringify({
+          name: state.brandText || DEFAULT_BRAND,
+          short_name: 'NOTEBOOK.EXE',
+          description: 'Modular retro pixel-palette notepad for everyday writing.',
+          start_url: './index.html',
+          scope: './',
+          display: 'standalone',
+          background_color: '#161c0b',
+          theme_color: '#161c0b',
+          icons: [
+            {
+              src: iconSvg,
+              sizes: 'any',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        }, null, 2);
+      }
+      function buildSwJs() {
+        return `const CACHE_NAME = 'bench-club-notepad-v2';
+const ASSETS = ['./', './index.html', './manifest.json'];
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => caches.match('./index.html')))
+  );
+});
+`;
+      }
+      function setupPwa() {
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          el.btnTriggerInstall.style.display = 'inline-flex';
+          el.pwaStatusNote.textContent = 'Your browser supports direct install — click "Install Window Now".';
+        });
+        const isHttp = location.protocol === 'https:' || location.protocol === 'http:';
+        if (isHttp && 'serviceWorker' in navigator && !location.hostname.includes('usercontent')) {
+          navigator.serviceWorker.register('./sw.js').then(() => {
+            el.pwaStatusNote.textContent = 'Ready for offline use on this device.';
+          }).catch(() => {
+            el.pwaStatusNote.textContent = 'Add the two bonus files above to your GitHub folder for smoother offline opening.';
+          });
+        } else {
+          el.pwaStatusNote.textContent = 'Running right from your computer — everything works offline.';
+        }
+      }
+      /* =========================================================
+         EVENT LISTENERS
+         ========================================================= */
+      el.brandInput.addEventListener('input', () => {
+        state.brandText = el.brandInput.value;
+        document.title = state.brandText.trim() || DEFAULT_BRAND;
+        scheduleSave();
+      });
+      el.noteTitleInput.addEventListener('input', () => {
+        const note = getActiveNote();
+        if (!note) return;
+        note.title = el.noteTitleInput.value;
+        note.updatedAt = new Date().toISOString();
+        renderNoteList();
+        updateStats();
+        scheduleSave();
+      });
+      document.querySelectorAll('[data-add-module]').forEach(btn => {
+        btn.addEventListener('click', () => addModuleToActive(btn.dataset.addModule));
+      });
+      el.searchInput.addEventListener('input', renderNoteList);
+      el.searchClear.addEventListener('click', () => {
+        el.searchInput.value = '';
+        renderNoteList();
+        el.searchInput.focus();
+      });
+      el.btnNewNote.addEventListener('click', createNewNote);
+      el.btnPinCurrent.addEventListener('click', () => {
+        const note = getActiveNote();
+        if (note) togglePin(note.id);
+      });
+      el.btnCopyNote.addEventListener('click', () => {
+        const note = getActiveNote();
+        if (!note) return;
+        copyText(serializeNoteToPlainText(note), 'Copied note text');
+      });
+      el.btnDownloadTxt.addEventListener('click', () => {
+        const note = getActiveNote();
+        if (!note) return;
+        const filename = `${slugify(note.title)}.txt`;
+        triggerDownload(filename, serializeNoteToPlainText(note), 'text/plain;charset=utf-8');
+        showToast(`Downloaded ${filename}`);
+      });
+      el.btnDownloadMd.addEventListener('click', () => {
+        const note = getActiveNote();
+        if (!note) return;
+        const filename = `${slugify(note.title)}.md`;
+        triggerDownload(filename, serializeNoteToMarkdown(note), 'text/markdown;charset=utf-8');
+        showToast(`Downloaded ${filename}`);
+      });
+      el.btnPrint.addEventListener('click', () => {
+        const note = getActiveNote();
+        el.printMirror.textContent = note ? serializeNoteToPlainText(note) : '';
+        window.print();
+      });
+      el.btnExportJson.addEventListener('click', exportJsonBackup);
+      const clearDialog = document.getElementById('clearDialog');
+      document.getElementById('clearNotebook').onclick = () => {
+        const n = state.notes.length, pinned = state.notes.filter(note=>note.pinned).length;
+        document.getElementById('clearSummary').textContent = 'Delete '+n+(n === 1 ? ' note' : ' notes')+' and all their blocks and stickers from this browser?'+(pinned ? ' Pinned notes included: '+pinned+'.' : '');
+        clearDialog.showModal();
+      };
+      document.getElementById('backupFirst').onclick = exportJsonBackup;
+      document.getElementById('cancelClear').onclick = () => clearDialog.close();
+      document.getElementById('confirmClear').onclick = () => {
+        if (!clearDialog.open) return;
+        clearDialog.close();
+        clearTimeout(saveTimer);
+        state.notes = [];
+        if (createNewNote()) showToast('Notes cleared · fresh page ready');
+      };
+      el.btnImportJson.addEventListener('click', () => el.importFileInput.click());
+      el.importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        handleImportFile(file);
+      });
+      el.btnFontSize.addEventListener('click', () => {
+        state.fontSizeIdx = (state.fontSizeIdx + 1) % FONT_SIZES.length;
+        applyEditorPrefs();
+        persistState(true);
+        showToast(`Font size: ${FONT_SIZES[state.fontSizeIdx].label}`);
+      });
+      el.btnToggleGrid.addEventListener('click', () => {
+        state.gridOn = !state.gridOn;
+        applyEditorPrefs();
+        persistState(true);
+        showToast(state.gridOn ? 'Paper grid on' : 'Paper grid off');
+      });
+      el.btnToggleScanlines.addEventListener('click', () => {
+        state.scanlinesOn = !state.scanlinesOn;
+        applyEditorPrefs();
+        persistState(true);
+        showToast(state.scanlinesOn ? 'CRT scanlines on' : 'CRT scanlines off');
+      });
+      el.btnToggleSidebar.addEventListener('click', () => {
+        if (window.innerWidth <= 780) {
+          document.body.classList.toggle('mobile-drawer-open');
+        } else {
+          state.sidebarCollapsed = !state.sidebarCollapsed;
+          applyEditorPrefs();
+          persistState(true);
+        }
+      });
+      el.mobileBackdrop.addEventListener('click', () => {
+        document.body.classList.remove('mobile-drawer-open', 'right-drawer-open');
+      });
+      el.btnOpenInstall.addEventListener('click', () => openModal(el.installModal));
+      el.btnDownloadManifest.addEventListener('click', () => {
+        triggerDownload('manifest.json', buildManifestJson(), 'application/manifest+json');
+        showToast('Downloaded manifest.json');
+      });
+      el.btnDownloadSw.addEventListener('click', () => {
+        triggerDownload('sw.js', buildSwJs(), 'application/javascript');
+        showToast('Downloaded sw.js');
+      });
+      el.btnTriggerInstall.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        el.btnTriggerInstall.style.display = 'none';
+      });
+      el.btnOpenPalettes.addEventListener('click', () => {
+        renderPaletteReference();
+        openModal(el.palettesModal);
+      });
+      el.btnOpenHelp.addEventListener('click', () => openModal(el.helpModal));
+      el.btnResetCustomTheme.addEventListener('click', () => {
+        state.customColors = { ...DEFAULT_CUSTOM_COLORS };
+        applyTheme('custom', true);
+        renderCustomThemeEditor();
+        showToast('Custom theme reset');
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modal = document.getElementById(btn.dataset.closeModal);
+          if (modal) closeModal(modal);
+        });
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal(backdrop);
+        });
+      });
+      el.btnConfirmDelete.addEventListener('click', confirmDelete);
+      el.btnConfirmRename.addEventListener('click', confirmRename);
+      el.renameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') confirmRename();
+      });
+      el.btnImportMerge.addEventListener('click', () => {
+        if (!pendingImportNotes) return;
+        const existingIds = new Set(state.notes.map(n => n.id));
+        let added = 0;
+        pendingImportNotes.forEach(n => {
+          if (existingIds.has(n.id)) n.id = uid('n');
+          state.notes.push(n);
+          added++;
+        });
+        pendingImportNotes = null;
+        closeModal(el.importModal);
+        renderNoteList();
+        renderActiveNote();
+        persistState(false);
+        showToast(`Merged ${added} ${added === 1 ? 'note' : 'notes'}`);
+      });
+      el.btnImportReplace.addEventListener('click', () => {
+        if (!pendingImportNotes) return;
+        state.notes = pendingImportNotes;
+        state.activeId = state.notes[0].id;
+        pendingImportNotes = null;
+        closeModal(el.importModal);
+        renderNoteList();
+        renderActiveNote();
+        persistState(false);
+        showToast(`Replaced with ${state.notes.length} ${state.notes.length === 1 ? 'note' : 'notes'}`);
+      });
+      document.addEventListener('keydown', (e) => {
+        const mod = e.ctrlKey || e.metaKey;
+        if (mod && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          persistState(false);
+          showToast('Saved locally');
+        } else if (mod && e.key.toLowerCase() === 'n') {
+          e.preventDefault();
+          createNewNote();
+        } else if (mod && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (window.innerWidth <= 780) {
+            document.body.classList.add('mobile-drawer-open');
+          } else if (state.sidebarCollapsed) {
+            state.sidebarCollapsed = false;
+            applyEditorPrefs();
+          }
+          el.searchInput.focus();
+        } else if (e.key === 'Escape') {
+          closeAllModals();
+          document.body.classList.remove('mobile-drawer-open');
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 780) document.body.classList.remove('mobile-drawer-open');
+        if (window.innerWidth > 1020) document.body.classList.remove('right-drawer-open');
+        applyEditorPrefs();
+        applyRightPanelPrefs();
+      });
+      /* =========================================================
+         STICKER PAD & CANVAS INTERACTIONS
+         ========================================================= */
+      function applyStickerPrefs() {
+        document.body.classList.toggle('stickers-locked', state.stickersLocked);
+        document.body.classList.toggle('stickers-hidden', state.stickersHidden);
+        el.btnLockStickers.textContent = state.stickersLocked ? '🔒 Locked' : '🔓 Unlocked';
+        el.btnLockStickers.classList.toggle('is-on', state.stickersLocked);
+        el.btnHideStickers.textContent = state.stickersHidden ? 'Hidden' : 'Visible';
+        el.btnHideStickers.classList.toggle('is-on', !state.stickersHidden);
+        if (state.stickersLocked || state.stickersHidden) {
+          selectedStickerId = null;
+          el.stickerHud.classList.remove('show');
+        }
+      }
+      function renderStickerPad() {
+        el.stickerGrid.innerHTML = STICKERS.map(st => `
+          <button type="button" class="sticker-tile" draggable="true" data-pad-sticker="${st.id}" title="Click or drag ${st.name}" aria-label="Add ${st.name} sticker">
+            ${st.svg}
+            <span class="sticker-tile-name">${escapeHtml(st.name)}</span>
+          </button>
+        `).join('');
+        el.stickerGrid.querySelectorAll('[data-pad-sticker]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const type = btn.dataset.padSticker;
+            const note = getActiveNote();
+            if (!note) return;
+            const scrollTop = el.editorScroll.scrollTop || 0;
+            const wrapW = el.editorCanvasWrap.clientWidth || 500;
+            const count = (note.stickers || []).length;
+            const jitterX = (count * 26) % 140;
+            const jitterY = (count * 18) % 100;
+            const x = Math.max(24, Math.min(wrapW - 96, Math.round(wrapW * 0.62) - 40 + jitterX));
+            const y = Math.max(16, Math.round(scrollTop + 42 + jitterY));
+            addStickerToNote(type, x, y);
+          });
+          btn.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/sticker-type', btn.dataset.padSticker);
+            e.dataTransfer.effectAllowed = 'copy';
+          });
+        });
+      }
+      function addStickerToNote(type, x, y) {
+        const note = getActiveNote();
+        if (!note) return;
+        if (!Array.isArray(note.stickers)) note.stickers = [];
+        if (state.stickersHidden) {
+          state.stickersHidden = false;
+          applyStickerPrefs();
+        }
+        const maxZ = note.stickers.reduce((m, s) => Math.max(m, s.z || 1), 0);
+        const st = {
+          id: uid('st'),
+          type,
+          x: Math.max(0, Math.round(x)),
+          y: Math.max(0, Math.round(y)),
+          scaleIdx: 1,
+          rot: (Math.random() * 14 - 7) | 0,
+          flip: false,
+          z: maxZ + 1
+        };
+        note.stickers.push(st);
+        selectedStickerId = st.id;
+        note.updatedAt = new Date().toISOString();
+        renderPlacedStickers();
+        positionStickerHud();
+        scheduleSave();
+      }
+      function renderPlacedStickers() {
+        const note = getActiveNote();
+        if (!note) return;
+        const list = Array.isArray(note.stickers) ? note.stickers : [];
+        el.stickerPadCount.textContent = `${list.length} ON NOTE`;
+        el.stickerBtnCount.textContent = list.length ? `(${list.length})` : '';
+        el.stickerLayer.innerHTML = list.map(st => {
+          const def = STICKERS.find(d => d.id === st.type);
+          if (!def) return '';
+          const sz = (STICKER_SCALES[st.scaleIdx] || STICKER_SCALES[1]).px;
+          const isSel = st.id === selectedStickerId && !state.stickersLocked && !state.stickersHidden;
+          const transform = `rotate(${st.rot || 0}deg) scaleX(${st.flip ? -1 : 1})`;
+          return `
+            <div class="placed-sticker${isSel ? ' selected' : ''}" data-placed-id="${escapeHtml(st.id)}"
+              style="left:${st.x}px;top:${st.y}px;width:${sz}px;height:${sz}px;z-index:${st.z || 1};transform:${transform};">
+              ${def.svg}
+            </div>
+          `;
+        }).join('');
+        el.stickerLayer.querySelectorAll('.placed-sticker').forEach(node => {
+          node.addEventListener('pointerdown', (e) => {
+            if (state.stickersLocked || state.stickersHidden) return;
+            e.stopPropagation();
+            const id = node.dataset.placedId;
+            const st = list.find(s => s.id === id);
+            if (!st) return;
+            selectedStickerId = id;
+            renderPlacedStickers();
+            const freshNode = el.stickerLayer.querySelector(`[data-placed-id="${id}"]`);
+            if (freshNode && freshNode.setPointerCapture) {
+              try { freshNode.setPointerCapture(e.pointerId); } catch {}
+            }
+            draggingStickerState = {
+              id,
+              pointerId: e.pointerId,
+              startX: e.clientX,
+              startY: e.clientY,
+              origX: st.x,
+              origY: st.y
+            };
+            positionStickerHud();
+          });
+        });
+        positionStickerHud();
+      }
+      function positionStickerHud() {
+        const note = getActiveNote();
+        if (!note || !selectedStickerId || state.stickersLocked || state.stickersHidden) {
+          el.stickerHud.classList.remove('show');
+          return;
+        }
+        const st = (note.stickers || []).find(s => s.id === selectedStickerId);
+        const node = el.stickerLayer.querySelector(`[data-placed-id="${selectedStickerId}"]`);
+        if (!st || !node) {
+          el.stickerHud.classList.remove('show');
+          return;
+        }
+        el.stHudSize.textContent = (STICKER_SCALES[st.scaleIdx] || STICKER_SCALES[1]).label;
+        el.stickerHud.classList.add('show');
+        const rect = node.getBoundingClientRect();
+        const hudW = el.stickerHud.offsetWidth || 168;
+        const left = Math.max(8, Math.min(window.innerWidth - hudW - 8, rect.left + rect.width / 2 - hudW / 2));
+        const top = rect.top > 52 ? rect.top - 36 : rect.bottom + 8;
+        el.stickerHud.style.left = `${Math.round(left)}px`;
+        el.stickerHud.style.top = `${Math.round(Math.max(8, top))}px`;
+      }
+      function mutateSelectedSticker(fn) {
+        const note = getActiveNote();
+        if (!note || !selectedStickerId) return;
+        const st = (note.stickers || []).find(s => s.id === selectedStickerId);
+        if (!st) return;
+        fn(st, note);
+        note.updatedAt = new Date().toISOString();
+        renderPlacedStickers();
+        scheduleSave();
+      }
+      // Global drag move / end for placed stickers
+      window.addEventListener('pointermove', (e) => {
+        if (!draggingStickerState) return;
+        const note = getActiveNote();
+        if (!note) return;
+        const st = (note.stickers || []).find(s => s.id === draggingStickerState.id);
+        if (!st) return;
+        const dx = e.clientX - draggingStickerState.startX;
+        const dy = e.clientY - draggingStickerState.startY;
+        const maxW = Math.max(100, (el.editorCanvasWrap.clientWidth || 600) - 36);
+        st.x = Math.max(0, Math.min(maxW, Math.round(draggingStickerState.origX + dx)));
+        st.y = Math.max(0, Math.round(draggingStickerState.origY + dy));
+        const node = el.stickerLayer.querySelector(`[data-placed-id="${st.id}"]`);
+        if (node) {
+          node.style.left = st.x + 'px';
+          node.style.top = st.y + 'px';
+        }
+        positionStickerHud();
+      });
+      window.addEventListener('pointerup', () => {
+        if (!draggingStickerState) return;
+        draggingStickerState = null;
+        scheduleSave();
+      });
+      // Drag from Sticker Pad onto canvas
+      el.editorCanvasWrap.addEventListener('dragover', (e) => {
+        if (e.dataTransfer.types && e.dataTransfer.types.includes('text/sticker-type')) {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'copy';
+        }
+      });
+      el.editorCanvasWrap.addEventListener('drop', (e) => {
+        const type = e.dataTransfer.getData('text/sticker-type');
+        if (!type) return;
+        e.preventDefault();
+        const rect = el.editorCanvasWrap.getBoundingClientRect();
+        const x = e.clientX - rect.left - 30;
+        const y = e.clientY - rect.top - 30;
+        addStickerToNote(type, x, y);
+      });
+      // Click empty space to deselect sticker
+      el.editorScroll.addEventListener('pointerdown', (e) => {
+        if (!e.target.closest('.placed-sticker') && !e.target.closest('.sticker-hud')) {
+          if (selectedStickerId) {
+            selectedStickerId = null;
+            renderPlacedStickers();
+          }
+        }
+      });
+      el.editorScroll.addEventListener('scroll', positionStickerHud);
+      // Sticker Pad buttons
+      el.btnToggleStickerPad.addEventListener('click', () => {
+        const isOpen = el.stickerPad.classList.toggle('open');
+        el.btnToggleStickerPad.classList.toggle('is-on', isOpen);
+      });
+      el.btnCloseStickerPad.addEventListener('click', () => {
+        el.stickerPad.classList.remove('open');
+        el.btnToggleStickerPad.classList.remove('is-on');
+      });
+      el.btnLockStickers.addEventListener('click', () => {
+        state.stickersLocked = !state.stickersLocked;
+        applyStickerPrefs();
+        renderPlacedStickers();
+        persistState(true);
+        showToast(state.stickersLocked ? 'Stickers locked' : 'Stickers unlocked');
+      });
+      el.btnHideStickers.addEventListener('click', () => {
+        state.stickersHidden = !state.stickersHidden;
+        applyStickerPrefs();
+        renderPlacedStickers();
+        persistState(true);
+      });
+      el.btnClearStickers.addEventListener('click', () => {
+        const note = getActiveNote();
+        if (!note || !note.stickers || note.stickers.length === 0) return;
+        note.stickers = [];
+        selectedStickerId = null;
+        renderPlacedStickers();
+        scheduleSave();
+        showToast('Cleared stickers on note');
+      });
+      // Mini HUD buttons
+      el.stHudSize.addEventListener('click', () => {
+        mutateSelectedSticker(st => {
+          st.scaleIdx = (st.scaleIdx + 1) % STICKER_SCALES.length;
+        });
+      });
+      el.stHudRotL.addEventListener('click', () => {
+        mutateSelectedSticker(st => { st.rot = (st.rot || 0) - 10; });
+      });
+      el.stHudRotR.addEventListener('click', () => {
+        mutateSelectedSticker(st => { st.rot = (st.rot || 0) + 10; });
+      });
+      el.stHudFlip.addEventListener('click', () => {
+        mutateSelectedSticker(st => { st.flip = !st.flip; });
+      });
+      el.stHudFront.addEventListener('click', () => {
+        mutateSelectedSticker((st, note) => {
+          const maxZ = (note.stickers || []).reduce((m, s) => Math.max(m, s.z || 1), 0);
+          st.z = maxZ + 1;
+        });
+      });
+      el.stHudDel.addEventListener('click', () => {
+        const note = getActiveNote();
+        if (!note || !selectedStickerId) return;
+        note.stickers = (note.stickers || []).filter(s => s.id !== selectedStickerId);
+        selectedStickerId = null;
+        renderPlacedStickers();
+        scheduleSave();
+        showToast('Sticker removed');
+      });
+      // Delete selected sticker with Delete/Backspace when not typing
+      document.addEventListener('keydown', (e) => {
+        if (!selectedStickerId) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+          e.preventDefault();
+          const note = getActiveNote();
+          if (!note) return;
+          note.stickers = (note.stickers || []).filter(s => s.id !== selectedStickerId);
+          selectedStickerId = null;
+          renderPlacedStickers();
+          scheduleSave();
+          showToast('Sticker removed');
+        }
+      });
+      /* =========================================================
+         PERSISTENT RIGHT-HAND SCRATCHPAD PANEL
+         ========================================================= */
+      function applyRightPanelPrefs() {
+        const sp = state.sidePad;
+        const isNarrow = window.innerWidth <= 1020;
+        el.rightTitleInput.value = sp.heading || 'SCRATCHPAD';
+        el.rightTextarea.value = sp.content || '';
+        el.rightPanel.setAttribute('data-mode', sp.mode || 'text');
+        el.btnRightModeText.classList.toggle('is-on', sp.mode !== 'checklist');
+        el.btnRightModeCheck.classList.toggle('is-on', sp.mode === 'checklist');
+        if (!isNarrow) {
+          el.rightPanel.style.width = `${sp.width || 360}px`;
+          document.body.classList.toggle('right-collapsed', Boolean(sp.collapsed));
+          document.body.classList.remove('right-drawer-open');
+        } else {
+          document.body.classList.add('right-collapsed');
+        }
+        renderRightChecklist();
+        updateRightStats();
+      }
+      function renderRightChecklist() {
+        const items = Array.isArray(state.sidePad.items) ? state.sidePad.items : [];
+        el.rightChecklistItems.innerHTML = items.map(it => `
+          <div class="check-row${it.done ? ' done' : ''}" data-sp-item="${escapeHtml(it.id)}">
+            <input type="checkbox" class="check-box" data-sp-toggle="${escapeHtml(it.id)}" ${it.done ? 'checked' : ''} aria-label="Toggle task">
+            <input type="text" class="check-text-input" data-sp-text="${escapeHtml(it.id)}" value="${escapeHtml(it.text || '')}" placeholder="Task item...">
+            <button type="button" class="check-del" data-sp-del="${escapeHtml(it.id)}" title="Remove task" aria-label="Remove task">×</button>
+          </div>
+        `).join('');
+        const doneCount = items.filter(it => it.done).length;
+        el.rightTaskProgress.textContent = `${doneCount}/${items.length} DONE`;
+        el.rightChecklistItems.querySelectorAll('[data-sp-toggle]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const it = state.sidePad.items.find(x => x.id === cb.dataset.spToggle);
+            if (!it) return;
+            it.done = cb.checked;
+            cb.closest('.check-row').classList.toggle('done', it.done);
+            const done = state.sidePad.items.filter(x => x.done).length;
+            el.rightTaskProgress.textContent = `${done}/${state.sidePad.items.length} DONE`;
+            scheduleSave();
+          });
+        });
+        el.rightChecklistItems.querySelectorAll('[data-sp-text]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const it = state.sidePad.items.find(x => x.id === inp.dataset.spText);
+            if (!it) return;
+            it.text = inp.value;
+            updateRightStats();
+            scheduleSave();
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const newItem = { id: uid('sp'), text: '', done: false };
+              const idx = state.sidePad.items.findIndex(x => x.id === inp.dataset.spText);
+              state.sidePad.items.splice(idx + 1, 0, newItem);
+              renderRightChecklist();
+              updateRightStats();
+              scheduleSave();
+              const f = el.rightChecklistItems.querySelector(`[data-sp-text="${newItem.id}"]`);
+              if (f) f.focus();
+            }
+          });
+        });
+        el.rightChecklistItems.querySelectorAll('[data-sp-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.sidePad.items = state.sidePad.items.filter(x => x.id !== btn.dataset.spDel);
+            renderRightChecklist();
+            updateRightStats();
+            scheduleSave();
+          });
+        });
+      }
+      function updateRightStats() {
+        if (state.sidePad.mode === 'checklist') {
+          const joined = (state.sidePad.items || []).map(it => it.text || '').join(' ');
+          const w = countWords(joined);
+          const c = joined.length;
+          el.rightStats.textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'} · ${c} ${c === 1 ? 'CHAR' : 'CHARS'}`;
+        } else {
+          const txt = el.rightTextarea.value || '';
+          const w = countWords(txt);
+          const c = txt.length;
+          el.rightStats.textContent = `${w} ${w === 1 ? 'WORD' : 'WORDS'} · ${c} ${c === 1 ? 'CHAR' : 'CHARS'}`;
+        }
+      }
+      function toggleRightPanel() {
+        if (window.innerWidth <= 1020) {
+          document.body.classList.toggle('right-drawer-open');
+        } else {
+          state.sidePad.collapsed = !state.sidePad.collapsed;
+          applyRightPanelPrefs();
+          persistState(true);
+        }
+      }
+      el.btnToggleRightPanel.addEventListener('click', toggleRightPanel);
+      el.btnCollapseRight.addEventListener('click', () => {
+        if (window.innerWidth <= 1020) {
+          document.body.classList.remove('right-drawer-open');
+        } else {
+          state.sidePad.collapsed = true;
+          applyRightPanelPrefs();
+          persistState(true);
+        }
+      });
+      el.rightTitleInput.addEventListener('input', () => {
+        state.sidePad.heading = el.rightTitleInput.value;
+        scheduleSave();
+      });
+      el.rightTextarea.addEventListener('input', () => {
+        state.sidePad.content = el.rightTextarea.value;
+        updateRightStats();
+        scheduleSave();
+      });
+      el.rightTextarea.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const st = el.rightTextarea.selectionStart;
+          const en = el.rightTextarea.selectionEnd;
+          el.rightTextarea.value = el.rightTextarea.value.slice(0, st) + '  ' + el.rightTextarea.value.slice(en);
+          el.rightTextarea.selectionStart = el.rightTextarea.selectionEnd = st + 2;
+          state.sidePad.content = el.rightTextarea.value;
+          updateRightStats();
+          scheduleSave();
+        }
+      });
+      el.btnRightModeText.addEventListener('click', () => {
+        state.sidePad.mode = 'text';
+        applyRightPanelPrefs();
+        persistState(true);
+      });
+      el.btnRightModeCheck.addEventListener('click', () => {
+        state.sidePad.mode = 'checklist';
+        if (!Array.isArray(state.sidePad.items) || state.sidePad.items.length === 0) {
+          state.sidePad.items = [{ id: uid('sp'), text: '', done: false }];
+        }
+        applyRightPanelPrefs();
+        persistState(true);
+      });
+      el.btnRightAddTask.addEventListener('click', () => {
+        const newItem = { id: uid('sp'), text: '', done: false };
+        state.sidePad.items.push(newItem);
+        renderRightChecklist();
+        updateRightStats();
+        scheduleSave();
+        const f = el.rightChecklistItems.querySelector(`[data-sp-text="${newItem.id}"]`);
+        if (f) f.focus();
+      });
+      el.btnRightCopy.addEventListener('click', () => {
+        let out = '';
+        if (state.sidePad.mode === 'checklist') {
+          out = (state.sidePad.items || []).map(it => `${it.done ? '[x]' : '[ ]'} ${it.text || ''}`).join('\n');
+        } else {
+          out = state.sidePad.content || '';
+        }
+        copyText(out, 'Scratchpad copied');
+      });
+      el.btnRightClear.addEventListener('click', () => {
+        el.clearPadName.textContent = (state.sidePad.heading || 'SCRATCHPAD').trim();
+        openModal(el.clearPadModal);
+      });
+      el.btnConfirmClearPad.addEventListener('click', () => {
+        if (state.sidePad.mode === 'checklist') {
+          state.sidePad.items = [{ id: uid('sp'), text: '', done: false }];
+          renderRightChecklist();
+        } else {
+          state.sidePad.content = '';
+          el.rightTextarea.value = '';
+        }
+        closeModal(el.clearPadModal);
+        updateRightStats();
+        persistState(false);
+        showToast('Scratchpad cleared');
+      });
+      // Resizable divider drag logic (desktop)
+      let resizingRight = false;
+      el.rightResizer.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth <= 1020) return;
+        e.preventDefault();
+        resizingRight = true;
+        document.body.classList.add('resizing-right');
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!resizingRight) return;
+        const winRect = el.rightPanel.closest('.window').getBoundingClientRect();
+        const desired = winRect.right - e.clientX;
+        const clamped = Math.max(240, Math.min(620, Math.round(desired)));
+        state.sidePad.width = clamped;
+        el.rightPanel.style.width = `${clamped}px`;
+        positionStickerHud();
+      });
+      window.addEventListener('pointerup', () => {
+        if (!resizingRight) return;
+        resizingRight = false;
+        document.body.classList.remove('resizing-right');
+        persistState(true);
+      });
+      /* =========================================================
+         INIT
+         ========================================================= */
+      loadState();
+      applyTheme(state.theme, true);
+      applyEditorPrefs();
+      renderNoteList();
+      renderStickerPad();
+      applyStickerPrefs();
+      applyRightPanelPrefs();
+      renderActiveNote();
+      markSaved();
+      setupPwa();
+    })();
+  </script>
+</body>
+</html>

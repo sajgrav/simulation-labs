@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biochemistry · Virtual lab</title>
+<style>
+:root{color-scheme:dark;--bg:#100f1c;--panel:#1c1b2d;--line:#484456;--milk:#fff9ed;--pink:#feb3d8;--mint:#a6efbc;--maize:#ffe28c;--muted:#ccc6d7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--milk);font:16px/1.48 system-ui,sans-serif}main{margin:auto;max-width:1250px;padding:0 3vw 28px}
+button,input,select{font:inherit;color:inherit;background:#292639;border:1px solid #706781;border-radius:6px;padding:10px 13px;min-height:44px;min-width:0;max-width:100%}button,select{cursor:pointer}button{font:bold 14px/1.3 monospace;box-shadow:0 3px #0c0b16}button:hover{border-color:var(--pink);filter:brightness(1.12)}button:active{transform:translateY(2px)}:focus-visible{outline:3px solid var(--maize);outline-offset:3px}
+.go,.alt,button.sel{background:var(--mint);border-color:var(--mint);color:#14251e}.alt,button.sel{background:var(--pink);border-color:var(--pink);color:#26152a}.sel:before{content:'✓ '}
+header,.row,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between,header{justify-content:space-between}header{padding:17px 0}.brand{letter-spacing:2px;font:900 21px monospace;color:var(--pink)}header span{color:var(--muted);font:13px monospace}
+small,.cap{font: bold 12px/1.6 monospace;letter-spacing:1.3px;color:var(--maize);text-transform:uppercase}.frame,aside,details.log{border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden}
+.frame{position:relative;background:#181525}.screen{width:100%;display:block;image-rendering:pixelated}
+#title{position:absolute;top:9%;width:100%;text-align:center;text-shadow:0 3px #1c1029}
+#ascii{display:inline-block;color:var(--pink);font:bold clamp(8px,1.25vw,14.8px)/.94 monospace;white-space:pre;text-align:left;margin:0;filter:drop-shadow(3px 4px #381c39)}
+#title h1{margin:14px 0 0;font: bold clamp(15px,2vw,28px) monospace;color:var(--maize);letter-spacing:.15em}
+#intro .frame{border-color:#8d6c93}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.choices button{padding:18px;text-align:left;font-size:19px;line-height:1.4}.choices span{display:block;font:15px/1.45 system-ui,sans-serif;margin-top:6px}.choices b{float:right}
+#play{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:16px;align-items:start}
+[hidden]{display:none!important}.bench{min-width:0}.station{padding:15px;background:#352636;border-top:5px solid #a16578;box-shadow:inset 0 3px #56394d}
+#rack{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px}
+.vial{background:transparent;border:1px solid transparent;box-shadow:none;display:flex;align-items:center;flex-direction:column;gap:6px;padding:6px 0;font: bold 14px monospace;color:#fce9f2}
+.vial.focus{background:#493345;border-color:var(--maize);color:var(--maize)}.vial.ready{color:var(--mint)}.vial.source{outline:2px solid var(--pink)}
+.tube,.well{position:relative;display:block;width:30px;height:65px;border:3px solid #d9f4f3;border-top:6px solid #feb3d8;background:#1f1c2e;clip-path:polygon(0 0,100% 0,100% 82%,70% 100%,30% 100%,0 82%);overflow:hidden}
+.tube:after,.well:after{content:'';position:absolute;top:5px;left:3px;height:55%;width:3px;background:#ffffff8c}
+.liquid{position:absolute;bottom:0;left:0;right:0;background:var(--mint);transition:height .3s}.well{clip-path:none;width:32px;height:32px;border:3px solid #c5c1d4;border-radius:50%}
+#plate{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding-top:10px}#pip{color:var(--mint);font:14px monospace}aside{padding:20px}
+h2{font:700 23px/1.25 monospace;margin:9px 0;color:var(--pink)}p{margin:9px 0 14px}b{font-weight:700}.muted,footer{color:var(--muted);font-size:14px}
+#task .row{margin:12px 0}#task input{width:110px;font: bold 18px monospace}#task select{width:100%}#task .go{flex:auto}
+label{font-weight:600;display:block;margin-top:10px}
+.formula{display:block;background:#12121e;border-radius:5px;color:var(--mint);padding:11px;font: bold 15px/1.6 monospace;margin:10px 0}
+summary{color:var(--maize);cursor:pointer;padding:7px 0;font-weight:600}details.log{margin:14px 0;padding:6px 14px}#feedback{border-left:3px solid var(--mint);padding-left:10px;color:var(--mint);margin:12px 0 0;font-size:15px}#feedback:empty{display:none}#feedback.bad{color:var(--maize);border-color:var(--maize)}
+#progress{display:flex;gap:5px;margin:0 0 14px}#progress i{height:5px;background:#484457;flex:auto}#progress i.done{background:var(--mint)}#progress i.active{background:var(--pink)}
+#results{padding:12px}table{width:100%;border-collapse:collapse;font:14px/1.7 monospace}td,th{text-align:right;padding:4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{color:var(--pink)}.view{padding:10px 0;overflow:auto}footer{padding:14px 0}
+svg{display:block;width:100%}#resume{margin:5px 0}#book{max-height:220px;overflow:auto;font:14px/1.7 monospace;padding:4px 0;white-space:pre-wrap}
+@media(max-width:850px){#play{grid-template-columns:1fr}.choices{grid-template-columns:1fr;gap:10px}.choices button{font-size:17px;padding:14px}aside{padding:14px}#play canvas{height:125px;object-fit:cover;object-position:center 72%}.station{padding:8px}.tube{width:23px;height:42px}.well{width:24px;height:24px}.vial{font-size:12px;gap:4px}.brand{font-size:17px}header{padding:12px 0}header button{padding:8px;font-size:12px}#title h1{margin-top:5px}#ascii{font-size:2.03vw}#intro canvas{min-height:255px;object-fit:cover}header span{display:none}#play{gap:10px}#play.withResults aside{grid-row:1}#rack,#plate{gap:1px}#rack{margin-top:4px}#plate{padding-top:2px}h2{font-size:20px}#play.withResults canvas,#play.withResults .station{display:none}.cap,small{font-size:11px}}
+#rackTitle{text-transform:none}#undo:disabled{opacity:.55;cursor:default}
+header{padding:13px 0}
+#play{grid-template-columns:minmax(0,1.55fr) minmax(355px,1fr)}
+.bench{display:contents}
+.frame,#pad{grid-column:1}
+aside{grid-column:2;grid-row:1/3}
+#title{top:11%}
+#ascii{font-size:clamp(8px,1.27vw,16px)}
+#lab{height:auto;object-fit:contain}
+#artboard{position:relative}
+.hot{position:absolute;border:2px dotted transparent;background:transparent;box-shadow:none;min-height:0;border-radius:0;padding:0}
+.hot:hover,.hot:focus-visible,.hot.lit{border-color:var(--maize);background:#ffe28c15}
+#play.withResults #artboard,#play.withResults .station{display:none}
+.tube{height:49px}
+.station{background:linear-gradient(#402d43,#312539);padding:10px 14px 13px;border-top:4px solid #ba82a8}
+#rack{background:linear-gradient(transparent 60%,#987795 60% 65%,#684963 65% 72%,transparent 72%);margin-top:4px}
+#rack .vial{gap:2px}
+.paper{position:relative;background:#ffdfed;color:#421e36;border:2px solid #ba82a8;border-radius:6px;box-shadow:0 4px #915b7a,0 7px #4c364d;padding:17px 17px 14px 34px;font:15px/1.4 system-ui,sans-serif}
+.paper:before{position:absolute;content:"";top:0;bottom:0;left:21px;border-right:1px solid #dc84ad;width:18px;background:radial-gradient(circle at 6px 15px,#332035 3px,#eca0c5 3.5px 4px,transparent 4.5px) 0 0/16px 27px;transform:translateX(-18px)}
+h3{font:bold 18px monospace;display:flex;gap:8px;align-items:center;margin:0}
+.paper button{background:#fff2f8;border:1px solid #98557a;color:#421e36;box-shadow:0 2px #b97a9e;min-height:37px;padding:7px 11px}
+.paper #fill{background:#511c42;color:#fff1f7}
+.paper p,#sheetMsg{font-size:14px;margin:8px 0 4px}
+.paper th,.paper td{color:#44203a;border-bottom:1px solid #d592b6;text-align:center;line-height:1.3;padding:4px 1px}
+.paper th{font-size:13px}
+.paper tr.current{background:#feb3d88a}
+.paper input{color:#4b1535;background:#fff5fb;border:1px dashed #a96791;border-radius:3px;padding:0 2px;min-height:28px;width:min(100%,78px);font:600 16px monospace;text-align:center;cursor:text}
+.paper input.invalid{border:2px solid #af0045}.paper input.correct{background:#f4ffcb}
+.paper :focus-visible{outline-color:#6b2269}
+#sheet table{table-layout:fixed}
+#sheet td:first-child{font-weight:bold}
+#notesPad{margin-top:19px}
+#personal{color:#3e1b35;display:block;background:repeating-linear-gradient(transparent 0 29px,#d592b6 29px 30px);width:100%;padding:0 4px;resize:vertical;min-height:120px;border:0;font:16px/30px monospace;margin:10px 0}
+#personal::placeholder{color:#83546b}
+#noteState{font-size:13px}
+#play.withResults #pad{grid-row:2}
+#pad{align-self:start}
+@media(max-width:850px){
+ #play{display:flex;flex-direction:column;gap:12px}
+ #play>*:not(.bench),.bench>.frame{width:100%}
+ #play.withResults aside{order:-1}
+ #pad{order:3}
+ #ascii{font-size:2.1vw}
+ .paper{padding:12px 8px 10px 26px}
+ .paper th{font-size:11px}
+ .paper td{font-size:12px}
+ .tube{height:37px}
+ .station{padding:7px}
+ .paper .row{gap:6px}
+ .paper button{min-height:41px}
+ h3{font-size:16px}
+}
+#pad h3 svg{width:30px;flex:none}
+#pad h3{white-space:nowrap}
+
+#guide{width:100%;margin:6px 0;color:var(--mint);font:bold 15px monospace}
+#lesson{font-size:15px;color:#f5eafa;margin:5px 0 10px}
+.guideBox{border-top:1px solid var(--line);padding-top:10px;margin-top:13px}
+#play #lab{height:auto;object-fit:contain}
+#jump{padding:5px 9px;min-height:36px;color:#feb3d8}
+#task p{margin:8px 0}
+aside{padding:16px}
+#pad button:disabled{opacity:.55}
+@media(max-width:430px){header .row{gap:5px}header button{padding:6px}#jump{padding:5px}#play.withResults #artboard{display:none}}
+.modeselect{margin:0 0 8px;padding-bottom:10px;border-bottom:1px solid #51475d}
+.modeselect button,.subtle{font-size:13px;min-height:36px;padding:6px 9px}
+.facts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font:14px monospace;color:#a6efbc}
+#task .question{color:#ffe28c;font-weight:700;margin:14px 0 4px;font-size:18px}
+#tips .subtle{margin-top:8px;color:#feb3d8}
+#targets,.pair{display:flex;gap:5px}
+#targets label,.pair label{min-width:0;flex:1;font-size:14px}
+#task #targets input,#task .pair input{display:block;width:100%;padding:5px}
+#task label.tick{display:flex;align-items:center;gap:9px;font-size:14px}
+#task #blank{width:20px;min-height:20px}
+#task form label{text-transform:capitalize}
+#task input[type=number]{appearance:textfield}
+#task input::-webkit-inner-spin-button{appearance:none}
+#rack .vial .con{color:#fff6db;font-size:12px}
+@media(max-width:850px){#play.simple #lab{max-height:100px;object-fit:cover;object-position:50% 58%}#play.simple .station{padding:5px}#play.simple .tube{height:29px}#play.simple aside{padding:12px}#play.simple #progress{margin-bottom:6px}}
+#skip{color:#feb3d8;border-color:#ba82a8;min-height:42px;padding:7px 12px;font-size:14px}#skip:hover,#skip:focus-visible{color:#161c0b;background:#feb3d8}#intro #title{top:7%;left:32.5%;width:35%;transform:rotate(-4deg);pointer-events:none}
+@media(max-width:850px){#intro #title{width:min(55%,218px);left:50%;transform:translateX(-50%) rotate(-4deg)}}
+#intro #decal{min-height:0;object-fit:contain;display:block;width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(2px 4px 0 #130e2b88)}
+</style></head><body><main>
+<header><div class="row"><div class="brand">✿</div><span> / BIOCHEMISTRY</span></div><div class="row"><button id="motion">Pause art</button><button id="jump" hidden onclick="$('pad').scrollIntoView({block:'center'})">✎ Plan</button><button id="home" hidden>Menu</button><button id="undo" hidden>Undo</button></div></header>
+<div id="intro"><div class="frame"><canvas class="screen" id="room" width="480" height="210"></canvas><div id="title"><canvas id="decal" width="168" height="58" role="img" aria-label="sajgrav · Saturn, a blue Zizina butterfly and a beaker"></canvas></div></div>
+<div class="choices"><button class="alt" onclick="start('mix')"><b>▶</b>01 / Mixing practice<span>Start here. Make five standards with one question at a time. Get hints or see the working as you go.</span></button><button class="go" onclick="start('bsa')"><b>▶</b>02 / BSA standard curve<span>Work through the whole assay, from an empty tube rack to finding the original protein concentration.</span></button></div>
+<button id="resume" hidden>↳ Continue saved bench</button><p class="muted">BSA = bovine serum albumin. New here? Start with mixing practice. You can open hints at any step.</p></div>
+<div id="play" hidden><div class="bench"><div class="frame"><div id="artboard"><canvas class="screen" id="lab" width="800" height="300" aria-label="Bench with BSA stock, diluent, pipettes, rack, reagents, plate reader and vortex mixer"></canvas><div id="equipment"></div></div>
+<div class="station"><div class="between"><small id="rackTitle"></small><span id="pip"></span></div><div id="rack"></div><div id="plate"></div></div>
+<div id="results" hidden></div></div></div>
+<section class="paper" id="pad">
+<div class="between"><h3><svg viewBox="0 0 19 20" width="30" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#40263b" d="M1 2h15v18H1z"/><path fill="#ed78ab" d="M2 3h13v16H2z"/><path fill="#fff1d7" d="M3 4h11v13H3z"/><path stroke="#40263b" stroke-width="2" d="M5 0v5m6-5v5"/><path stroke="#c56d94" d="M5 7h7M5 10h6m-6 3h4"/><path stroke="#48344c" stroke-width="4" d="M17 9l-6 7"/><path stroke="#ffe28c" stroke-width="2" d="M17 9l-6 7"/></svg>My mixing plan</h3>
+<div class="row"><button id="check" onclick="checkPlan()">Check</button><button id="fill" onclick="fillPlan()">✦ Auto-fill</button></div></div>
+<p id="explain"></p><div id="sheet"></div>
+<div id="sheetMsg" role="status"></div>
+</section>
+<aside><div id="progress"></div><div class="between"><small id="phase"></small><button type="button" id="skip" onclick="skipStep()" title="Complete this action automatically and move on">Skip step ⏭</button></div><h2 id="heading"></h2><div id="task"></div><div id="feedback" role="status"></div><div id="tips"></div><section class="guideBox"><label for="guide" class="cap">Step guide · browse any step</label><select id="guide"></select><p id="lesson"></p><button id="back">Return to current step</button></section></aside></div>
+<details id="journal" class="log" hidden><summary>Action log</summary><div id="book"></div><button onclick="download('notes')">Save notebook</button></details>
+<section class="paper" id="notesPad" hidden><div class="between"><h3><label for="personal" style="margin:0">✎ My bench notes</label></h3><button onclick="download('notes')">↓ Save notebook</button></div>
+<textarea id="personal" placeholder="Jot down your calculations, observations and questions…" rows="4"></textarea><div id="noteState" role="status"></div></section>
+<footer>Educational simulation · Synthetic readings · Practice quantities from your original BSA exercise. Follow your own course protocol in a physical lab.</footer>
+</main><script>
+const $=id=>document.getElementById(id),pink='#feb3d8',green='#a6efbc',yellow='#ffe28c',ink='#19142c';
+let pause=matchMedia('(prefers-reduced-motion: reduce)').matches, tick=0, intro=true;
+// Pixel window decal, drawn on a separate transparent layer.
+function banner(){
+ const ctx=$('decal').getContext('2d'), pixels=[], dark='#241734', cream='#fff1d9';
+ function rect(x,y,w,h,c){pixels.push([x,y,w,h,c])}
+ const inks={k:dark,w:cream,b:'#8addff',u:'#5361df',v:'#a09cff',g:'#65d6a6',l:'#d5e876',p:'#fe9ccb',r:'#e64ea9',y:'#ffcf6a',a:'#ed8a51'};
+ function sprite(x,y,rows,flip=false){
+ rows.split(' ').forEach((row,j)=>[...row].forEach((key,i)=>{if(inks[key])rect(x+(flip?-i:i),y+j,1,1,inks[key])}))
+ }
+ ctx.clearRect(0,0,168,58);
+ // Saturn with a tilted ring
+ sprite(6,19,'..........kkkkk ........kkwwyyykk .......kyyyyyyyyak ......kwwyyyyyyyaak.....kkk .....kyyyyaaaaaaaark.kkkppk .....kaaaaaaaarrrrkkkpppkk .....kyyyyyyyykkkppppkk ....kyyyyykkkppppkkk .kkkkyykkkppppkkkark kpppkkkppppkkkyyyaak kppppppkkkyyyyyyaark .kkkkkkkaaaaaaaarrk .......krrrrrrrrrk ........kkrrrrrkk ..........kkkkk');
+ // Paired grass-blue wings
+ for(const dir of [-1,1]){
+ sprite(82+dir,4,'...k ..k.....kkkk .k....kkbvvvk ....kkbbvvuuk ...kbbbbvvkuk ..kbbbvvvuuk .kbbvvvuuuk kbbvvuuukk kvvvuuuuk .kuvbbvvuk .kbvvuvvuk .kuvkkvukk ..kuuuukk ...kkkk',dir<0)
+ }
+ rect(81,10,3,2,dark);rect(82,12,1,8,dark);
+ // Graduated beaker
+ sprite(143,20,'kkkkkkkkkkkkkkkk kwwwwwwwwwwwwwk .kbkkkkkkkkkkk ..kwbbbbbbbbk ..kwbbbbwwwbk ..kwbbbbbbbbk ..kwbbbbbwwbk ..kwbbgggggbk ..kwggglllllk ..kwllllwwwlk ..kwlllgllllk ..kwlglllwwlk ..kwllllggllk ..kgggggggggk ..kwwwwwwwwwk ...kkkkkkkkk');
+ const font=['01111/10000/01110/00001/11110','01110/00001/01111/10001/01111','00110/00000/00110/00010/00010/10010/01100','01111/10001/10001/01111/00001/01110','10111/11000/10000/10000/10000','01110/00001/01111/10001/01111','10001/10001/10001/01010/00100'];
+ font.forEach((glyph,n)=>glyph.split('/').forEach((row,j)=>[...row].forEach((v,i)=>{
+ if(v==='1')rect(36+n*14+i*2,23+j*3-(n===2?6:0),3,3,j===0?'#ffd8ed':j>=4?'#ef6ea9':'#feb3d8')
+ })));
+ for(let [x,y] of [[37,14],[132,13],[140,42],[21,42]]){rect(x-2,y,5,1,inks.y);rect(x,y-2,1,5,inks.y)}
+ for(let r of [3,2,0])for(let [x,y,w,h,col] of pixels){
+ ctx.fillStyle=r===3?cream:r===2?dark:col;ctx.fillRect(x-r,y-r,w+2*r,h+2*r)
+ }
+ for(let [x,y] of [[149,15],[155,11],[49,12],[121,44]]){
+ ctx.fillStyle=(tick+x)%12<5?cream:inks.p;ctx.fillRect(x,y,2,2)
+ }
+}
+// Pixel scenery in a 480 by 210 grid.
+function scene(){
+ if(!intro)return benchArt();
+ const c=$('room').getContext('2d'),R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)},B=(x,y,w,h,col)=>{R(x-2,y-2,w+4,h+4,ink);R(x,y,w,h,col);R(x,y,w,2,'#ffffff38')},dot=(x,y,col)=>{R(x-2,y,5,1,col);R(x,y-2,1,5,col)},a=tick/6;
+ R(0,0,480,210,'#29243e');
+ for(let j=0;j<9;j++)for(let i=-1;i<21;i++)R(i*25+j%2*12,18*j,24,17,['#433956','#463c5c','#493e5f'][(i+1+j*7)%3])
+ B(100,5,280,130,'#8d77a3');R(104,9,272,121,'#211e3a');
+ for(let i=0;i<17;i++)R(104,65+i*4,272,4,'rgb('+(34+i*9)+','+(30+i*4)+','+(61+i*5)+')')
+ for(let i=0;i<44;i++){let x=i*73%268+106,y=i*47%74+11;if(intro&&x>138&&x<342&&y<70)continue;R(x,y,1,1,pink);if((tick+i*5)%31<4)dot(x,y,yellow)}
+ for(let i=0;i<28;i++){let y=96+i*23%30;R(104+i*10,y,10,130-y,'#3b3057');for(let k=0;k<3;k++)R(106+i*10+k*3,y+3,1,2,i%3?yellow:pink)}
+ for(let x of [142,335])R(x,8,4,122,'#69577e')
+ for(let x of [0,388]){
+ B(x,5,91,115,'#534462');for(let h of [50,104]){for(let i=0;i<5;i++){let u=x+7+i*16,v=h-17-i%3*5;B(u,v,10,h-v-3,['#9676ab','#619f96','#ae657e'][i%3]);R(u+1,v-5,8,4,i%2?yellow:pink);R(u,v+6,10,6,'#efe1bb');R(u+2,v+8,6,1,ink)}B(x,h,91,4,'#ac8095')}}
+ R(0,136,480,74,'#a96b85');R(0,139,480,60,'#704d68');R(0,201,480,9,'#422f4e');R(0,199,480,3,'#ef99ae')
+ for(let x=0;x<480;x+=48)R(x,140,1,58,'#644459')
+ for(let y of [162,188])R(0,y,480,1,'#583b54')
+ function flask(x,y,col,h){R(x-11,y+2,28,3,'#39294d');B(x-4,y-h,8,16,'#aeccd7');R(x-6,y-h,12,2,'#efffff');for(let j=0;j<h-12;j++){let d=Math.min(13,4+Math.floor(j*.75));R(x-d-2,y-h+12+j,2*d+4,1,ink);R(x-d,y-h+12+j,2*d,1,j<h-25?'#9cb9c8':col);R(x-d+1,y-h+12+j,2,1,'#fff4e5')}
+ for(let i=0;i<3;i++){let n=(tick+i*9)%23;R(x+Math.sin(n+i)*4,y-3-n,2,2,'#fffae3');if(n>14)R(x+i*4-5,y-h+14-n,2,2,col)}}
+ flask(23,169,green,44);flask(53,177,pink,36)
+ // microscope
+ B(77,163,63,8,'#b5c6d2');B(115,120,14,42,'#8b91af');B(103,105,20,20,'#dedde5');B(89,103,17,29,'#c5d6e0');B(91,93,13,10,'#635774');B(88,89,19,5,ink);B(94,132,7,7,yellow);B(79,144,39,4,'#514764');B(90,158,18,4,green);B(116,131,12,12,'#514764');R(120,135,4,4,pink)
+ // pipette stand
+ B(152,161,44,4,'#a09aba');B(171,109,5,51,'#998daa');B(151,112,45,4,'#d4bbcf')
+ for(let i=0;i<3;i++){let x=156+14*i;B(x,100,7,29,'#f5e9d6');R(x,95,7,7,[pink,yellow,green][i]);R(x+1,112,5,8,ink);R(x+2,129,3,17,'#e3dee9');R(x+3,146,1,7,green)}
+ B(321,123,83,49,'#a2a3c4');B(329,130,43,18,ink);R(326,157,73,10,'#413556');R(333,161,56,3,pink)
+ c.fillStyle=green;c.font='bold 9px monospace';c.fillText('750 nm',334,142);R(383,133,8,8,tick%12<6?green:'#528472');R(382,145,10,4,yellow)
+ for(let i=0;i<14;i++){let u=i*2.4,l=12+i*1.4;for(let j=0;j<l;j++){R(444+Math.cos(u)*j,135-j*(.85+Math.sin(u)*.45),4,5,i%2?'#468872':'#8ad398')}if(i%3===0)dot(446+Math.cos(u)*l,135-l*(.85+Math.sin(u)*.45),yellow)}
+ B(432,136,27,22,'#ef92b3');B(428,133,35,5,pink);R(439,145,2,3,ink);R(450,145,2,3,ink);R(444,149,4,1,ink)
+ // tube rack
+ for(let i=0;i<8;i++){let x=211+12*i;B(x,137,7,29,'#b9c6db');R(x-1,135,9,4,[pink,green,yellow][i%3]);R(x+1,163-i*2,5,2+i*2,[pink,green,yellow][i%3])}
+ B(205,150,102,5,'#a497c2');B(206,167,100,6,'#78658d');R(208,155,4,12,ink);R(299,155,4,12,ink)
+ for(let i=0;i<8;i++)for(let j=0;j<3;j++)R(199+i*10,182+j*5,7,3,(i+j)%2?'#f4d19b':'#b6bce6')
+ banner()
+}
+// Close-up work surface. Draw at 800 x 300 for finer pixel detail.
+let spinUntil=0;
+function benchArt(){
+ const c=$('lab').getContext('2d'),black='#211931',lit='#fff6e4',mint='#d5e876',rose='#feb3d8',lilac='#ad96cd',steel='#8995bb';
+ const r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x|0,y|0,w,h)},b=(x,y,w,h,k)=>{r(x-3,y-3,w+6,h+6,black);r(x,y,w,h,k);r(x,y,w,3,'#ffffff50');r(x+w-5,y+3,5,h-3,'#28173538')},
+ txt=(x,y,s,k=black,size=15)=>{c.fillStyle=k;c.font='bold '+size+'px monospace';c.textAlign='center';c.fillText(s,x,y)},
+ shadow=(x,y,w)=>{r(x-8,y,w+16,7,'#362637');r(x,y+7,w,4,'#51374b')};
+ r(0,0,800,300,'#382e4b');
+ for(let j=0;j<5;j++)for(let i=-1;i<10;i++){let x=i*98+j%2*49;r(x,30*j,96,28,['#645272','#5b4d6d','#604f71'][(i+4*j+3)%3]);r(x,30*j,96,2,'#756382')}
+ r(0,122,800,11,black);r(0,123,800,5,'#ac81a7');r(0,133,800,167,'#996983')
+ for(let j=0;j<41;j++)r(0,134+4*j,800,4,'rgba(38,23,56,'+(.49-j*.009)+')')
+ for(let x=-60;x<840;x+=144)for(let y=0;y<165;y+=3)r(x+(x-400)*y/980,134+y,2,3,'#69465f')
+ for(let y of [163,209,271])r(0,y,800,2,'#66455b')
+ // power rail
+ b(326,16,114,38,'#dbc9d7');for(let x of [341,375,409]){r(x,26,4,10,black);r(x+11,26,4,10,black);r(x+5,40,5,5,black)}
+ // plate reader, back right
+ shadow(567,161,210);b(564,27,211,132,'#c3b7d2');b(572,36,194,57,'#8b85a8');b(581,44,114,40,'#172834')
+ txt(638,70,S.p>=6?'READ ✓':'750 nm',mint,21)
+ for(let i=0;i<3;i++)b(710+i*18,57,11,14,[rose,yellow,tick%8<5?green:'#528872'][i])
+ b(584,107,172,29,'#47354e');r(589,116,162,14,black);r(596,121,148,6,lilac);txt(671,154,'PLATE READER',black,14)
+ // pipettes
+ shadow(222,173,102);b(228,160,94,11,lilac);b(271,28,10,133,steel);b(217,53,115,12,'#ffd4dd')
+ for(let i=0;i<3;i++){let x=224+i*39;const col=[yellow,rose,green][i];b(x+7,12,6,19,steel);b(x+2,8,16,7,col);b(x,29,20,58,lit);r(x,30,20,9,col);r(x+3,46,14,20,black);txt(x+10,60,['10','20','1k'][i],lit,10);b(x+4,87,12,16,col);b(x+7,104,6,25,'#bcdae2');r(x+9,130,3,14,lit)}
+ // tiny sticky note
+ b(505,14,48,62,yellow);r(511,9,34,11,'#f9c5d0');txt(529,42,'5 µL',black,14);txt(529,62,'× 8',black,14)
+ function bottle(x,y,w,h,col,word,sub){
+ shadow(x,y+h,w);b(x+14,y-20,w-28,24,'#cfdaed');b(x+7,y-39,w-14,27,col);
+ for(let j=13;j<w-9;j+=7)r(x+j,y-35,3,19,'#26122f45')
+ b(x+6,y,w-12,h,'#d4d4e4');b(x,y+10,w,h-10,'#c4bdda');r(x+4,y+5,w-8,18,'#d4d4e4')
+ r(x+4,y+30,w-8,h-35,col);r(x+6,y+32,w-12,3,'#fff6e5b0');r(x+9,y+11,5,h-21,'#ffffff77')
+ r(x+4,y+41,w-8,sub?49:26,lit);txt(x+w/2,y+60,word,black,w>80?18:15);if(sub)txt(x+w/2,y+80,sub,black,13)
+ }
+ bottle(13,79,91,120,rose,'BSA',S.c+' mg/mL');bottle(119,64,91,135,'#9fdbe6','DILUENT','0 mg/mL')
+ bottle(350,73,65,93,'#d5e876','A','');bottle(428,73,65,93,'#e8a9ed','B','')
+ // tip box and slanted lid
+ shadow(25,265,163);b(25,218,160,47,'#ac80aa');b(20,207,170,31,'#eab0cf');
+ for(let j=0;j<3;j++)for(let i=0;i<12;i++){let x=27+i*13,y=212+j*9;r(x,y,9,6,black);r(x+1,y,7,4,yellow);r(x+2,y+1,5,2,'#bd9152')}
+ txt(105,257,'FRESH TIPS',black,15)
+ // microtube rack
+ shadow(224,260,234);b(218,216,240,42,'#79648e')
+ for(let j=0;j<8;j++){
+ let x=226+j*29,ready=S.mixed[j]||(!mixOnly()&&j===6),selected=j===S.i&&S.p<=3;
+ b(x,192,20,50,'#b2cde3');r(x+4,199,12,34,ready?green:'#687794');r(x+3,197,3,33,lit);b(x-2,185,24,10,selected?yellow:j%2?rose:'#dab3e9')
+ }
+ b(215,219,247,14,'#ccaac9');for(let j=0;j<8;j++)txt(236+j*29,252,mixOnly()?(j<S.goals.length?(id(j)==='Blank'?'B':id(j)):'·'):['B','1','2','3','4','5','U','D'][j],lit,14)
+ // eight-well strip
+ b(252,270,190,20,'#e8dfed');for(let j=0;j<8;j++){let x=258+j*23;r(x,274,16,12,black);r(x+2,276,12,8,S.wells[j]?lilac:'#837699')}
+ // vortex mixer with moving cup
+ const spinning=performance.now()<spinUntil,dx=spinning?(tick%2?5:-5):0
+ shadow(482,274,143);b(482,200,143,68,'#9bbca1');b(490,179,127,30,'#abc9b6');b(524+dx,153,60,29,'#433954');b(517+dx,141,74,19,'#675a74');r(524+dx,145,60,8,black)
+ b(490,215,125,43,'#394457');txt(536,242,'VORTEX',lit,18);b(580,225,21,21,rose);r(589,226,3,9,black);r(499,248,9,5,spinning?mint:green)
+ // notebook and pencil
+ shadow(656,266,119);b(650,188,125,78,rose);r(659,195,109,62,'#ffe1ed')
+ for(let j=0;j<6;j++){r(655,199+j*10,9,4,black);r(669,203+j*10,92,1,'#da8aaf')}
+ txt(715,221,'MY PLAN',black,15);for(let j=0;j<16;j++)r(689+j*4,248-j,5,6,yellow)
+}
+function tools(){
+ const list=[['BSA stock',1,12,13,56],['Diluent',14,7,13,60],['Reagent A',43,10,9,44],['Reagent B',53,10,9,44],['Plate reader',70,8,27,46],['Vortex',60,49,19,43],['My plan',81,61,17,28]];
+ $('equipment').innerHTML='';
+ for(let [name,x,y,w,h] of list){
+ const button=document.createElement('button');button.className='hot';button.title=name;button.setAttribute('aria-label',name);button.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';
+ button.onclick=()=>{
+ if(name==='My plan')return $('pad').scrollIntoView({block:'center'});
+ if(name==='Vortex'){
+ if([1,2].includes(S.p)&&close(volume(S.i),S.v)){spinUntil=performance.now()+900;mixTube();return}
+ return msg('Vortex mixer · fill the current tube to its final volume before mixing.')}
+ if(name==='Plate reader'){if(S.p===5&&S.read===2)return readPlate();return msg('Read the plate after adding reagents, mixing and developing the colour.',false)}
+ if(S.simple&&[1,2].includes(S.p)&&$('dose')){let wanted=S.parts[S.i][0]===needAt(S.i)?buffer:S.i===7?unknown:stock;msg(name===wanted?'Correct bottle! Enter your volume below.':'For this step use '+wanted+'.',name!==wanted);if(name===wanted)$('dose').focus();return}
+ const control=[...document.querySelectorAll('.choice')].find(el=>el.textContent===name);
+ if(control)choose(control);else msg(name+' is not needed for this action. Follow the current step.',false)
+ };$('equipment').append(button)
+ }
+}
+const guideB=[
+ ['Label the rack','Label the blank, five standards, U and U/5. The blank contains diluent without protein. U is the original unknown. Use the pink page to plan your volumes.'],
+ ['Mix the standards','In guided mode enter the requested volume. In manual mode choose a bottle and tap Aspirate to draw it up. Dispense into the highlighted tube. Add the other liquid if needed. Mix each tube. A 0 µL addition is skipped.'],
+ ['Dilute the unknown','Make U/5 from one part unknown and four parts diluent. This gives a second reading in case U lies outside the standards.'],
+ ['Transfer to row A','Select a finished tube in the rack. Aspirate 5 µL and dispense into the well beneath it. Repeat through A8. Equal sample volumes keep the comparisons fair.'],
+ ['Add reagents','Select A first, then B. Set 25 µL per channel for A and 200 µL for B. The eight-channel pipette covers the whole row at once.'],
+ ['Develop & read','Mix the plate and advance the simulated clock by 15 minutes. Choose 750 nm for this exercise and read the plate. Each well has the same total volume.'],
+ ['Fit the curve','Place known concentrations on the horizontal axis and absorbance on the vertical axis. Fit the blank and five standards. The intercept accounts for background.'],
+ ['Solve the unknown','Pick an absorbance inside the calibration range. Subtract the intercept and divide by the slope. For U/5, multiply that result by five to recover U.'],
+ ['Record your result','Review the graph, record the original concentration in mg/mL and explain which reading you chose. Save your notebook and export the simulated data.']
+];
+const guideM=[['Optional setup','Before adding liquid, select Edit targets to choose the stock and targets in mg/mL and a final volume in µL. The target must not exceed the stock. Choose values that give whole µL transfers.'],['Mix your rack','Start with the highlighted tube. Work out the stock first, then add enough diluent to reach the final volume. Mix before moving on. Each standard starts from the original stock, not the previous tube.'],['Review the maths','Check that stock concentration times stock volume equals final concentration times final volume. Write down how you checked this.']];
+function guide(){
+ let list=mixOnly()?guideM:guideB,at=mixOnly()&&S.p===8?2:S.p;
+ $('guide').innerHTML=list.map(([title],j)=>'<option value="'+j+'">'+(j+1)+'. '+title+(j===at?' • now':'')+'</option>').join('');
+ const changeGuide=()=>{let j=+$('guide').value;$('lesson').textContent=list[j][1];$('back').hidden=j===at};
+ $('guide').value=at;$('guide').onchange=changeGuide;$('back').onclick=()=>{$('guide').value=at;changeGuide()};changeGuide()
+}
+// Written work is separate from the simulated liquid transfers.
+function planRows(){
+ if(mixOnly()&&!S.p)return [];
+ const out=(mixOnly()?S.goals:C).map((c,i)=>[id(i),c,Math.round(c*S.v/S.c),i]);
+ if(!mixOnly())out.push(['U/5','1 in 5',20,7]);
+ return out
+}
+function showPlan(){
+ S.plan??={};S.personal??='';
+ $('personal').value=S.personal;
+ const rows=planRows();
+ $('explain').textContent=rows.length?'Stock '+S.c+' mg/mL · '+S.v+' µL per tube. '+(mixOnly()?'':'Use U instead of BSA for U/5. ')+'Auto-fill writes the plan only.':'Set your concentrations and choose Go to bench to start your table.';
+ $('fill').disabled=$('check').disabled=!rows.length;
+ $('sheetMsg').textContent='';
+ $('sheet').innerHTML=rows.length?'<table><thead><tr><th>Tube</th><th>Target<br>mg/mL</th><th>BSA'+(mixOnly()?'':' / U')+'<br>µL</th><th>Diluent<br>µL</th><th>Total<br>µL</th></tr></thead><tbody>'+rows.map(([n,c,v,i])=>'<tr class="'+(S.i===i&&[1,2].includes(S.p)?'current':'')+'"><td>'+n+'</td><td>'+c+'</td>'+[0,1].map(j=>'<td><input maxlength="8" autocomplete="off" inputmode="decimal" aria-label="'+n+' '+(j?'diluent':i===7?'unknown':'BSA')+' microlitres" id="cell'+i+j+'"></td>').join('')+'<td id="sum'+i+'"></td></tr>').join('')+'</tbody></table>':'';
+ for(let [n,c,v,i] of rows){
+  S.plan[i]??=['',''];
+  for(let j of [0,1]){
+   let el=$('cell'+i+j);el.value=S.plan[i][j];
+   el.oninput=()=>{S.plan[i][j]=el.value;el.className='';$('sheetMsg').textContent='';totalRow(i);save()}
+  }
+  totalRow(i)
+ }
+}
+function totalRow(i){
+ const vals=S.plan[i];$('sum'+i).textContent=vals.every(x=>/^\d+(\.\d+)?$/.test(x.trim())&&+x<=1000)?fmt(+vals[0]+ +vals[1]):'—'
+}
+function checkPlan(){
+ let first='',good=0;
+ for(let [n,c,v,i] of planRows()){
+ let ok=true;
+ for(let j of [0,1]){
+ const e=$('cell'+i+j),match=/^\d+(\.\d+)?$/.test(e.value.trim())&&+e.value===(j?S.v-v:v);
+ e.className=match?'correct':'invalid';
+ if(!match){ok=false;first||=n+' · check '+(j?'the diluent. Subtract the sample from '+S.v+' µL.':i===7?'the unknown. Divide the total by five.':'the stock. Multiply the target by '+S.v+' and divide by '+S.c+'.')}
+ }
+ if(ok)good++
+ }
+ $('sheetMsg').textContent=good+' / '+planRows().length+' rows correct. '+(first||'✓ Your plan balances.')
+}
+function fillPlan(){
+ historyStack.push(JSON.stringify({...S,restorePlan:true}));
+ for(const [n,c,v,i] of planRows())S.plan[i]=[String(v),String(S.v-v)];
+ showPlan();save();$('undo').disabled=false;$('sheetMsg').textContent='✓ Table filled. Use Undo to restore your entries. No liquid transferred.'
+}
+function notebook(){
+ return ['Simulated bench · synthetic data','Stock '+S.c+' mg/mL','Tube | target mg/mL or dilution | stock or U µL | diluent µL | total µL',...planRows().map(([n,c,v,i])=>[n,c,...S.plan[i],$('sum'+i).textContent].join(' | ')),'','My notes',S.personal,'','Action log',...S.log,...(mixOnly()&&S.p===8?['Completed rack',...S.goals.map((x,i)=>id(i)+'  '+x+' mg/mL  |  '+S.parts[i][0]+' µL stock + '+S.parts[i][1]+' µL diluent')]:[])]
+}
+$('personal').oninput=()=>{S.personal=$('personal').value;save()}
+$('motion').onclick=()=>{pause=!pause;motionLabel()};function motionLabel(){$('motion').textContent=pause?'Animate art':'Pause art'}motionLabel();setInterval(()=>{if(!pause&&!document.hidden){tick++;scene()}},155)
+// Direct dilutions, original 750 nm teaching series. All volumes are in microlitres.
+const C=[0,.3,.6,.9,1.2,1.5],names=['Blank','S1','S2','S3','S4','S5','U','U/5'],stock='BSA stock',buffer='Diluent',unknown='Original U',key='sajgaj-bench-03',fmt=x=>Number(x.toFixed(5)),standard=i=>'Tube '+names[i],steps=['Plan','Standards','Unknown','Plate','Reagents','Reader','Curve','Unknown','Report'];
+let S,historyStack=[],memory='',chosen='',picked=-1;
+function start(mode){if(memory&&!confirm('Start a new bench? This replaces the saved session.'))return;historyStack=[];S={mode,goals:C.slice(1),simple:true,p:mode==="mix"?1:0,i:0,parts:Array.from({length:8},()=>[0,0]),mixed:Array(8).fill(false),wells:Array(8).fill(0),held:null,log:[],c:1.5,v:100,goal:.6};openBench()}
+const mixOnly=()=>S.mode==='mix', id=i=>mixOnly()?(S.goals[i]===0?'Blank':'S'+(i+(S.goals[0]===0?0:1))):names[i], target=i=>mixOnly()?S.goals[i]:C[i], volume=i=>S.parts[i][0]+S.parts[i][1], close=(x,y)=>Math.abs(x-y)<1e-6;
+function openBench(){tools();intro=false;$('intro').hidden=true;for(let k of ['play','home','undo','journal','notesPad','jump'])$(k).hidden=false;render();window.scrollTo(0,0)}
+function menu(){intro=true;$('intro').hidden=false;for(let k of ['play','home','undo','journal','notesPad','jump'])$(k).hidden=true;$('resume').hidden=!memory;scene();window.scrollTo(0,0)}
+$('home').onclick=menu;$('resume').onclick=()=>{S=JSON.parse(memory);openBench()}
+$('undo').onclick=()=>{if(historyStack.length){const old=S,prev=JSON.parse(historyStack.pop());S=prev;S.personal=old.personal;if(!prev.restorePlan&&(!mixOnly()||S.p>0)&&old.p!==0)S.plan=old.plan;delete S.restorePlan;render('Previous action undone.')}}
+function save(){memory=JSON.stringify(S);try{localStorage.setItem(key,memory);$('noteState').textContent='Saved on this browser · Download before starting a new session.'}catch{$('noteState').textContent='Session only. Download to keep your notes.'}}
+// Reuse the same transitions as manual operation, with one undo point per click.
+let skipping=false;
+function skipStep(){
+ if(S.p===8)return;
+ skipping=true;
+ try{
+  const {p,i}=S;
+  if(p===0){
+   if(mixOnly())return change('Kept the current practice targets.',()=>S.p=1);
+   return plan()
+  }
+  if(S.held)return dispense();
+  if(p<=2){
+   if(volume(i)===S.v)return mixTube();
+   const stockLeft=needAt(i)-S.parts[i][0],k=stockLeft?0:1;
+   const ml=stockLeft||S.v-volume(i),src=k?buffer:i===7?unknown:stock;
+   return change(ml+' µL '+src+' → '+id(i)+'.',()=>S.parts[i][k]+=ml)
+  }
+  if(p===3)return dispense({ml:5,src:standard(i)});
+  if(p===4)return dispense({ml:S.r?200:25,src:S.r?'Reagent B':'Reagent A'});
+  if(p===5){
+   if(S.read<2)return advanceReader();
+   $('nm').value='750';return readPlate()
+  }
+  if(p===6){$('axis').value='c';return fit()}
+  if(S.q===0)return sample(7);
+  $('answer').value=diluted()*(S.q===2?5:1);answer()
+ }finally{skipping=false}
+}
+function change(note,fn){if(skipping)note='Skipped · '+note;historyStack.push(JSON.stringify(S));S.log.push(note);fn();render(note)}
+function msg(txt,err=true){$('feedback').className=err?'bad':'';$('feedback').textContent=txt}
+function btn(text,act,cl='go'){return '<button class="'+cl+'" onclick="'+act+'">'+text+'</button>'}
+function num(k,label,value='',step='any'){return '<label for="'+k+'">'+label+'</label><input id="'+k+'" type=number step="'+step+'" inputmode="decimal" min="0" value="'+value+'">'}
+function tip(f,h,w=''){$('tips').innerHTML='<div class="formula">'+f+'</div><details><summary>Need a hint?</summary><p>'+h+'</p></details>'+(w?'<details><summary>Show the working</summary><p>'+w+'</p></details>':'')}
+function drawRack(){
+ let n=mixOnly()?S.goals.length:8,plate=S.p>=3&&!mixOnly();$('rackTitle').textContent=mixOnly()?groupTitle()+' · mg/mL':plate?'Tube rack • row A below':'Tube rack • 100 µL each';
+ $('pip').textContent=S.held?'Tip • '+S.held.ml+' µL':S.p>4?(mixOnly()?'Rack ready':'Plate ready'):'Tip empty';
+ $('rack').style.gridTemplateColumns='repeat('+n+',1fr)';
+ $('rack').innerHTML=Array.from({length:n},(_,i)=>{
+ let fill=i===6?90:Math.min(100,(volume(i)-(S.wells[i]?5:0))/S.v*100),ready=S.mixed[i]||i===6,focus=S.p>=1&&S.p<=3&&i===S.i;
+ return '<button class="vial '+(focus?'focus ':'')+(ready?'ready ':'')+(picked===i?'source':'')+'" onclick="tube('+i+')" aria-label="Tube '+id(i)+'">'+id(i)+(mixOnly()?'<span class="con">'+target(i)+'</span>':'')+'<span class="tube"><span class="liquid" style="height:'+fill+'%;background:'+(i>=6?'#feb3d8':i===0&&!mixOnly()?'#85cfee':'#a6efbc')+'"></span></span>'+(ready?'✓':fmt(volume(i)))+'</button>'}).join('');
+ $('plate').innerHTML=plate?S.wells.map((v,i)=>'<button class="vial '+(S.p==3&&i===S.i?'focus':'')+'" onclick="well('+i+')">A'+(i+1)+'<span class="well"><span class="liquid" style="height:'+(v?100:0)+'%;background:'+(S.p>=6?'hsl(236 65% '+(88-55*Math.min(1,S.y[i]/.2))+'%)':v==5?green:v==30?yellow:pink)+'"></span></span>'+v+'</button>').join(''):''
+}
+function tube(i){
+ if(S.p===3){if(S.held)return msg('The tip is loaded. Select well A'+(S.i+1)+'.');picked=i;chosen=standard(i);drawRack();$('pick').textContent=names[i]+' selected';msg('Selected '+names[i]+'. Set the pipette volume.',false);return}
+ if((S.p===1||S.p===2)&&S.held){if(i!==S.i)return msg('Dispense into '+id(S.i)+', the highlighted tube.');return dispense()}
+ if((S.p===1||S.p===2)&&i===S.i&&close(volume(i),S.v))return mixTube();
+ msg(i===6&&!mixOnly()?'U is the original unknown sample.':id(i)+' • '+fmt(S.parts[i][0])+' µL sample + '+fmt(S.parts[i][1])+' µL diluent.'+(S.wells[i]?' Transferred 5 µL. Remaining '+fmt(volume(i)-5)+' µL.':''),false)
+}
+function well(i){if(S.p===3&&S.held){if(i!==S.i)return msg('Check the label. '+names[S.i]+' belongs in A'+(S.i+1)+'.');dispense()}else msg('A'+(i+1)+' • '+names[i]+' • '+S.wells[i]+' µL total.',false)}
+function settings(){
+ return '<p>Make each tube from the same stock. Choose five increasing concentrations or practise a single tube.</p><label for="count">Practice set</label><select id="count" onchange="targetsForm()"><option value="5">Five standards</option><option value="1">One standard</option></select><div class="pair">'+num('c','Stock (mg/mL)',S.c)+num('v','Each tube (µL)',S.v)+'</div><label>Targets (mg/mL)</label><div id="targets"></div><label class="tick"><input type="checkbox" id="blank"> Include a separate blank (0 mg/mL)</label><div class="row">'+btn('Start mixing →','plan()')+'</div>'
+}
+function targetsForm(){
+ let single=$('count').value==='1';
+ $('targets').innerHTML=(single?[.6]:C.slice(1)).map((v,i)=>'<label>S'+(i+1)+'<input type="number" inputmode="decimal" step="any" id="goal'+i+'" value="'+v+'"></label>').join('');
+ $('blank').parentElement.hidden=single
+}
+function configure(){
+ change('Choose practice settings.',()=>{S.p=0;S.plan={}})
+}
+function planMix(){
+ const c=+$('c').value,v=+$('v').value,goals=Array.from($('targets').querySelectorAll('input'),e=>e.valueAsNumber);
+ if(!(c>=.01&&c<=100&&Number.isInteger(v)&&v>=1&&v<=1000))return msg('Choose 0.01–100 mg/mL stock and 1–1000 whole µL per tube.')
+ for(let [i,x] of goals.entries()){
+ if(!Number.isFinite(x)||x<0||x>c||(goals.length>1&&x<=0))return msg('Check S'+(i+1)+'. Targets must be positive and no stronger than the stock. Use the blank option for zero.')
+ if(i&&x<=goals[i-1])return msg('Increase the targets from left to right so each standard has a different concentration.')
+ if(Math.abs(x*v/c-Math.round(x*v/c))>1e-9)return msg('S'+(i+1)+' needs '+fmt(x*v/c)+' µL of stock. This pipette takes whole µL. Try another volume or target.')
+ }
+ if(goals.length===5&&$('blank').checked)goals.unshift(0);
+ change('Rack ready. '+c+' mg/mL stock · '+v+' µL per tube.',()=>Object.assign(S,{c,v,goals,p:1,i:0,plan:{}}))
+}
+function groupTitle(){return S.goals.length===1?'One standard':S.goals.length===6?'Five standards + blank':'Five standards'}
+function modeBar(){
+ return '<div class="between modeselect"><span class="cap">'+(S.simple?'Guided':'Manual pipette')+'</span>'+(!S.held?btn(S.simple?'Use manual pipette':'Switch to guided','swap()',''):'')+'</div>'
+}
+function swap(){S.simple=!S.simple;render()}
+function needAt(i){return i===7?20:Math.round(target(i)*S.v/S.c)}
+function guided(){
+ let i=S.i,v=S.v,u=i===7,x=u?0:target(i),need=needAt(i),dil=S.parts[i][0]===need,amount=dil?v-need-S.parts[i][1]:need,src=dil?'diluent':u?'unknown':'BSA stock',label=u?'U/5':id(i);
+ const first=mixOnly()&&i===0&&!volume(i),ratio=u?.2:x/S.c;
+ let prompt=first?'<p>We’ll make '+(S.goals.length===1?'one standard':'each tube separately')+' from the same stock. You work out the volumes. I’ll handle the pipette and fill empty plan cells as you mix.</p>':'';
+ let heading=label+' · '+(u?'1 in 5':x+' mg/mL');
+ let text='<div class="facts"><span>'+(u?'Original U':'Stock <b>'+S.c+'</b> mg/mL')+'</span><span>Final <b>'+v+' µL</b></span></div>'+prompt;
+ if(!amount){
+ text+='<p><b>'+S.parts[i][0]+' µL '+(u?'unknown':'stock')+' + '+S.parts[i][1]+' µL diluent = '+v+' µL</b></p><p>'+(need===0?'This is your protein-free blank.':need===v?'This tube is pure stock. No diluent needed.':u?'You have one part sample and four parts diluent.':'The diluent adds volume while the amount of protein stays the same.')+'</p>'+btn('Mix '+label+(mixOnly()&&i===S.goals.length-1?' & review ✓':' & continue →'),'mixTube()');
+ tip(u?'Dilution factor = '+v+' ÷ '+need+' = 5':'Check: '+S.c+' × '+need+' ÷ '+v+' = '+x+' mg/mL',u?'A fivefold dilution reduces the concentration to one fifth.':'Multiply the stock concentration by the stock volume and divide by the final volume.')
+ }else{
+ let question=dil?'How much diluent do you need?':'How much '+src+' do you need?';
+ let explanation=dil?(need?'You already added <b>'+need+' µL</b>. Fill the tube to '+v+' µL in total.':'The blank contains no protein. All the liquid comes from the diluent.'):u?'The unknown should make up one fifth of the final volume.':need===v?'The target is as strong as the stock. All the volume comes from stock.':'The target is <b>'+fmt(ratio*100)+'%</b> of the stock concentration. Use that same percentage of the final volume.';
+ let working=dil?v+' − '+need:u?v+' ÷ 5':x+' ÷ '+S.c+' × '+v;
+ text+='<p class="question">'+question+'</p><p>'+explanation+'</p><form onsubmit="event.preventDefault();addGuided()"><label for="dose">'+src+' (µL)</label><div class="row"><input id="dose" type="number" step="any" inputmode="decimal" placeholder="µL" autocomplete="off"><button class="go">Add to '+label+' →</button></div></form>';
+ tip(dil?'Diluent = final volume − sample volume':u?'Unknown = final volume ÷ 5':'Stock volume = target ÷ stock × final volume',dil?'How much space is left before you reach '+v+' µL?':u?'Divide the final volume into five equal parts. Only one is the unknown.':'Divide '+x+' by '+S.c+' first. Then multiply by '+v+'.',working+' = '+amount+' µL.');
+ $('tips').insertAdjacentHTML('beforeend',btn('Use the answer','showDose('+amount+')','subtle'))
+ }
+ if(first)text+='<button class="subtle" onclick="configure()">Edit targets / add blank</button>'
+ return [heading,text]
+}
+function showDose(v){$('dose').value=v;$('tips').querySelector('details:last-of-type').open=true;msg('See the working below, then press Add.',false)}
+function addGuided(){
+ const i=S.i,n=needAt(i),dil=S.parts[i][0]===n,v=dil?S.v-n:n,x=$('dose').valueAsNumber;
+ if(x!==v)return msg((!Number.isFinite(x)?'Type a volume.':x>v?'A little too much.':'You need more.')+' '+(dil?'Subtract '+n+' from '+S.v+'.':i===7?'Divide by five.':'Try target ÷ stock × final volume.')+' Your tube is unchanged.')
+ const src=dil?buffer:i===7?unknown:stock;
+ change('✓ '+x+' µL '+src+' added to '+id(i)+'.',()=>{S.parts[i][dil?1:0]=x})
+}
+function review(){
+ let total=0,rows=S.goals.map((x,i)=>{let [a,b]=S.parts[i];total+=a;return '<tr><td>'+id(i)+'</td><td>'+a+'</td><td>'+b+'</td><td>'+fmt(a*S.c/S.v)+'</td></tr>'}).join('');
+ return '<p>Each tube contains <b>'+S.v+' µL</b>. Here’s what you actually mixed.</p><table><tr><th>Tube</th><th>Stock<br>µL</th><th>Diluent<br>µL</th><th>Final<br>mg/mL</th></tr>'+rows+'</table><p>Stock used <b>'+total+' µL</b> · Diluent <b>'+(S.goals.length*S.v-total)+' µL</b></p><div class="formula">Protein (µg) = stock (mg/mL) × stock volume (µL)</div><p>In '+id(S.i)+', '+S.c+' × '+S.parts[S.i][0]+' = '+fmt(S.c*S.parts[S.i][0])+' µg of protein.</p>'+btn('Save my results','download(\'notes\')')
+}
+
+function plan(){
+ if(mixOnly())return planMix();
+ change('Rack labelled. Start with the protein-free blank.',()=>S.p=1)
+}
+function sourceButtons(list){return '<div class="row">'+list.map((s,i)=>'<button class="choice" onclick="choose(this)">'+s+'</button>').join('')+'</div>'}
+function choose(el){document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('lit',h.title===el.textContent));document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('sel',el===x));chosen=el.textContent;msg('Selected '+chosen+'.',false)}
+function pipe(list,dest,defaultV=''){
+ if(S.held)return '<p>Loaded <b>'+S.held.ml+' µL of '+S.held.src+'</b>. Tap '+dest+' on the bench or dispense below.</p><div class="row">'+btn('Dispense → '+dest,'dispense()')+btn('Eject tip','discard()','')+'</div>'
+ return (list?sourceButtons(list):'<p id="pick">Tap a tube on the rack to select it.</p>')+'<label for="vol">Pipette volume (µL)</label><div class="row"><input id="vol" type="number" inputmode="numeric" min="1" max="1000" value="'+defaultV+'">'+btn('Aspirate ↑','aspirate()')+'</div>'
+}
+function aspirate(){
+ let ml=+$('vol').value,i=S.i;
+ if(!chosen)return msg(S.p===3?'Select a tube on the rack first.':'Select a liquid first.')
+ if(!Number.isInteger(ml)||ml<1||ml>1000)return msg('Enter a positive whole number of microlitres up to 1000. Skip any zero-volume additions.')
+ if(S.p===3&&picked!==i)return msg('Check the plate map. A'+(i+1)+' needs '+names[i]+'.')
+ if(S.p===4&&chosen!==(S.r?'Reagent B':'Reagent A'))return msg('Check the reagent order. A goes first, then B.')
+ if(S.p<3&&i!==7&&chosen===unknown)return msg('Use the BSA stock for the standards.')
+ let expected=S.p===4?(S.r?200:25):S.p===3?5:null;
+ if(expected!==null&&ml!==expected)return msg('Check the required volume per well. Do not multiply by eight.')
+ if(S.p<3){
+ let k=chosen===buffer?1:0,need=i===7?20:Math.round(target(i)*S.v/S.c),left=(k?S.v-need:need)-S.parts[i][k];
+ if(left===0)return msg('No more '+chosen+' is needed here. Try the other liquid.')
+ if(ml!==left)return msg((ml>left?'Too much':'Too little')+' '+chosen+'. '+(k?'Subtract the required sample volume from the final volume.':i===7?'One part in five means one fifth of the total.':'Divide the target by the stock concentration, then multiply by the final volume.'))
+ }
+ change('Aspirated '+ml+' µL '+chosen+(S.p===4?' per channel.':'.'),()=>S.held={ml,src:chosen})
+}
+function discard(){change('Loaded tip discarded.',()=>S.held=null)}
+function dispense(load=S.held){
+ if(!load)return;
+ const {ml,src}=load,i=S.i;
+ change(src+' → '+(S.p===4?'row A':S.p===3?'A'+(i+1):id(i))+' • '+ml+' µL. Fresh tip ready.',()=>{
+ if(S.p<=2)S.parts[i][src===buffer?1:0]+=ml;
+ if(S.p===3){S.wells[i]=ml;if(++S.i===8){S.p=4;S.r=0}}
+ else if(S.p===4){S.wells=S.wells.map(x=>x+ml);if(++S.r===2){S.p=5;S.read=0}}
+ S.held=null})
+}
+function mixTube(){if(!close(volume(S.i),S.v))return;spinUntil=performance.now()+900;
+ change(id(S.i)+' mixed.',()=>{S.mixed[S.i]=true;
+ if(S.simple){S.plan[S.i]=S.plan[S.i].map((entry,j)=>entry||String(S.parts[S.i][j]))}
+ if(mixOnly()){if(S.i+1<S.goals.length)S.i++;else S.p=8;return}if(S.i===7){S.p=3;S.i=0}else if(++S.i===6){S.p=2;S.i=7}})}
+function render(note=''){
+ document.querySelectorAll('.hot').forEach(h=>h.classList.remove('lit'));chosen='';picked=-1;let {p,i,c,v}=S,task='',title='',phase=mixOnly()?['Plan','Mix','Review']:steps,ix=mixOnly()&&p===8?2:p;
+ $('phase').textContent=(ix+1)+' / '+phase.length+' · '+phase[ix];$('progress').innerHTML=phase.map((x,n)=>'<i class="'+(n<ix?'done':n===ix?'active':'')+'"></i>').join('');
+ $('undo').disabled=!historyStack.length;$('book').textContent=S.log.slice().reverse().join('\n');$('tips').innerHTML='';$('results').hidden=p<6||mixOnly();$('play').classList.toggle('withResults',!$('results').hidden)
+ if(p===0){
+ title=mixOnly()?'Choose your rack':'Label your rack';
+ if(mixOnly()){
+ task=settings();
+ tip('C₁V₁ = C₂V₂','C₁ is the stock concentration. V₁ is how much stock you take. C₂ and V₂ describe the finished solution. The protein mass is conserved.')
+ }else{
+ task='<p>Make six tubes of <b>100 µL each</b> from a <b>1.5 mg/mL BSA stock</b> and protein-free diluent. Each standard comes directly from the same stock.</p><p>Set aside the original unknown U and an empty tube for its fivefold dilution, U/5.</p><div class="row">'+btn('Label tubes & begin →','plan()')+'</div>'
+ tip('Protein mass (µg) = C (mg/mL) × V (µL)','One mg/mL equals one µg/µL. The blank has zero protein. Its absorbance tells us how much signal comes from the reagents and diluent.')
+ }}
+ if(p===1||p===2){
+ let u=p===2,con=u?null:target(i),need=u?20:Math.round(con*v/c),total=volume(i);
+ title=u?'Dilute the unknown':id(i)+' · '+con+' mg/mL';
+ task='<p>'+(u?'Make a <b>1 in 5</b> dilution of U. One part sample plus four parts diluent.':'Stock <b>'+c+' mg/mL</b> · Target <b>'+con+' mg/mL</b>')+'</p><p>Tube '+id(i)+' · <b>'+total+' / '+v+' µL</b><br>'+S.parts[i][0]+' µL '+(u?'sample':'stock')+' + '+S.parts[i][1]+' µL diluent</p>';
+ task+=total===v?btn('Mix '+id(i)+' ↻','mixTube()'):pipe([u?unknown:stock,buffer],id(i));
+ tip(u?'V sample = V final ÷ dilution factor':'V stock = C target × V final ÷ C stock',u?'Use 100 µL as the total, including the unknown.':con===0?'The blank contains only diluent. Skip the stock.':con===c?'The target is as concentrated as the stock. No diluent is needed.':'Calculate the stock first. The rest of the final volume is diluent. Aspirate means draw into the pipette. Dispense means release into the tube.',(u?'100 ÷ 5':con+' × '+v+' ÷ '+c)+' = '+need+' µL '+(u?'sample':'stock')+'. Add '+v+' − '+need+' = '+(v-need)+' µL diluent.');
+ 
+ }
+ if(p===3){
+ title='Load well A'+(i+1);task='<p>Transfer <b>5 µL</b> from <b>'+names[i]+'</b> to A'+(i+1)+'. Match each tube to the well directly below it.</p>'+pipe(null,'A'+(i+1),5);
+ tip('8 samples × 5 µL = 40 µL total','Each well receives one sample. Use the mixed standards, not the original stock. The simulator replaces the tip after each transfer. Tube numbers show preparation status.')
+ }
+ if(p===4){
+ let name=S.r?'B':'A';title='Add reagent '+name;task='<p>Use the eight-channel pipette. Each well needs <b>25 µL A</b>, then <b>200 µL B</b>. Set the volume for one channel.</p>'+pipe(['Reagent A','Reagent B'],'row A');
+ tip('Per well = 5 + 25 + 200 = 230 µL','The same reagent volumes go into every well, including the blank. Eight channels dispense simultaneously.','Reagent A totals 200 µL across the row. Reagent B totals 1,600 µL, or 1.6 mL, ignoring extra reservoir volume.')
+ }
+ if(p===5){
+ title=['Mix the plate','Develop the colour','Set the reader'][S.read];
+ task=['<p>Check that every well contains 230 µL. Mix to distribute the reagents evenly.</p>'+btn('Mix all wells ↻','advanceReader()'),'<p>The simulated colour reaction takes 15 minutes. Fast-forward the clock.</p>'+btn('Advance 15 minutes →','advanceReader()'),'<p>Your exercise specifies 750 nm. Choose the wavelength to measure absorbance.</p><select id="nm" aria-label="Wavelength"><option value="">Choose wavelength</option><option>280</option><option>595</option><option>750</option></select><div class="row">'+btn('Read plate','readPlate()')+'</div>'][S.read];
+ tip('A = −log₁₀(I / I₀)','Absorbance is unitless. A darker sample transmits less light at the measurement wavelength. The colour and clock are simulated.')
+ }
+ if(p===6){
+ title='Plot the standards';task='<p>Use the six known samples to calibrate the reader. Keep U and U/5 out of the fit.</p><label for="axis">What goes on the horizontal axis?</label><select id="axis"><option value="">Choose a variable</option><option value="a">Absorbance at 750 nm</option><option value="c">BSA concentration (mg/mL)</option></select><div class="row">'+btn('Fit my line →','fit()')+'</div>';
+ tip('A = mC + b','The independent variable is what you set when you prepared each standard. The reader gives the response. Fit the intercept because the blank can have a signal.')
+ }
+ if(p===7){
+ let {m,b}=S.fit;title=['Choose the usable reading','Find the diluted concentration','Undo the dilution'][S.q];
+ task='<p class="formula">A = '+m.toFixed(4)+' × C + '+b.toFixed(4)+'</p>';
+ task+=['<p>Standards span '+S.y[0].toFixed(4)+' to '+S.y[5].toFixed(4)+' absorbance. Which sample falls inside that interval?</p><div class="row">'+btn('U · '+S.y[6].toFixed(4),'sample(6)','')+btn('U/5 · '+S.y[7].toFixed(4),'sample(7)','')+'</div>','<p>U/5 reads <b>'+S.y[7].toFixed(4)+'</b>. Calculate its concentration to three decimal places.</p>'+num('answer','Diluted concentration (mg/mL)')+' '+btn('Check','answer()'),'<p>You found <b>'+diluted().toFixed(3)+' mg/mL</b> for U/5. What was the concentration in U before dilution?</p>'+num('answer','Original concentration (mg/mL)')+' '+btn('Check','answer()')][S.q];
+ tip(['A min ≤ A sample ≤ A max','C = (A − b) ÷ m','C original = C diluted × 5'][S.q],['Using an unknown beyond the standards is extrapolation. We have not established the response out there.','Subtract the intercept once. The blank is included in the fitted line. Do not subtract it a second time.','A fivefold dilution makes the measured sample five times weaker. The original was stronger.'][S.q],['U is above the highest standard. U/5 is inside the range.','('+S.y[7].toFixed(4)+' − '+b.toFixed(4)+') ÷ '+m.toFixed(4)+' ≈ '+diluted().toFixed(3)+' mg/mL.',diluted().toFixed(3)+' × 5 ≈ '+(5*diluted()).toFixed(2)+' mg/mL.'][S.q])
+ }
+ if(p===8){
+ title=mixOnly()?'Rack complete ✓':'Unknown solved ✓';
+ task=mixOnly()?review():'<p class="formula">Original U ≈ '+(5*diluted()).toFixed(2)+' mg/mL</p><p>You used the in-range dilution, then multiplied by five. The original reading was outside the calibration range.</p>'+btn('Export CSV for R','download("csv")'.replaceAll('"',"'"));
+ task+='<div class="row">'+btn('New session','menu()','alt')+'</div>'
+ }
+ $('play').classList.toggle('simple',S.simple);
+ if(p===1||p===2){
+ if(S.simple)[title,task]=guided();
+ if(mixOnly())$('phase').textContent='Tube '+(i+1)+' of '+S.goals.length+' · Mixing';
+ task=modeBar()+task;
+ }
+ if(mixOnly()&&p===1)$('progress').innerHTML=S.goals.map((_,j)=>'<i class="'+(j<i?'done':j===i?'active':'')+'"></i>').join('');
+  $('skip').hidden=p===8;
+ $('skip').title=p===0&&mixOnly()?'Keep current targets and leave settings':'Complete this action automatically and move on';
+ $('heading').textContent=title;$('task').innerHTML=task;if(mixOnly()&&!p)targetsForm();msg(note,false);drawRack();showPlan();guide();if(!$('results').hidden)results();save();scene()
+}
+function advanceReader(){change(S.read?'15 simulated minutes elapsed.':'All eight wells mixed.',()=>S.read++)}
+function readPlate(){
+ if($('nm').value!=='750')return msg('The wavelength must match this exercise. Check the display on the reader.')
+ change('A₇₅₀ recorded. Synthetic data.',()=>{S.p=6;S.x=C.map((c,i)=>S.parts[i][0]*S.c/S.v);S.y=[...S.x,3.5,3.5*S.parts[7][0]/100].map(x=>Math.round((x*.1145+.0043+1e-10)*10000)/10000)})
+}
+function fit(){
+ if($('axis').value!=='c')return msg('Put the known concentrations on x and the measured absorbances on y.')
+ let x=S.x,y=S.y.slice(0,6),sum=a=>a.reduce((s,z)=>s+z,0),mx=sum(x)/6,my=sum(y)/6;
+ let m=sum(x.map((v,i)=>(v-mx)*(y[i]-my)))/sum(x.map(v=>(v-mx)**2)),b=my-m*mx;
+ change('Fitted six standards including the blank.',()=>{S.fit={m,b};S.p=7;S.q=0})
+}
+function sample(i){if(S.y[i]>S.y[5]||S.y[i]<S.y[0])return msg('Outside calibration. The line is only supported between the blank and S5.');change('U/5 selected.',()=>S.q++)}
+function diluted(){return (S.y[7]-S.fit.b)/S.fit.m}
+function answer(){let value=$('answer').valueAsNumber,final=S.q===2,correct=diluted()*(final?5:1);
+ if(!(Math.abs(value-correct)<(final?.005:.00051)))return msg(final?'Multiply by five and round to two decimals.':'Subtract the intercept then divide by the slope. Use three decimals.')
+ change((final?'Original U':'U/5')+' ≈ '+correct.toFixed(final?2:3)+' mg/mL.',()=>{if(final)S.p=8;else S.q++})
+}
+function results(){
+ let graph='',X=x=>60+x*263,Y=y=>207-y*940;
+ if(S.fit){
+ graph='<svg viewBox="0 0 490 255" role="img" aria-label="Six simulated BSA standards and their fitted calibration line"><g fill="#eee5f2" font-family="monospace" font-size="13"><text x="12" y="16">A₇₅₀</text>';
+ for(let j=0;j<=4;j++){let y=Y(j*.05);graph+='<path stroke="#51495f" d="M60 '+y+'H460"/><text x="15" y="'+(y+4)+'">'+(j*.05).toFixed(2)+'</text>'}
+ graph+='<path stroke="'+green+'" stroke-width="2" d="M60 '+Y(S.fit.b)+' L'+X(1.5)+' '+Y(S.fit.b+1.5*S.fit.m)+'"/>';
+ S.x.forEach((x,i)=>graph+='<circle fill="'+pink+'" cx="'+X(x)+'" cy="'+Y(S.y[i])+'" r="5"/><text text-anchor="middle" x="'+X(x)+'" y="225">'+x.toFixed(1)+'</text>');
+ if(S.q>0)graph+='<path d="M60 '+Y(S.y[7])+'H'+X(diluted())+'V207" stroke="'+yellow+'" stroke-width="2" stroke-dasharray="4 3" fill="none"/><text x="'+(8+X(diluted()))+'" y="'+(Y(S.y[7])+15)+'" fill="'+yellow+'">U/5</text>';
+ graph+='<text x="252" y="249" text-anchor="middle">BSA before reagent addition (mg/mL)</text></g></svg>'
+ }
+ $('results').innerHTML=graph+'<table><tr><th>Well</th><th>Tube</th><th>mg/mL</th><th>A₇₅₀</th></tr>'+names.map((n,i)=>'<tr><td>A'+(i+1)+'</td><td>'+n+'</td><td>'+(i<6?S.x[i].toFixed(1):S.p===8?(diluted()*(i===6?5:1)).toFixed(3):'?')+'</td><td>'+S.y[i].toFixed(4)+'</td></tr>').join('')+'</table><p class="muted">Synthetic readings rounded to four decimals. Fitted values use full precision. The fit uses the blank and S1–S5 only. U is inferred from U/5.</p>'
+}
+function download(kind){
+ let csv=kind==='csv',data=csv?['well,tube,stock_or_sample_ul,diluent_ul,well_sample_ul,reagent_a_ul,reagent_b_ul,standard_mg_ml,A750,estimated_mg_ml,synthetic',...names.map((n,i)=>['A'+(i+1),n,...(i===6?['','']:S.parts[i]),5,25,200,i<6?S.x[i].toFixed(1):'',S.y[i].toFixed(4),i<6?'':(diluted()*(i===6?5:1)).toFixed(4),true].join(','))].join('\n'):notebook().join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:csv?'text/csv':'text/plain'}));a.download=csv?'SAJGAJ_BSA.csv':'SAJGAJ_notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+try{let old=localStorage.getItem(key);if(old&&JSON.parse(old).parts)memory=old}catch{}
+menu()
+</script></body></html>

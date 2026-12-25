@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAVI // SAJGAJ</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08050d;
+      --panel: #100d18;
+      --panel-2: #171322;
+      --line: #2d2640;
+      --text: #ddd7e8;
+      --muted: #8f88a3;
+      --accent: #7f6fa3;
+      --primary: #597a6b;
+      --secondary: #4c3568;
+      --hud: #9d8fb8;
+      --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    button, select, input[type="text"], input[type="number"], .file-lbl {
+      font: inherit;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 5px 9px;
+      outline: none;
+    }
+    button, select, .file-lbl { cursor: pointer; }
+    button:hover, select:hover, .file-lbl:hover { border-color: var(--accent); }
+    button.primary {
+      background: color-mix(in srgb, var(--accent) 26%, var(--panel-2));
+      border-color: var(--accent);
+    }
+    button.active {
+      background: var(--accent);
+      color: #0b0812;
+      border-color: var(--hud);
+      font-weight: 700;
+    }
+    input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: var(--line);
+      border-radius: 3px;
+      outline: none;
+      margin: 0;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--hud);
+      border: 1.5px solid var(--bg);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--hud);
+      border: 1.5px solid var(--bg);
+    }
+    input[type="color"] {
+      width: 30px;
+      height: 22px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* App Shell */
+    .shell {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Full-Bleed Visual Stage */
+    #stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    #view {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #stage:fullscreen { width: 100vw; height: 100vh; }
+    #stage:fullscreen .stage-bar,
+    #stage:fullscreen .eq-hud { opacity: 0; pointer-events: none; }
+
+    /* Minimal Floating Top Bar */
+    .stage-bar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .bar-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      background: rgba(10, 8, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid color-mix(in srgb, var(--line) 85%, var(--hud));
+      border-radius: 7px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--hud);
+      white-space: nowrap;
+    }
+    .sig-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+    .sig-dot.live { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .sig-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Equation HUD */
+    .eq-hud {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 15;
+      padding: 6px 10px;
+      background: rgba(10, 8, 16, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--hud);
+      pointer-events: none;
+      max-width: calc(100% - 24px);
+    }
+    .eq-hud.hidden { display: none; }
+    .eq-mode {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    /* Collapsible Control Drawer */
+    .drawer {
+      width: 390px;
+      max-width: 92vw;
+      height: 100%;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+      overflow: hidden;
+    }
+    .drawer.closed { display: none; }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .dtab {
+      border: none;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      padding: 9px 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .dtab:hover { color: var(--text); }
+    .dtab.active {
+      color: var(--hud);
+      border-bottom-color: var(--accent);
+      background: var(--panel);
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tab-pane { display: none; flex-direction: column; gap: 11px; }
+    .tab-pane.active { display: flex; }
+
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--hud);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Swatch-only Palettes */
+    .pal-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pal-btn {
+      display: inline-flex;
+      padding: 2px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 5px;
+    }
+    .pal-btn:hover { border-color: var(--hud); }
+    .pal-btn.active {
+      border-color: var(--hud);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .pal-btn span {
+      width: 9px;
+      height: 18px;
+      display: block;
+    }
+    .pal-btn span:first-child { border-radius: 2px 0 0 2px; }
+    .pal-btn span:last-child { border-radius: 0 2px 2px 0; }
+    .pal-btn.custom-btn { border-style: dashed; }
+
+    /* Modulation Matrix Rows */
+    .param-head, .param-row {
+      display: grid;
+      grid-template-columns: 78px minmax(48px, 1fr) 34px 72px minmax(36px, 0.75fr) 34px;
+      gap: 5px;
+      align-items: center;
+    }
+    .param-head {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .param-row label {
+      font-size: 11px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .param-row select, .color-row select {
+      padding: 3px 4px;
+      font-size: 10.5px;
+      background: var(--bg);
+      min-width: 0;
+    }
+    .num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .color-head, .color-row {
+      display: grid;
+      grid-template-columns: 32px minmax(44px, 1fr) 32px 72px minmax(36px, 0.75fr) 32px;
+      gap: 5px;
+      align-items: center;
+    }
+    .color-head {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Audio Meters */
+    .meters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .meter {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    .track {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin: 3px 0 2px;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--hud));
+    }
+    .meter span { color: var(--text); font-size: 9.5px; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .custom-theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .ct-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      font-size: 10.5px;
+    }
+    .ct-meta { display: flex; flex-direction: column; line-height: 1.2; }
+    .ct-hex { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); }
+
+    audio {
+      width: 100%;
+      height: 32px;
+      border-radius: 5px;
+    }
+
+    .status {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+      min-height: 15px;
+    }
+
+    .check-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 52px;
+      left: 12px;
+      z-index: 60;
+      padding: 6px 10px;
+      background: var(--panel-2);
+      color: var(--hud);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Modal for Custom Theme Popover */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 4, 10, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--panel);
+      border: 1px solid var(--hud);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(360px, 94vw);
+        box-shadow: -12px 0 32px rgba(0, 0, 0, 0.65);
+      }
+      .sig-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- FULL-BLEED INTERACTIVE STAGE -->
+    <div id="stage">
+      <canvas id="view" aria-label="WAVI audio-reactive psychedelic visual field"></canvas>
+
+      <div class="stage-bar">
+        <div class="bar-pill">
+          <span class="brand">◈ WAVI // SAJGAJ</span>
+          <span class="sig-dot" id="sigDot"></span>
+          <span class="sig-label" id="sigLabel">SIMULATED</span>
+        </div>
+        <div class="bar-pill">
+          <button type="button" id="btnFreeze">Freeze</button>
+          <button type="button" id="btnPng">PNG</button>
+          <button type="button" id="btnProject">2nd Screen</button>
+          <button type="button" id="btnFull">Fullscreen</button>
+          <button type="button" id="btnDrawer" class="primary">Controls</button>
+        </div>
+      </div>
+
+      <div class="eq-hud" id="eqHud">
+        <div class="eq-mode" id="eqMode">LIQUID INTERFERENCE</div>
+        <div id="eqText">ψ(a,b,t) = sin(3f·(a+b+warp)) + 0.67·sin(f·(9b−2.3a)+t)</div>
+      </div>
+    </div>
+
+    <!-- SLEEK COLLAPSIBLE CONTROL DRAWER -->
+    <aside class="drawer" id="drawer" aria-label="WAVI controls">
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="dtab active" data-tab="audio">Audio</button>
+        <button type="button" class="dtab" data-tab="motion">Motion</button>
+        <button type="button" class="dtab" data-tab="color">Colour</button>
+        <button type="button" class="dtab" data-tab="scenes">Scenes</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- TAB 1: AUDIO & SOURCE -->
+        <div class="tab-pane active" id="tab-audio">
+          <div class="card">
+            <div class="card-title"><span>Dark Muted Palettes</span><span id="activeThemeName">Nightshade</span></div>
+            <div class="pal-row" id="palRow"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Audio Source</div>
+            <div class="row">
+              <button type="button" id="btnDemo" class="primary">Play 126 BPM Synth</button>
+              <label class="file-lbl" for="audioFile">Load Audio</label>
+              <input type="file" id="audioFile" accept="audio/*">
+            </div>
+            <div class="row">
+              <button type="button" id="btnMic">Mic Input</button>
+              <button type="button" id="btnTabAudio">Tab Audio</button>
+              <button type="button" id="btnStopAudio">Stop</button>
+            </div>
+            <audio id="audioEl" controls></audio>
+            <div class="status" id="status" role="status">Simulated signal until you play audio. Stays in your browser.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">FFT Signal Meters</div>
+            <div class="meters" id="meters"></div>
+            <div class="grid-2">
+              <label style="font-size:11px;color:var(--muted);">Sensitivity: <strong id="gainVal" style="color:var(--text);">1.00</strong>
+                <input id="gain" type="range" min="0" max="3" step="0.05" value="1">
+              </label>
+              <label style="font-size:11px;color:var(--muted);">Smoothing: <strong id="smoothVal" style="color:var(--text);">0.72</strong>
+                <input id="smooth" type="range" min="0" max="0.96" step="0.01" value="0.72">
+              </label>
+            </div>
+            <label class="check-lbl"><input id="idle" type="checkbox" checked> Simulate pulse when idle</label>
+          </div>
+        </div>
+
+        <!-- TAB 2: GEOMETRY, MOTION & WAVE OVERLAY -->
+        <div class="tab-pane" id="tab-motion">
+          <div class="card">
+            <div class="card-title">Field Engine &amp; Wave Overlay</div>
+            <div class="grid-2">
+              <label style="font-size:11px;color:var(--muted);">Visual Field
+                <select id="shape" style="width:100%;margin-top:3px;">
+                  <option value="liquid">Liquid interference</option>
+                  <option value="ribbons">Flowing ribbons</option>
+                  <option value="vortex">Vortex manifold</option>
+                  <option value="rings">Concentric ripples</option>
+                  <option value="cells">Organic cells</option>
+                  <option value="folds">Kaleidoscopic folds</option>
+                  <option value="aurora">Aurora / nebula</option>
+                </select>
+              </label>
+              <label style="font-size:11px;color:var(--muted);">Wave Overlay
+                <select id="overlayMode" style="width:100%;margin-top:3px;">
+                  <option value="lissajous">Lissajous knot</option>
+                  <option value="superposition">Superposition ψ</option>
+                  <option value="standing">Standing nodes</option>
+                  <option value="polar">Polar Fourier</option>
+                  <option value="none">None (field only)</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid-2">
+              <label style="font-size:11px;color:var(--muted);">Overlay Alpha: <strong id="ovAlphaVal" style="color:var(--text);">0.55</strong>
+                <input id="ovAlpha" type="range" min="0" max="1" step="0.02" value="0.55">
+              </label>
+              <label style="font-size:11px;color:var(--muted);">Harmonics: <strong id="ovHarmVal" style="color:var(--text);">5</strong>
+                <input id="ovHarm" type="range" min="1" max="12" step="1" value="5">
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">01 / Geometry &amp; Modulation Matrix</div>
+            <p class="hint">Base = resting value · Source = FFT band · Depth = signed response (negative inverts).</p>
+            <div class="param-head">
+              <span>Param</span><span>Base</span><span></span><span>Source</span><span>Depth</span><span></span>
+            </div>
+            <div id="geometry" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: COLOUR & TEXTURE -->
+        <div class="tab-pane" id="tab-color">
+          <div class="card">
+            <div class="card-title">7-Stop Fluid Gradient LUT</div>
+            <p class="hint">Each stop blends across the field and can react independently to any audio band.</p>
+            <div class="color-head">
+              <span>Hex</span><span>Level</span><span></span><span>Source</span><span>Depth</span><span></span>
+            </div>
+            <div id="colors" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">02 / Optics, Trails &amp; Texture</div>
+            <div class="param-head">
+              <span>Param</span><span>Base</span><span></span><span>Source</span><span>Depth</span><span></span>
+            </div>
+            <div id="texture" style="display:flex;flex-direction:column;gap:6px;"></div>
+            <div class="row" style="margin-top:4px;">
+              <label class="check-lbl"><input id="soft" type="checkbox" checked> Smooth pixels</label>
+              <label class="check-lbl"><input id="crt" type="checkbox"> Scanlines</label>
+              <label class="check-lbl"><input id="showEq" type="checkbox" checked> Math HUD</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SCENES & PRESETS -->
+        <div class="tab-pane" id="tab-scenes">
+          <div class="card">
+            <div class="card-title">Quick Scene Actions</div>
+            <div class="grid-2">
+              <button type="button" id="btnRandom" class="primary">✦ Randomize</button>
+              <button type="button" id="btnReset">↺ Reset Defaults</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Save / Load Local Scenes</div>
+            <div class="row">
+              <input id="presetName" type="text" maxlength="80" value="Midnight wave" style="flex:1 1 auto;min-width:120px;" aria-label="Scene name">
+              <button type="button" id="btnSaveScene" class="primary">Save</button>
+            </div>
+            <div class="row">
+              <select id="savedScenes" style="flex:1 1 auto;" aria-label="Saved scenes">
+                <option value="">Saved scenes…</option>
+              </select>
+              <button type="button" id="btnLoadScene">Load</button>
+              <button type="button" id="btnDelScene">Delete</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Portable JSON &amp; Projection</div>
+            <div class="row">
+              <button type="button" id="btnExportJson">Export JSON</button>
+              <label class="file-lbl" for="importJson">Import JSON</label>
+              <input type="file" id="importJson" accept="application/json,.json">
+            </div>
+            <p class="hint">Click <strong>2nd Screen</strong> at the top to pop the visual onto a projector or external monitor while keeping this control drawer on your main screen. Double-click the projector window for fullscreen.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- CUSTOM THEME COLOUR PICKER POP-UP -->
+  <div class="modal-bg" id="customModal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal">
+      <div class="card-title" style="font-size:11px;">
+        <span id="customModalTitle">Custom Muted Palette</span>
+        <button type="button" id="btnCloseCustom" style="padding:2px 7px;">×</button>
+      </div>
+      <p class="hint">Adjust your custom UI &amp; wave colours live. Saved automatically in your browser without changing the 5 presets.</p>
+      <div class="custom-theme-grid" id="customGrid"></div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" id="btnResetCustom">Reset Custom</button>
+        <button type="button" id="btnDoneCustom" class="primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+
+    const $ = id => document.getElementById(id);
+    const canvas = $('view'), g = canvas.getContext('2d'), audio = $('audioEl');
+    const low = document.createElement('canvas'), p = low.getContext('2d');
+    const trailBuf = document.createElement('canvas'), tg = trailBuf.getContext('2d');
+    const TAU = Math.PI * 2;
+    const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+    const mix = (a, b, t) => a + (b - a) * t;
+
+    const STORAGE_SCENES = 'wavi_sajgaj_scenes_v2';
+    const STORAGE_UI = 'wavi_sajgaj_ui_v2';
+
+    // 5 Dark, Muted, Nocturnal Palettes (deep purples, dusty indigos, slate blues, muted forest/sage/teal)
+    const THEMES = {
+      nightshade: {
+        name: 'Nightshade',
+        ui: { bg: '#08050d', primary: '#597a6b', secondary: '#4c3568', accent: '#7f6fa3', hud: '#9d8fb8' },
+        stops: ['#06040a', '#1b1129', '#392654', '#374861', '#4f7062', '#8c7ea6', '#0c0814']
+      },
+      indigoMoss: {
+        name: 'Indigo Moss',
+        ui: { bg: '#06090e', primary: '#507255', secondary: '#2c4260', accent: '#3d6e73', hud: '#98b099' },
+        stops: ['#05080d', '#111a2e', '#263a57', '#2b565c', '#4b6e52', '#8fa892', '#090e13']
+      },
+      duskFern: {
+        name: 'Dusk Fern',
+        ui: { bg: '#070b09', primary: '#4f7768', secondary: '#2d4c3e', accent: '#6e5a74', hud: '#a3b2a6' },
+        stops: ['#050907', '#13241e', '#294538', '#466b5d', '#63516a', '#98a89b', '#080e0b']
+      },
+      slateOrchid: {
+        name: 'Slate Orchid',
+        ui: { bg: '#08080e', primary: '#7b8ea8', secondary: '#333e63', accent: '#8d6b94', hud: '#b2a6bf' },
+        stops: ['#06060b', '#16192c', '#2b3657', '#4e355b', '#7d5f84', '#6d829e', '#0a0b12']
+      },
+      deepFjord: {
+        name: 'Deep Fjord',
+        ui: { bg: '#05090d', primary: '#568c89', secondary: '#224056', accent: '#386b70', hud: '#99b0b3' },
+        stops: ['#04070b', '#0f1f2b', '#1e394d', '#2e5d63', '#4e7e7d', '#8da6aa', '#070c11']
+      }
+    };
+
+    const DEFAULT_CUSTOM_UI = {
+      bg: '#09070f',
+      primary: '#567a6f',
+      secondary: '#33395c',
+      accent: '#7c5d8a',
+      hud: '#a79db8'
+    };
+
+    const sources = ['none', 'sub', 'bass', 'lowmid', 'mid', 'highmid', 'treble', 'level', 'onset'];
+    const names = {
+      none: 'None', sub: 'Sub', bass: 'Bass', lowmid: 'Low mid',
+      mid: 'Mid', highmid: 'Hi mid', treble: 'Treble', level: 'Volume', onset: 'Pulse'
+    };
+
+    // Modulation-matrix parameter definitions: [min, max, step, base, defaultSource, defaultDepth, label]
+    const defs = {
+      scale:      [0.3, 3.0, 0.01, 1.0,  'bass',   0.14, 'Zoom'],
+      warp:       [0.0, 2.5, 0.01, 1.05, 'bass',   0.32, 'Warp'],
+      frequency:  [0.2, 3.2, 0.01, 1.0,  'lowmid', 0.16, 'Density'],
+      stretch:    [0.3, 2.8, 0.01, 1.0,  'mid',    0.10, 'Stretch'],
+      curl:       [-3,  3,   0.01, 0.35, 'none',   0.0,  'Twist'],
+      rotation:   [-180,180, 1,    0,    'none',   0.0,  'Rotate'],
+      speed:      [0.0, 2.5, 0.01, 0.52, 'none',   0.0,  'Speed'],
+      ripple:     [0.0, 2.2, 0.01, 0.9,  'treble', 0.18, 'Ripple'],
+      symmetry:   [1,   12,  1,    6,    'none',   0.0,  'Symmetry'],
+      xshift:     [-1,  1,   0.01, 0,    'none',   0.0,  'H-Drift'],
+      yshift:     [-1,  1,   0.01, 0,    'none',   0.0,  'V-Drift'],
+      intensity:  [0.1, 1.8, 0.01, 0.92, 'bass',   0.18, 'Glow'],
+      contrast:   [0.4, 2.8, 0.01, 1.12, 'none',   0.0,  'Contrast'],
+      saturation: [0.0, 2.0, 0.01, 0.95, 'none',   0.0,  'Saturate'],
+      shift:      [-1,  1,   0.01, 0,    'none',   0.0,  'Hue flow'],
+      feedback:   [0.0, 0.94,0.01, 0.62, 'onset',  0.12, 'Trails'],
+      pixel:      [2,   16,  1,    5,    'none',   0.0,  'Pixel sz'],
+      grain:      [0.0, 1.0, 0.01, 0.28, 'none',   0.0,  'Grain'],
+      vignette:   [0.0, 1.0, 0.01, 0.68, 'none',   0.0,  'Vignette']
+    };
+
+    const textureKeys = new Set(['intensity', 'contrast', 'saturation', 'shift', 'feedback', 'pixel', 'grain', 'vignette']);
+    const config = {};
+    const colorConfig = [];
+    let currentTheme = 'nightshade';
+    let customUi = { ...DEFAULT_CUSTOM_UI };
+    let toastTimer = null;
+
+    const fmt = v => Number(v).toFixed(2);
+    const optHtml = () => sources.map(s => `<option value="${s}">${names[s]}</option>`).join('');
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function applyUiTheme(ui) {
+      const r = document.documentElement;
+      r.style.setProperty('--bg', ui.bg);
+      r.style.setProperty('--panel', shadeHex(ui.bg, 10));
+      r.style.setProperty('--panel-2', shadeHex(ui.bg, 18));
+      r.style.setProperty('--line', shadeHex(ui.secondary, 8));
+      r.style.setProperty('--primary', ui.primary);
+      r.style.setProperty('--secondary', ui.secondary);
+      r.style.setProperty('--accent', ui.accent);
+      r.style.setProperty('--hud', ui.hud);
+    }
+
+    function shadeHex(hex, delta) {
+      const h = (hex || '#08050d').replace('#', '');
+      const c = v => Math.max(0, Math.min(255, v));
+      const r = c(parseInt(h.slice(0, 2), 16) + delta);
+      const gr = c(parseInt(h.slice(2, 4), 16) + delta);
+      const b = c(parseInt(h.slice(4, 6), 16) + delta);
+      return '#' + [r, gr, b].map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+
+    function renderPaletteButtons() {
+      const row = $('palRow');
+      const presetHtml = Object.entries(THEMES).map(([id, t]) => `
+        <button type="button" class="pal-btn${currentTheme === id ? ' active' : ''}" data-theme="${id}" title="${t.name}" aria-label="${t.name} palette">
+          ${t.stops.slice(0, 5).map(hex => `<span style="background:${hex}"></span>`).join('')}
+        </button>
+      `).join('');
+      const cSwatches = [customUi.bg, customUi.secondary, customUi.primary, customUi.accent, customUi.hud];
+      const customHtml = `
+        <button type="button" class="pal-btn custom-btn${currentTheme === 'custom' ? ' active' : ''}" id="btnCustomPal" title="Custom palette — click to edit" aria-label="Custom palette editor">
+          ${cSwatches.map(hex => `<span style="background:${hex}"></span>`).join('')}
+        </button>
+      `;
+      row.innerHTML = presetHtml + customHtml;
+      row.querySelectorAll('[data-theme]').forEach(btn => {
+        btn.addEventListener('click', () => loadThemePreset(btn.dataset.theme));
+      });
+      $('btnCustomPal').addEventListener('click', () => {
+        currentTheme = 'custom';
+        applyUiTheme(customUi);
+        $('activeThemeName').textContent = 'Custom';
+        renderPaletteButtons();
+        renderCustomEditor();
+        $('customModal').classList.add('open');
+        saveUiState();
+      });
+    }
+
+    function loadThemePreset(id) {
+      const th = THEMES[id];
+      if (!th) return;
+      currentTheme = id;
+      applyUiTheme(th.ui);
+      th.stops.forEach((hex, i) => setColor(i, { hex, level: 1, source: i === 4 ? 'treble' : 'none', depth: i === 4 ? 0.25 : 0 }));
+      $('activeThemeName').textContent = th.name;
+      renderPaletteButtons();
+      saveUiState();
+    }
+
+    const CUSTOM_FIELDS = [
+      { key: 'bg', label: 'Background' },
+      { key: 'primary', label: 'Primary wave' },
+      { key: 'secondary', label: 'Secondary' },
+      { key: 'accent', label: 'Glow / accent' },
+      { key: 'hud', label: 'HUD tint' }
+    ];
+
+    function renderCustomEditor() {
+      $('customGrid').innerHTML = CUSTOM_FIELDS.map(f => `
+        <label class="ct-item">
+          <span class="ct-meta"><span>${f.label}</span><span class="ct-hex" data-chex="${f.key}">${customUi[f.key]}</span></span>
+          <input type="color" data-ckey="${f.key}" value="${customUi[f.key]}">
+        </label>
+      `).join('');
+      $('customGrid').querySelectorAll('[data-ckey]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.ckey;
+          customUi[k] = inp.value;
+          const r = $('customGrid').querySelector(`[data-chex="${k}"]`);
+          if (r) r.textContent = inp.value;
+          if (currentTheme === 'custom') {
+            applyUiTheme(customUi);
+            const stops = [
+              shadeHex(customUi.bg, -4),
+              shadeHex(customUi.bg, 14),
+              customUi.secondary,
+              customUi.accent,
+              customUi.primary,
+              customUi.hud,
+              customUi.bg
+            ];
+            stops.forEach((hex, i) => setColor(i, { hex, level: 1, source: colorConfig[i].source, depth: colorConfig[i].depth }));
+            renderPaletteButtons();
+            saveUiState();
+          }
+        });
+      });
+    }
+
+    // Build parameter rows
+    Object.entries(defs).forEach(([k, d]) => {
+      const el = document.createElement('div');
+      el.className = 'param-row';
+      el.innerHTML = `
+        <label for="${k}Base">${d[6]}</label>
+        <input id="${k}Base" type="range" min="${d[0]}" max="${d[1]}" step="${d[2]}" value="${d[3]}">
+        <span class="num" id="${k}Read"></span>
+        <select id="${k}Source" aria-label="${d[6]} modulation source">${optHtml()}</select>
+        <input id="${k}Depth" type="range" min="-1" max="1" step="0.01" value="${d[5]}" aria-label="${d[6]} depth">
+        <span class="num" id="${k}DR"></span>
+      `;
+      $(textureKeys.has(k) ? 'texture' : 'geometry').append(el);
+      $(k + 'Source').value = d[4];
+      const upd = () => {
+        config[k] = {
+          base: +$(k + 'Base').value,
+          source: $(k + 'Source').value,
+          depth: +$(k + 'Depth').value
+        };
+        $(k + 'Read').textContent = fmt(config[k].base);
+        $(k + 'DR').textContent = fmt(config[k].depth);
+      };
+      [k + 'Base', k + 'Source', k + 'Depth'].forEach(id => $(id).addEventListener('input', upd));
+      upd();
+    });
+
+    // Build 7-stop gradient rows
+    for (let i = 0; i < 7; i++) {
+      const el = document.createElement('div');
+      el.className = 'color-row';
+      el.innerHTML = `
+        <input type="color" id="c${i}" aria-label="Stop ${i + 1}" value="${THEMES.nightshade.stops[i]}">
+        <input type="range" id="cl${i}" min="0" max="2" step="0.01" value="1" aria-label="Stop ${i + 1} level">
+        <span class="num" id="clr${i}"></span>
+        <select id="cs${i}" aria-label="Stop ${i + 1} source">${optHtml()}</select>
+        <input type="range" id="cd${i}" min="-1" max="1" step="0.01" value="0" aria-label="Stop ${i + 1} depth">
+        <span class="num" id="cdr${i}"></span>
+      `;
+      $('colors').append(el);
+      const upd = () => {
+        colorConfig[i] = {
+          hex: $('c' + i).value,
+          level: +$('cl' + i).value,
+          source: $('cs' + i).value,
+          depth: +$('cd' + i).value
+        };
+        $('clr' + i).textContent = fmt(colorConfig[i].level);
+        $('cdr' + i).textContent = fmt(colorConfig[i].depth);
+      };
+      ['c', 'cl', 'cs', 'cd'].map(x => x + i).forEach(id => $(id).addEventListener('input', upd));
+      upd();
+    }
+
+    function setParam(k, c) {
+      const d = defs[k];
+      $(k + 'Base').value = clamp(Number.isFinite(+c.base) ? +c.base : d[3], d[0], d[1]);
+      $(k + 'Source').value = sources.includes(c.source) ? c.source : d[4];
+      $(k + 'Depth').value = clamp(Number.isFinite(+c.depth) ? +c.depth : d[5], -1, 1);
+      $(k + 'Base').dispatchEvent(new Event('input'));
+    }
+    function setColor(i, c) {
+      $('c' + i).value = /^#[\da-f]{6}$/i.test(c.hex) ? c.hex : THEMES.nightshade.stops[i];
+      $('cl' + i).value = clamp(Number.isFinite(+c.level) ? +c.level : 1, 0, 2);
+      $('cs' + i).value = sources.includes(c.source) ? c.source : 'none';
+      $('cd' + i).value = clamp(Number.isFinite(+c.depth) ? +c.depth : 0, -1, 1);
+      $('c' + i).dispatchEvent(new Event('input'));
+    }
+
+    // FFT Meters
+    const bands = {
+      sub: [20, 60], bass: [60, 150], lowmid: [150, 400],
+      mid: [400, 1800], highmid: [1800, 5000], treble: [5000, 12000]
+    };
+    const signal = Object.fromEntries(sources.map(s => [s, 0]));
+    const meterEls = {};
+    sources.slice(1).forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'meter';
+      el.innerHTML = `${names[s]}<div class="track"><div class="fill"></div></div><span>0.00</span>`;
+      $('meters').append(el);
+      meterEls[s] = el;
+    });
+
+    function mod(k) {
+      const d = defs[k], c = config[k];
+      return clamp(c.base + c.depth * (d[1] - d[0]) * 0.5 * (signal[c.source] || 0), d[0], d[1]);
+    }
+
+    // Resize & Projector
+    let W = 1, H = 1, clock = 0, simClock = 0, last = performance.now(), frozen = false;
+    let popup = null, popupCanvas = null, popupG = null, im = null, lastMeter = 0;
+
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = Math.max(1, r.width);
+      H = Math.max(1, r.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      g.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+      trailBuf.width = Math.max(1, Math.round(W));
+      trailBuf.height = Math.max(1, Math.round(H));
+    }
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+
+    // LUT builder
+    const hexRgb = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+    const lut = new Float32Array(768);
+    function makeLUT(sat) {
+      const cs = colorConfig.map(c => {
+        const rgb = hexRgb(c.hex);
+        const lv = clamp(c.level + c.depth * (signal[c.source] || 0), 0, 2);
+        return rgb.map(x => x * lv);
+      });
+      for (let i = 0; i < 256; i++) {
+        const v = i / 255 * 6, j = Math.floor(v), a = cs[j], b = cs[Math.min(j + 1, 6)], f = v - j;
+        const r = mix(a[0], b[0], f), gr = mix(a[1], b[1], f), bl = mix(a[2], b[2], f);
+        const gray = 0.2126 * r + 0.7152 * gr + 0.0722 * bl;
+        lut[i * 3] = clamp(mix(gray, r, sat), 0, 255);
+        lut[i * 3 + 1] = clamp(mix(gray, gr, sat), 0, 255);
+        lut[i * 3 + 2] = clamp(mix(gray, bl, sat), 0, 255);
+      }
+    }
+
+    function updateEquation() {
+      const shape = $('shape').value;
+      const ov = $('overlayMode').value;
+      const f = mod('frequency').toFixed(2);
+      const w = mod('warp').toFixed(2);
+      $('eqMode').textContent = `${shape.toUpperCase()}${ov !== 'none' ? ' + ' + ov.toUpperCase() : ''}`;
+      if (shape === 'folds') {
+        $('eqText').textContent = `θ' = |θ mod (2π/${Math.round(mod('symmetry'))}) − π/${Math.round(mod('symmetry'))}| · warp=${w}`;
+      } else if (shape === 'vortex') {
+        $('eqText').textContent = `ψ(r,θ,t) = sin((10r + 3θ + ${w}·sin(4θ−t))·${f})`;
+      } else if (shape === 'aurora') {
+        $('eqText').textContent = `A(x,y,t) = cos(${f}·y + ${w}·sin(2x−0.6t)) · e^(−0.6|y|)`;
+      } else {
+        $('eqText').textContent = `ψ(a,b,t) = sin(3·${f}·(a+b+${w}·sin(4b−2a))) + cos(12r−t)`;
+      }
+    }
+
+    function drawWaveOverlay(t) {
+      const ov = $('overlayMode').value;
+      const alpha = +$('ovAlpha').value;
+      if (ov === 'none' || alpha <= 0.01) return;
+      const harm = Math.round(+$('ovHarm').value);
+      const bass = signal.bass || 0;
+      const cx = W / 2, cy = H / 2;
+      const rad = Math.min(W, H) * (0.28 + bass * 0.08);
+      const primary = getComputedStyle(document.documentElement).getPropertyValue('--hud').trim() || '#a3b2a6';
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7f6fa3';
+
+      g.save();
+      g.globalCompositeOperation = 'screen';
+      g.globalAlpha = alpha;
+      g.lineCap = 'round';
+
+      if (ov === 'lissajous') {
+        for (let L = 0; L < 3; L++) {
+          g.strokeStyle = L === 1 ? accent : primary;
+          g.lineWidth = L === 0 ? 2 : 1.1;
+          g.beginPath();
+          for (let i = 0; i <= 260; i++) {
+            const u = (i / 260) * TAU;
+            const px = cx + Math.sin(harm * u + t * 0.45 + L * 0.25) * rad * 1.18;
+            const py = cy + Math.sin((harm - 1 || 2) * u + t * 0.35 + L * 0.15) * rad * 0.92;
+            if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+          }
+          g.stroke();
+        }
+      } else if (ov === 'superposition') {
+        for (let L = 0; L < 3; L++) {
+          g.strokeStyle = L === 0 ? primary : accent;
+          g.lineWidth = L === 0 ? 2 : 1.1;
+          g.beginPath();
+          for (let i = 0; i <= 180; i++) {
+            const u = i / 180;
+            let y = 0;
+            for (let k = 1; k <= Math.min(harm, 8); k++) {
+              y += (1 / Math.sqrt(k)) * Math.sin(u * TAU * k - t * (1 + k * 0.18) + L * 0.6);
+            }
+            const px = u * W;
+            const py = cy + y * rad * 0.42;
+            if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+          }
+          g.stroke();
+        }
+      } else if (ov === 'standing') {
+        const env = Math.cos(t * 1.8);
+        g.strokeStyle = primary;
+        g.lineWidth = 2;
+        g.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const u = i / 160;
+          const py = cy + Math.sin(harm * Math.PI * u) * env * rad * 0.95;
+          if (i === 0) g.moveTo(u * W, py); else g.lineTo(u * W, py);
+        }
+        g.stroke();
+        g.fillStyle = accent;
+        for (let n = 0; n <= harm; n++) {
+          const nx = (n / harm) * W;
+          g.beginPath(); g.arc(nx, cy, 3.2, 0, TAU); g.fill();
+        }
+      } else if (ov === 'polar') {
+        for (let L = 0; L < 2; L++) {
+          g.strokeStyle = L === 0 ? primary : accent;
+          g.lineWidth = L === 0 ? 1.9 : 1.1;
+          g.beginPath();
+          for (let i = 0; i <= 300; i++) {
+            const th = (i / 300) * TAU;
+            const r = rad * (0.72 + 0.35 * Math.cos(harm * th + t * 0.9 + L * 1.1));
+            const px = cx + Math.cos(th + t * 0.12) * r;
+            const py = cy + Math.sin(th + t * 0.12) * r;
+            if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+          }
+          g.closePath();
+          g.stroke();
+        }
+      }
+      g.restore();
+    }
+
+    function render(t) {
+      const pixel = Math.max(2, Math.round(mod('pixel')));
+      const w = Math.max(24, Math.min(360, Math.round(W / pixel)));
+      const h = Math.max(18, Math.min(360, Math.round(w * H / W)));
+      if (low.width !== w || low.height !== h || !im) {
+        low.width = w; low.height = h; im = p.createImageData(w, h);
+      }
+
+      const d = im.data, aspect = W / H;
+      const zoom = mod('scale'), warp = mod('warp'), freq = mod('frequency');
+      const stretch = mod('stretch'), curl = mod('curl'), rot = mod('rotation') * Math.PI / 180;
+      const co = Math.cos(rot), si = Math.sin(rot), rip = mod('ripple');
+      const xs = mod('xshift'), ys = mod('yshift'), sym = Math.max(1, Math.round(mod('symmetry')));
+      const brightness = mod('intensity'), contrast = mod('contrast'), shift = mod('shift');
+      const grain = mod('grain'), vig = mod('vignette'), shape = $('shape').value;
+      const fb = clamp(mod('feedback'), 0, 0.94);
+
+      makeLUT(mod('saturation'));
+
+      let n = 0;
+      for (let j = 0; j < h; j++) {
+        const y = j / h * 2 - 1;
+        for (let i = 0; i < w; i++) {
+          const x = (i / w * 2 - 1) * aspect;
+          let a0 = (x * co - y * si) / zoom + xs;
+          let b0 = (x * si + y * co) / zoom * stretch + ys;
+          let rad0 = Math.hypot(a0 * 0.78, b0);
+          if (Math.abs(curl) > 0.001) {
+            const ang = curl * rad0, cc = Math.cos(ang), ss = Math.sin(ang), old = a0;
+            a0 = a0 * cc - b0 * ss; b0 = old * ss + b0 * cc;
+          }
+          if (shape === 'folds' && sym >= 2) {
+            const rr = Math.hypot(a0, b0), an = Math.atan2(b0, a0), seg = TAU / sym;
+            const fold = Math.abs(((an % seg) + seg) % seg - seg / 2);
+            a0 = rr * Math.cos(fold); b0 = rr * Math.sin(fold);
+          }
+          const a = a0 + warp * (0.28 * Math.sin(b0 * 3.8 + t * 0.6) + 0.16 * Math.sin(b0 * 7.8 - a0 * 1.6 - t * 0.38));
+          const b = b0 + warp * (0.22 * Math.sin(a0 * 2.4 - t * 0.5) + 0.11 * Math.cos(a0 * 5.8 + t * 0.65));
+          const r = Math.hypot(a * 0.78, b), ang = Math.atan2(b, a);
+
+          let f;
+          if (shape === 'ribbons') {
+            f = Math.sin((b * 6.5 + a * 1.8 + warp * Math.sin(a * 3 + t * 0.45)) * freq + t) +
+                0.67 * Math.sin((b * 10.5 - a * 1.3) * freq + t * 0.7) + 0.44 * rip * Math.cos(r * 9.5 * freq - t);
+          } else if (shape === 'vortex') {
+            f = Math.sin((r * 10 + ang * 3 + warp * Math.sin(ang * 4 - t)) * freq - t) +
+                0.67 * Math.sin(r * 17 * freq + ang * 2 + t) + 0.44 * rip * Math.cos(a * 5 + b * 4 + t);
+          } else if (shape === 'rings') {
+            f = Math.sin(r * 14 * freq - t * 1.7) +
+                0.67 * Math.cos((r * 9 + warp * Math.sin(ang * 5)) * freq + t) + 0.44 * rip * Math.sin((a + b) * 7.5 * freq - t);
+          } else if (shape === 'cells') {
+            f = Math.sin(a * 6.8 * freq + t) * Math.cos(b * 6.8 * freq - t) +
+                0.67 * Math.sin((a - b) * 5 * freq + t) + 0.44 * rip * Math.cos(r * 11 * freq - t);
+          } else if (shape === 'aurora') {
+            const band = Math.exp(-Math.abs(b - 0.15 * Math.sin(a * 2.2 + t * 0.55)) * 2.1);
+            f = band * 1.8 * Math.sin(a * 4.5 * freq + warp * Math.sin(b * 4 + t * 0.7) + t * 0.9) +
+                0.5 * Math.cos(b * 7 * freq - t * 0.5) + 0.35 * rip * Math.sin(r * 9 * freq - t);
+          } else {
+            f = Math.sin((a * 2.2 + b * 2.6 + Math.sin(b * 4 - a * 2 + t * 0.4) * 0.85 * warp) * 3 * freq + t * 0.85) +
+                0.67 * Math.sin((b * 9 - a * 2.3) * freq + t * 0.65) + 0.44 * rip * Math.cos(r * 12 * freq - t * 1.3);
+          }
+
+          const v = clamp((f + 2.11) / 4.22);
+          const stripe = 0.5 + 0.5 * Math.sin(f * 3.4 + a * 0.8 + t * 0.3);
+          let q = clamp((v * 0.7 + stripe * 0.3 - 0.5) * contrast + 0.5);
+          q = shift === 0 ? q : ((q + shift) % 1 + 1) % 1;
+          const k = Math.round(q * 255) * 3;
+          const vignette = mix(1, clamp(1.12 - 0.42 * Math.hypot(x / aspect, y), 0.25, 1), vig);
+          const mask = (0.24 + 0.76 * Math.pow(stripe, 0.7)) * vignette * brightness;
+          const noise = 1 + grain * 0.48 * ((((Math.imul(i + 17, 73856093) ^ Math.imul(j + 23, 19349663)) >>> 0) % 101) / 100 - 0.5);
+          d[n++] = lut[k] * mask * noise;
+          d[n++] = lut[k + 1] * mask * noise;
+          d[n++] = lut[k + 2] * mask * noise;
+          d[n++] = 255;
+        }
+      }
+      p.putImageData(im, 0, 0);
+
+      // Blend with feedback echo trail buffer
+      g.imageSmoothingEnabled = $('soft').checked;
+      if (fb > 0.02) {
+        g.save();
+        g.globalAlpha = 1 - fb * 0.65;
+        g.drawImage(low, 0, 0, W, H);
+        g.restore();
+      } else {
+        g.drawImage(low, 0, 0, W, H);
+      }
+
+      drawWaveOverlay(t);
+
+      if ($('crt').checked) {
+        g.fillStyle = 'rgba(0,0,0,0.22)';
+        for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1);
+      }
+
+      if (popup && !popup.closed && popupCanvas) {
+        const pw = popup.innerWidth, ph = popup.innerHeight;
+        if (popupCanvas.width !== pw || popupCanvas.height !== ph) {
+          popupCanvas.width = pw; popupCanvas.height = ph;
+        }
+        popupG.imageSmoothingEnabled = $('soft').checked;
+        popupG.drawImage(canvas, 0, 0, pw, ph);
+      }
+    }
+
+    // Audio Engine
+    let audioContext, analyser, media, fft, wave, demoBus, demoTimer, demoNext, demoStep, url, inputStream, inputNode;
+    let voices = new Set(), prevEnergy = 0, transient = 0;
+    const status = m => $('status').textContent = m;
+
+    function initAudio() {
+      if (audioContext) return;
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 4096;
+      analyser.smoothingTimeConstant = 0.2;
+      const monitor = audioContext.createGain();
+      monitor.connect(audioContext.destination);
+      media = audioContext.createMediaElementSource(audio);
+      media.connect(analyser);
+      media.connect(monitor);
+      fft = new Float32Array(analyser.frequencyBinCount);
+      wave = new Float32Array(analyser.fftSize);
+      window.waviMonitor = monitor;
+    }
+
+    function energy(lo, hi) {
+      const bin = audioContext.sampleRate / analyser.fftSize;
+      const a = Math.max(1, Math.ceil(lo / bin));
+      const b = Math.min(fft.length, Math.max(a + 1, Math.ceil(hi / bin)));
+      let sum = 0;
+      for (let i = a; i < b; i++) sum += Number.isFinite(fft[i]) ? 10 ** (fft[i] / 10) : 0;
+      return clamp((10 * Math.log10(Math.max(sum / Math.max(1, b - a), 1e-12)) + 85) / 65);
+    }
+
+    function readSignal(t, dt) {
+      const real = Boolean(analyser && audioContext.state === 'running' && (demoTimer || inputStream || (!audio.paused && !audio.ended)));
+      let target = {};
+      if (real) {
+        analyser.getFloatFrequencyData(fft);
+        analyser.getFloatTimeDomainData(wave);
+        for (const [s, [lo, hi]] of Object.entries(bands)) target[s] = energy(lo, hi);
+        let sum = 0;
+        for (const v of wave) sum += v * v;
+        target.level = clamp(Math.sqrt(sum / wave.length) * 3);
+        const e = (target.sub + target.bass + target.lowmid) / 3;
+        transient = Math.max(transient * Math.exp(-dt * 9), clamp((e - prevEnergy) * 7));
+        prevEnergy = e;
+        target.onset = transient;
+      } else if ($('idle').checked) {
+        const beat = Math.pow(Math.max(0, Math.cos(t * TAU * 1.9)), 7);
+        target = {
+          sub: 0.18 + 0.5 * beat, bass: 0.24 + 0.48 * beat,
+          lowmid: 0.28 + 0.14 * Math.sin(t * 1.5), mid: 0.3 + 0.16 * Math.sin(t * 2.0),
+          highmid: 0.24 + 0.12 * Math.sin(t * 3.4), treble: 0.24 + 0.12 * Math.sin(t * 5.2),
+          level: 0.26 + 0.34 * beat, onset: beat
+        };
+      } else {
+        target = {};
+        prevEnergy = transient = 0;
+      }
+      const gain = +$('gain').value, sm = +$('smooth').value;
+      const alpha = 1 - Math.pow(sm, Math.max(0.01, dt * 60));
+      for (const s of sources.slice(1)) {
+        signal[s] = mix(signal[s], clamp((target[s] || 0) * gain), s === 'onset' ? Math.max(0.55, alpha) : alpha);
+      }
+      return real;
+    }
+
+    function stopDemo() {
+      clearInterval(demoTimer); demoTimer = null;
+      for (const o of voices) { try { o.stop(); } catch {} }
+      voices.clear();
+      if (demoBus) { demoBus.disconnect(); demoBus = null; }
+      $('btnDemo').textContent = 'Play 126 BPM Synth';
+    }
+    function stopInput() {
+      if (inputNode) { inputNode.disconnect(); inputNode = null; }
+      if (inputStream) { const s = inputStream; inputStream = null; s.getTracks().forEach(tr => tr.stop()); }
+    }
+    function stopAll() { stopDemo(); stopInput(); audio.pause(); prevEnergy = transient = 0; }
+
+    function voice(t, type, hz, end, dur, level, cut) {
+      const o = audioContext.createOscillator(), a = audioContext.createGain(), f = audioContext.createBiquadFilter();
+      o.type = type; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(end, t + dur * 0.9);
+      f.type = 'lowpass'; f.frequency.value = cut;
+      a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(level, t + 0.005); a.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f); f.connect(a); a.connect(demoBus);
+      voices.add(o);
+      o.onended = () => { voices.delete(o); o.disconnect(); a.disconnect(); f.disconnect(); };
+      o.start(t); o.stop(t + dur + 0.01);
+    }
+
+    $('btnDemo').onclick = async () => {
+      try {
+        if (demoTimer) { stopDemo(); status('Demo stopped.'); return; }
+        stopAll(); initAudio(); await audioContext.resume();
+        demoBus = audioContext.createGain(); demoBus.gain.value = 0.42;
+        demoBus.connect(analyser); demoBus.connect(window.waviMonitor);
+        demoNext = audioContext.currentTime + 0.04; demoStep = 0;
+        const notes = [0, 0, 12, 0, 0, 7, 10, 7, -3, -3, 9, 0, -5, -5, 7, 10];
+        const sched = () => {
+          if (demoNext < audioContext.currentTime) demoNext = audioContext.currentTime + 0.02;
+          while (demoNext < audioContext.currentTime + 0.12) {
+            const i = demoStep % 16, hz = 55 * 2 ** (notes[i] / 12);
+            if (i % 4 === 0) voice(demoNext, 'sine', 135, 42, 0.19, 0.65, 1100);
+            voice(demoNext + 0.015, 'sawtooth', hz, hz, 0.095, 0.2, 950);
+            voice(demoNext + 0.015, 'sine', hz / 2, hz / 2, 0.09, 0.15, 420);
+            if (i % 2 === 1) voice(demoNext, 'triangle', 5800, 3200, 0.032, 0.035, 7000);
+            demoStep++; demoNext += 60 / 126 / 4;
+          }
+        };
+        sched(); demoTimer = setInterval(sched, 25);
+        $('btnDemo').textContent = 'Stop Synth Demo';
+        status('126 BPM synth demo active · live FFT analysis.');
+      } catch (e) { stopDemo(); status(e.message); }
+    };
+
+    $('audioFile').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        stopAll(); initAudio(); await audioContext.resume();
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(f); audio.src = url;
+        await audio.play();
+        status(`${f.name} · local playback only.`);
+      } catch (err) { status(err.message); }
+    };
+    audio.onplay = async () => { try { stopDemo(); stopInput(); initAudio(); await audioContext.resume(); } catch (err) { status(err.message); } };
+
+    async function startLive(tab) {
+      try {
+        stopAll(); initAudio(); await audioContext.resume();
+        if (!navigator.mediaDevices) throw Error('Live input needs HTTPS or localhost.');
+        const s = tab
+          ? await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true })
+          : await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        if (!s.getAudioTracks().length) { s.getTracks().forEach(t => t.stop()); throw Error('No audio track shared.'); }
+        inputStream = s; inputNode = audioContext.createMediaStreamSource(s); inputNode.connect(analyser);
+        s.getTracks().forEach(tr => { tr.onended = () => { if (inputStream === s) { stopInput(); status('Live capture ended.'); } }; });
+        status(tab ? 'Tab audio analysis active.' : 'Microphone analysis active.');
+      } catch (err) { status(err.message); }
+    }
+    $('btnMic').onclick = () => startLive(false);
+    $('btnTabAudio').onclick = () => startLive(true);
+    $('btnStopAudio').onclick = () => { stopAll(); status('Audio stopped.'); };
+
+    $('gain').oninput = () => $('gainVal').textContent = fmt($('gain').value);
+    $('smooth').oninput = () => $('smoothVal').textContent = fmt($('smooth').value);
+    $('ovAlpha').oninput = () => $('ovAlphaVal').textContent = fmt($('ovAlpha').value);
+    $('ovHarm').oninput = () => $('ovHarmVal').textContent = $('ovHarm').value;
+    $('showEq').onchange = () => $('eqHud').classList.toggle('hidden', !$('showEq').checked);
+    $('shape').onchange = updateEquation;
+    $('overlayMode').onchange = updateEquation;
+
+    // Top bar controls
+    $('btnFreeze').onclick = () => { frozen = !frozen; $('btnFreeze').textContent = frozen ? 'Resume' : 'Freeze'; $('btnFreeze').classList.toggle('active', frozen); };
+    $('btnDrawer').onclick = () => $('drawer').classList.toggle('closed');
+    $('btnFull').onclick = async () => {
+      try { if (document.fullscreenElement) await document.exitFullscreen(); else await $('stage').requestFullscreen(); }
+      catch (e) { showToast(e.message); }
+    };
+    $('btnPng').onclick = () => {
+      const a = document.createElement('a');
+      a.download = `wavi-${$('shape').value}-${currentTheme}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('Saved PNG snapshot');
+    };
+    $('btnProject').onclick = () => {
+      if (popup && !popup.closed) { popup.focus(); return; }
+      popup = window.open('', 'WAVI-projector', 'popup,width=960,height=540');
+      if (!popup) { showToast('Allow pop-ups for 2nd screen'); return; }
+      popup.document.title = 'WAVI // SAJGAJ — Projector';
+      popup.document.body.style.cssText = 'margin:0;background:#000;overflow:hidden';
+      popupCanvas = popup.document.createElement('canvas');
+      popupCanvas.style.cssText = 'display:block;width:100vw;height:100vh';
+      popup.document.body.append(popupCanvas);
+      popupG = popupCanvas.getContext('2d');
+      popupCanvas.ondblclick = () => popupCanvas.requestFullscreen().catch(() => {});
+    };
+
+    // Drawer Tabs
+    document.querySelectorAll('.dtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dtab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(tp => tp.classList.remove('active'));
+        btn.classList.add('active');
+        $('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Custom Theme Modal
+    $('btnCloseCustom').onclick = () => $('customModal').classList.remove('open');
+    $('btnDoneCustom').onclick = () => $('customModal').classList.remove('open');
+    $('customModal').onclick = e => { if (e.target === $('customModal')) $('customModal').classList.remove('open'); };
+    $('btnResetCustom').onclick = () => {
+      customUi = { ...DEFAULT_CUSTOM_UI };
+      applyUiTheme(customUi);
+      renderCustomEditor();
+      renderPaletteButtons();
+      saveUiState();
+      showToast('Custom palette reset');
+    };
+
+    // Scenes Save / Load / Export / Import / Randomize / Reset
+    function snapshot() {
+      return {
+        version: 2,
+        name: $('presetName').value,
+        theme: currentTheme,
+        customUi,
+        shape: $('shape').value,
+        overlayMode: $('overlayMode').value,
+        ovAlpha: +$('ovAlpha').value,
+        ovHarm: +$('ovHarm').value,
+        parameters: config,
+        colors: colorConfig,
+        soft: $('soft').checked,
+        crt: $('crt').checked,
+        showEq: $('showEq').checked,
+        gain: +$('gain').value,
+        smooth: +$('smooth').value,
+        idle: $('idle').checked
+      };
+    }
+
+    function restore(z) {
+      if (!z || !z.parameters || !Array.isArray(z.colors) || z.colors.length !== 7) {
+        throw Error('Invalid WAVI scene file.');
+      }
+      if (z.customUi && typeof z.customUi === 'object') customUi = { ...DEFAULT_CUSTOM_UI, ...z.customUi };
+      currentTheme = z.theme === 'custom' || THEMES[z.theme] ? z.theme : 'nightshade';
+      applyUiTheme(currentTheme === 'custom' ? customUi : THEMES[currentTheme].ui);
+      $('activeThemeName').textContent = currentTheme === 'custom' ? 'Custom' : THEMES[currentTheme].name;
+      if (z.shape) $('shape').value = z.shape;
+      if (z.overlayMode) $('overlayMode').value = z.overlayMode;
+      if (Number.isFinite(+z.ovAlpha)) { $('ovAlpha').value = z.ovAlpha; $('ovAlpha').oninput(); }
+      if (Number.isFinite(+z.ovHarm)) { $('ovHarm').value = z.ovHarm; $('ovHarm').oninput(); }
+      Object.keys(defs).forEach(k => { if (z.parameters[k]) setParam(k, z.parameters[k]); });
+      for (let i = 0; i < 7; i++) if (z.colors[i]) setColor(i, z.colors[i]);
+      $('soft').checked = z.soft !== false;
+      $('crt').checked = !!z.crt;
+      $('showEq').checked = z.showEq !== false;
+      $('showEq').onchange();
+      $('idle').checked = z.idle !== false;
+      if (Number.isFinite(+z.gain)) { $('gain').value = z.gain; $('gain').oninput(); }
+      if (Number.isFinite(+z.smooth)) { $('smooth').value = z.smooth; $('smooth').oninput(); }
+      $('presetName').value = String(z.name || 'WAVI scene').slice(0, 80);
+      renderPaletteButtons();
+      updateEquation();
+    }
+
+    function getSavedScenes() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_SCENES) || '{}'); } catch { return {}; }
+    }
+    function refreshScenes() {
+      const sel = $('savedScenes');
+      sel.replaceChildren(new Option('Saved scenes…', ''));
+      Object.keys(getSavedScenes()).forEach(k => sel.add(new Option(k, k)));
+    }
+    $('btnSaveScene').onclick = () => {
+      const name = $('presetName').value.trim();
+      if (!name) { showToast('Enter a scene name'); return; }
+      try {
+        const data = getSavedScenes();
+        data[name] = snapshot();
+        localStorage.setItem(STORAGE_SCENES, JSON.stringify(data));
+        refreshScenes();
+        $('savedScenes').value = name;
+        showToast(`Saved "${name}"`);
+      } catch (e) { showToast('Could not save scene'); }
+    };
+    $('btnLoadScene').onclick = () => {
+      const k = $('savedScenes').value; if (!k) return;
+      try { restore(getSavedScenes()[k]); showToast(`Loaded "${k}"`); } catch (e) { showToast(e.message); }
+    };
+    $('btnDelScene').onclick = () => {
+      const k = $('savedScenes').value; if (!k) return;
+      try {
+        const data = getSavedScenes(); delete data[k];
+        localStorage.setItem(STORAGE_SCENES, JSON.stringify(data));
+        refreshScenes();
+        showToast(`Deleted "${k}"`);
+      } catch {}
+    };
+    $('btnExportJson').onclick = () => {
+      const blob = new Blob([JSON.stringify(snapshot(), null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = ($('presetName').value.replace(/[^a-z0-9_-]+/gi, '-') || 'wavi-scene') + '.json';
+      a.click(); setTimeout(() => URL.revokeObjectURL(u), 800);
+      showToast('Exported JSON scene');
+    };
+    $('importJson').onchange = async e => {
+      try {
+        const f = e.target.files[0]; if (!f) return;
+        restore(JSON.parse(await f.text()));
+        showToast('Imported scene');
+      } catch (err) { showToast(err.message); }
+      finally { e.target.value = ''; }
+    };
+
+    $('btnRandom').onclick = () => {
+      const shapes = ['liquid', 'ribbons', 'vortex', 'rings', 'cells', 'folds', 'aurora'];
+      const ovs = ['lissajous', 'superposition', 'standing', 'polar', 'none'];
+      const thKeys = Object.keys(THEMES);
+      $('shape').value = shapes[Math.floor(Math.random() * shapes.length)];
+      $('overlayMode').value = ovs[Math.floor(Math.random() * ovs.length)];
+      loadThemePreset(thKeys[Math.floor(Math.random() * thKeys.length)]);
+      setParam('warp', { base: +(0.4 + Math.random() * 1.6).toFixed(2), source: 'bass', depth: 0.35 });
+      setParam('frequency', { base: +(0.5 + Math.random() * 1.8).toFixed(2), source: 'lowmid', depth: 0.2 });
+      setParam('curl', { base: +(-1.8 + Math.random() * 3.6).toFixed(2), source: 'none', depth: 0 });
+      setParam('symmetry', { base: 3 + Math.floor(Math.random() * 7), source: 'none', depth: 0 });
+      $('ovHarm').value = 2 + Math.floor(Math.random() * 8); $('ovHarm').oninput();
+      updateEquation();
+      showToast('Randomized patch');
+    };
+
+    $('btnReset').onclick = () => {
+      Object.entries(defs).forEach(([k, d]) => setParam(k, { base: d[3], source: d[4], depth: d[5] }));
+      $('shape').value = 'liquid';
+      $('overlayMode').value = 'lissajous';
+      $('ovAlpha').value = 0.55; $('ovAlpha').oninput();
+      $('ovHarm').value = 5; $('ovHarm').oninput();
+      $('soft').checked = true; $('crt').checked = false;
+      loadThemePreset('nightshade');
+      updateEquation();
+      showToast('Reset to defaults');
+    };
+
+    function saveUiState() {
+      try { localStorage.setItem(STORAGE_UI, JSON.stringify({ theme: currentTheme, customUi })); } catch {}
+    }
+    function loadUiState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_UI) || 'null');
+        if (raw) {
+          if (raw.customUi) customUi = { ...DEFAULT_CUSTOM_UI, ...raw.customUi };
+          if (raw.theme === 'custom') {
+            currentTheme = 'custom';
+            applyUiTheme(customUi);
+            $('activeThemeName').textContent = 'Custom';
+            return;
+          }
+          if (THEMES[raw.theme]) {
+            loadThemePreset(raw.theme);
+            return;
+          }
+        }
+      } catch {}
+      loadThemePreset('nightshade');
+    }
+
+    function loop(now) {
+      const dt = clamp((now - last) / 1000, 0, 0.08);
+      last = now;
+      let real = Boolean(demoTimer || inputStream || (!audio.paused && !audio.ended));
+      if (!frozen) {
+        simClock += dt;
+        real = readSignal(simClock, dt);
+        clock += dt * mod('speed');
+      }
+      render(clock);
+      if (now - lastMeter > 100) {
+        for (const s of sources.slice(1)) {
+          meterEls[s].querySelector('.fill').style.width = (signal[s] * 100) + '%';
+          meterEls[s].querySelector('span').textContent = fmt(signal[s]);
+        }
+        $('sigDot').classList.toggle('live', real);
+        $('sigLabel').textContent = frozen ? 'FROZEN' : (real ? 'LIVE FFT' : ($('idle').checked ? 'SIMULATED' : 'IDLE'));
+        updateEquation();
+        lastMeter = now;
+      }
+      requestAnimationFrame(loop);
+    }
+
+    refreshScenes();
+    loadUiState();
+    renderPaletteButtons();
+    updateEquation();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>fewier viewer 3d</title>
+<style>
+*{box-sizing:border-box}body{background:#06040b;color:#fff6fc;margin:0;font:14px ui-monospace,Consolas,monospace;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#ui{position:fixed;inset:0;pointer-events:none;transition:opacity .55s;background:linear-gradient(#07041875,transparent 22%,transparent 73%,#06041294)}
+header{position:absolute;top:max(18px,env(safe-area-inset-top));left:4%;right:4%;display:flex;align-items:center;justify-content:space-between}
+strong{font-size:clamp(16px,2vw,23px);letter-spacing:-1px;text-shadow:1px 2px 4px #10071a}strong i{font:inherit;color:#ffb7da}
+button,select,#options{pointer-events:auto;color:inherit;background:#090617e8;border:1px solid #ffe6fa66;border-radius:9px;font:inherit;cursor:pointer;padding:0 14px;min-height:44px}
+button:hover,select:hover{border-color:#ffb2d6}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffcae6}
+#deck{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:96%;width:max-content;text-align:center}
+nav{display:flex;justify-content:center;gap:6px}#play{background:#ffc1df;color:#1a0a27;font-weight:700}
+#tip{font-size:12px;text-shadow:0 1px 3px black;background:#080313ad;border-radius:6px;display:inline-block;max-width:90vw;padding:6px 10px;margin-bottom:9px;overflow-wrap:anywhere}
+#options{position:absolute;bottom:100%;margin-bottom:9px;left:50%;transform:translateX(-50%);width:min(340px,93vw);padding:14px;cursor:auto;max-height:55dvh;overflow:auto}
+label{display:flex;align-items:center;justify-content:space-between;min-height:42px;gap:10px}input{accent-color:#ffacd5;width:56%}select{max-width:64%;padding:0 6px}option{background:#100825}#reset{margin-top:5px;width:100%}
+body.hide #ui{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}body.hide canvas{cursor:none}
+@media(max-width:550px){button{padding:0 10px;font-size:12px}#deck{bottom:max(13px,env(safe-area-inset-bottom))}nav{gap:4px}}
+</style></head>
+<body><canvas id="screen" aria-label="Moving audio-reactive plasma. Drag to rotate. Tap to toggle controls."></canvas>
+<div id="ui"><header><strong>fewier viewer <i>3d</i></strong><button id="full" aria-label="Toggle full screen">⛶ Full screen</button></header>
+<div id="deck"><div id="options" hidden>
+<label>Colour<select id="colour"><option value="oil">Oil slick</option><option value="ocean">Deep ocean</option><option value="acid">Acid bloom</option><option value="rose">Rose quartz</option><option value="mono">Silver</option></select></label>
+<label>Shape<select id="shape"><option>Liquid</option><option>Vortex</option><option>Cells</option></select></label>
+<label>Depth<input type="range" id="depth" min="0" max="100" value="58"></label>
+<label>Zoom<input type="range" id="zoom" min="55" max="260" value="125"></label>
+<label>Speed<input type="range" id="speed" min="0" max="200" value="62"></label>
+<label>Music response<input type="range" id="gain" min="0" max="200" value="100"></label>
+<button hidden id="demoBack">Play demo instead</button><button id="reset">Reset view</button></div>
+<div id="tip" role="status">Drag to turn · Tap to hide controls</div><nav>
+<button id="play">▶ Demo</button><button id="load">＋ Music</button><button id="tune" aria-expanded="false">Adjust</button><button id="freeze" aria-label="Freeze motion">Ⅱ Motion</button></nav></div></div>
+<input id="file" type="file" accept="audio/*" hidden><audio id="music" loop></audio>
+<script>
+'use strict';
+const palettes={oil:['#030308','#25104d','#e94b9c','#f87235','#c7e43e','#1c7cc9','#070b18'],acid:['#08040e','#481042','#ff4399','#f5a5b8','#b7f63a','#465423','#08040e'],ocean:['#02040c','#14204a','#6142bd','#f28ac7','#43d4d7','#225390','#02040c'],rose:['#050308','#310f29','#d8477a','#ffd6c5','#7b8bba','#b22252','#08040e'],mono:['#000000','#181818','#555555','#ffffff','#bcbcbc','#4c4c4c','#000000']};
+const $=id=>document.getElementById(id),cv=$('screen'),music=$('music'),tau=Math.PI*2;
+let x=0,y=0,tx=0,ty=0,t=.6,b=0,m=0,h=0,frozen=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gl=cv.getContext('webgl',{antialias:false,alpha:false}),program,count,ctx,img,lut;
+function shader(type,s){
+ const obj=gl.createShader(type);gl.shaderSource(obj,s);gl.compileShader(obj);
+ if(!gl.getShaderParameter(obj,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(obj));gl.attachShader(program,obj)
+}
+const uniforms={};
+function initGL(){
+ program=gl.createProgram();
+ shader(gl.VERTEX_SHADER,`
+ precision highp float;
+ attribute vec2 uv;
+ uniform vec4 motion,view;uniform vec3 audio;uniform float shape;
+ varying highp vec4 data;
+ float field(vec2 p){
+ float t=motion.x;float warp=.78+audio.y*.38;float a0=p.x,b0=p.y;
+ float a=a0+warp*(.28*sin(b0*3.8+t*.65)+.17*sin(b0*8.-a0*1.6-t*.4));
+ float z=b0+warp*(.22*sin(a0*2.3-t*.55)+.11*cos(a0*6.+t*.7));
+ float r=length(vec2(a*.76,z));float ang=atan(z,a);
+ if(shape>.5&&shape<1.5)return sin(r*10.+ang*3.+warp*sin(ang*4.-t)-t)+.67*sin(r*18.+ang*2.+t)+.44*cos(a*5.+z*4.+t);
+ if(shape>1.5)return sin(a*7.+t)*cos(z*7.-t)+.67*sin((a-z)*5.+t)+.44*cos(r*12.-t);
+ return sin((a*2.2+z*2.6+sin(z*4.-a*2.+t*.4)*.85*warp)*3.+t*.9)+.67*sin(z*9.-a*2.3+t*.7)+(.38+audio.z*.13)*cos(r*12.-t*1.4);
+ }
+ void main(){
+ vec2 pos=uv*1.72;vec2 p=pos*vec2(view.x,view.y)/(view.z*(1.+audio.x*.12));
+ float c=cos(motion.y),s=sin(motion.y);p=mat2(c,s,-s,c)*p;
+ float f=field(p),height=f*view.w*(.066+.027*audio.x);
+ float sn=sin(motion.z),cs=cos(motion.z);
+ float z=pos.y*sn+height*cs;float w=1.-z*.205;
+ gl_Position=vec4(pos.x,pos.y*cs-height*sn,-z*.35,w);
+ data=vec4(f,p.x,z,0.);
+ }`);
+ shader(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ varying highp vec4 data;uniform vec3 colors[7],audio;uniform vec4 motion,view;
+ void main(){
+ float f=data.x,t=motion.x;
+ float stripe=.5+.5*sin(f*3.5+data.y*.8+t*.33);
+ float q=clamp(.5+(.7*(f/4.22)+.3*(stripe-.5))*1.04+.055*audio.y,.0,1.)*6.;
+ vec3 col=colors[0];for(int i=1;i<7;i++)col=mix(col,colors[i],smoothstep(float(i-1),float(i),q));
+ float glint=pow(max(0.,sin(f*4.4+data.y*.7+t*.45)),22.);
+ col*=.26+.74*pow(stripe,.65)+.16*audio.x;
+ col+=vec3(.88,.72,1.)*glint*view.w*(.21+.32*audio.z);
+ gl_FragColor=vec4(col*(.95+data.z*.18),1.);
+ }`);
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ const n=250,vertices=[],indices=[];
+ for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
+ vertices.push(i*2/n-1,j*2/n-1);
+ if(i<n&&j<n){const k=j*(n+1)+i;indices.push(k,k+1,k+n+1,k+1,k+n+2,k+n+1)}
+ }
+ count=indices.length;
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(program,'uv');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+ for(const n of ['motion','view','audio','colors[0]','shape'])uniforms[n]=gl.getUniformLocation(program,n);
+ gl.enable(gl.DEPTH_TEST);
+}
+if(gl)initGL();else ctx=cv.getContext('2d');
+function palette(){
+ const cols=palettes[$('colour').value].map(c=>c.slice(1).match(/../g).map(v=>parseInt(v,16)));
+ if(gl)gl.uniform3fv(uniforms['colors[0]'],new Float32Array(cols.flat().map(v=>v/255)));
+ lut=Array.from({length:256},(_,i)=>{let u=i*6/255,j=Math.min(5,u|0);return cols[j].map((c,k)=>c+(cols[j+1][k]-c)*(u-j))})
+}
+function resize(){
+ const r=gl?Math.min(devicePixelRatio,1.5,1800/Math.max(innerWidth,innerHeight)):360/Math.max(innerWidth,innerHeight);
+ cv.width=Math.max(1,Math.round(innerWidth*r));cv.height=Math.max(1,Math.round(innerHeight*r));
+ if(gl)gl.viewport(0,0,cv.width,cv.height);else img=ctx.createImageData(cv.width,cv.height)
+}
+onresize=resize;resize();palette();$('colour').onchange=palette;
+cv.onwebglcontextlost=e=>e.preventDefault();cv.onwebglcontextrestored=()=>{initGL();resize();palette()};
+function draw(){
+ const w=cv.width,H=cv.height,r=w/H,z=$('zoom').value/100,d=$('depth').value/100,shape=$('shape').selectedIndex;
+ const ax=Math.max(1,r),ay=Math.max(1,1/r);
+ if(gl){
+ gl.uniform4f(uniforms.motion,t,x,y,0);gl.uniform4f(uniforms.view,ax,ay,z,d);
+ gl.uniform3f(uniforms.audio,b,m,h);gl.uniform1f(uniforms.shape,shape);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);return
+ }
+ const {sin,cos,hypot,atan2}=Math,C=cos(x),S=sin(x),buf=img.data;
+ let k=0;
+ for(let j=0;j<H;j++)for(let i=0;i<w;i++){
+ let Y=(1-j*2/H)*ay/z/(cos(y)+.15*sin(y)*(1-j*2/H)),X=(i*2/w-1)*ax/z/(1+b*.12),u=X*C-Y*S,v=Y*C+X*S;
+ let a=u+(.78+m*.38)*(.28*sin(v*3.8+t*.65)+.17*sin(v*8-u*1.6-t*.4)),l=v+.2*sin(u*2.3-t*.55)+.09*cos(u*6+t*.7),R=hypot(a*.76,l),A=atan2(l,a);
+ let f=shape===1?sin(10*R+3*A+sin(4*A-t)-t)+.67*sin(18*R+2*A+t)+.44*cos(a*5+l*4+t):shape===2?sin(a*7+t)*cos(l*7-t)+.67*sin((a-l)*5+t)+.44*cos(R*12-t):sin((a*2.2+l*2.6+sin(l*4-a*2+t*.4)*.68)*3+t*.9)+.67*sin(l*9-a*2.3+t*.7)+(.38+h*.13)*cos(R*12-t*1.4);
+ let stripe=.5+.5*sin(f*3.5+a*.8+t*.33),col=lut[Math.max(0,Math.min(255,Math.round(127+43*f+78*(stripe-.5)+m*13)))];
+ for(let c of col)buf[k++]=c*(.3+.73*stripe+.16*b)+d*35*stripe**12;
+ buf[k++]=255
+ }ctx.putImageData(img,0,0);
+}
+
+let ac,fft,bytes,source,loop,demo,mode='demo',playing=false,url='',filename='',timer;
+function show(msg,delay=3600){
+ if(msg)$('tip').textContent=msg;
+ document.body.classList.remove('hide');clearTimeout(timer);
+ if($('options').hidden)timer=setTimeout(()=>document.body.classList.add('hide'),delay)
+}
+function audioInit(){
+ if(ac)return;
+ ac=new AudioContext();fft=ac.createAnalyser();fft.fftSize=2048;fft.smoothingTimeConstant=.66;
+ bytes=new Uint8Array(fft.frequencyBinCount);fft.connect(ac.destination);
+ source=ac.createMediaElementSource(music);source.connect(fft);
+ const rate=ac.sampleRate,step=60/126/4;demo=ac.createBuffer(1,Math.round(rate*16*step),rate);
+ let a=demo.getChannelData(0);
+ function voice(start,hz,end,d,level,type){
+ let p=0,v=0;
+ for(let i=0;i<d*rate;i++){
+ const t=i/rate;p+=hz*(end/hz)**Math.min(1,t/(d*.9))/rate;
+ let value=type===0?Math.sin(p*tau):type===1?2*(p%1)-1:4*Math.abs(p%1-.5)-1;
+ v+=(value-v)*(type===1?.135:.85);
+ a[Math.round(start*rate)+i]+=v*level*Math.min(1,t/.004)*Math.exp(-6*t/d)
+ }}
+ [0,0,12,0,0,7,10,7,-3,-3,9,0,-5,-5,7,10].forEach((n,i)=>{
+ const s=i*step,f=55*2**(n/12);
+ if(i%4===0)voice(s,135,42,.19,.65,0);
+ voice(s+.015,f,f,.095,.22,1);voice(s+.015,f/2,f/2,.09,.17,0);
+ if(i%2)voice(s,5800,3200,.032,.05,2)
+ })
+}
+function stop(){
+ if(loop){loop.stop();loop.disconnect();loop=null}music.pause();playing=false;$('play').textContent=mode==='demo'?'▶ Demo':'▶ Play'
+}
+async function play(){
+ if(playing){stop();show('Audio paused');return}
+ try{
+ audioInit();await ac.resume();
+ if(mode==='demo'){loop=ac.createBufferSource();loop.buffer=demo;loop.loop=true;loop.connect(fft);loop.start()}
+ else await music.play();
+ playing=true;$('play').textContent='Ⅱ Pause';show(mode==='demo'?'Wavi · 126 BPM':filename)
+ }catch(e){stop();show('Could not play audio. Try an MP3 or WAV.',8500)}
+}
+$('play').onclick=play;$('load').onclick=()=>$('file').click();
+function filePlay(file){
+ if(!file)return;stop();if(url)URL.revokeObjectURL(url);mode='file';url=URL.createObjectURL(file);
+ filename=file.name;music.src=url;$('demoBack').hidden=false;play()
+}
+$('file').onchange=e=>{filePlay(e.target.files[0]);e.target.value=''};
+window.ondragover=e=>e.preventDefault();window.ondrop=e=>{e.preventDefault();filePlay(e.dataTransfer.files[0])};
+$('demoBack').onclick=()=>{stop();mode='demo';$('demoBack').hidden=true;play()};
+function band(lo,hi){const k=fft.fftSize/ac.sampleRate;let sum=0,n=0;for(let j=Math.ceil(k*lo);j<k*hi&&j<bytes.length;j++){sum+=bytes[j];n++}return sum/(255*Math.max(1,n))}
+let prev=0;
+function frame(now){
+ const dt=Math.min(.075,(now-prev)/1000);prev=now;
+ x+=(tx-x)*.14;y+=(ty-y)*.14;
+ if(!frozen){
+ if(playing)fft.getByteFrequencyData(bytes);
+ const g=$('gain').value/100;
+ b+=((playing?band(20,150)*g:0)-b)*.3;
+ m+=((playing?band(150,1800)*g:0)-m)*.18;
+ h+=((playing?band(1800,12000)*g:0)-h)*.24;
+ t+=dt*$('speed').value/100*(1+.85*b+.45*h);
+ }
+ draw();requestAnimationFrame(frame)
+}
+function adjust(){
+ $('options').hidden=!$('options').hidden;$('tune').setAttribute('aria-expanded',String(!$('options').hidden));show()
+}
+$('tune').onclick=adjust;
+$('reset').onclick=()=>{tx=ty=0;for(let el of document.querySelectorAll('input[type=range]'))el.value=el.defaultValue;$('shape').selectedIndex=$('colour').selectedIndex=0;palette()};
+function motion(){$('freeze').textContent=frozen?'▶ Motion':'Ⅱ Motion'}
+$('freeze').onclick=()=>{frozen=!frozen;motion();show()};motion();
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();show('Tap anywhere to show controls',1200)}catch{show('Full screen unavailable here. Tap the image to hide controls.')}};
+document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElement?'↙ Exit':'⛶ Full screen';resize()};
+let drag=null;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,tx,ty,false]};
+cv.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)>5)drag[4]=true;
+ if(drag[4]){tx=drag[2]+dx/innerWidth*4;ty=Math.max(-.75,Math.min(.75,drag[3]+dy/innerHeight*2))}
+};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=()=>{if(drag&&!drag[4]){if(!$('options').hidden)adjust();else if(document.body.classList.contains('hide'))show();else document.body.classList.add('hide')}drag=null};
+cv.onwheel=e=>{e.preventDefault();$('zoom').value=+$('zoom').value-e.deltaY*.09};
+document.onkeydown=e=>{if(e.key==='Tab')show();if(e.target.matches('input,select,button'))return;
+ if(e.code==='Space'){e.preventDefault();play()}if(e.key==='f')$('full').click();if(e.key==='Escape'&&!$('options').hidden)adjust()};
+$('ui').onpointerdown=()=>show();show(null,6500);requestAnimationFrame(frame);
+</script></body></html>
