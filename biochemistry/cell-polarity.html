@@ -1,293 +1,241 @@
-<!doctype html><html lang=en><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cell Polarity Lab</title><style>body{background:#09090d;color:#feb3d8;font:14px monospace;padding:20px;max-width:1000px;margin:auto}a,h2,output{color:#d5e876}main{display:grid;grid-template-columns:260px 1fr;gap:20px}section{border:1px solid #67445f;padding:15px}label{display:block;margin:10px 0}input{width:100%;accent-color:#e64ea9}output{float:right}svg{width:100%}meter{width:100%;accent-color:#d5e876}button{background:#24172a;color:#feb3d8;border:1px solid;padding:8px}@media(max-width:650px){main{grid-template-columns:1fr}}*{box-sizing:border-box}body{font:15px/1.45 system-ui;color:#f2e4ed;background:#0c0a10}h1,h2,button,summary,output,small,select{font-family:monospace}h1{color:#feb3d8;font-size:clamp(20px,5vw,28px)}h2{font-size:16px}section{background:#15111a;border-radius:5px;min-width:0}nav,.flex{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:12px 0}button,select{font-size:14px;border:1px solid #854f73;border-radius:4px;cursor:pointer}select{width:100%;padding:9px;background:#24172a;color:white}button:hover,button[aria-pressed=true],.primary{background:#feb3d8;color:#211329}summary{cursor:pointer;color:#feb3d8;padding:10px 0}details{margin-top:10px;border-top:1px solid #50364a}input[type=checkbox]{width:auto}input[type=range]{margin:6px 0;cursor:pointer}output{font-weight:bold}p,small{color:#d1c5d3}small{display:block;margin:6px 0 14px}main{grid-template-columns:minmax(245px,31%) 1fr;gap:12px;align-items:start}#cells{display:flex;gap:12px}#cells>div{flex:1;min-width:0}#cells svg{max-height:305px}meter{display:block;margin:3px 0;height:13px}#cells label{font-size:14px;margin:6px 0}#cells label:first-child{color:#d5e876;font-weight:bold}strong{color:#feb3d8;font-size:1.3em}iframe{border:0;width:100%;height:85vh}textarea{width:100%;background:#09090d;color:white;padding:10px}#chart{max-width:680px;display:block}#answer{line-height:1.7} [hidden]{display:none!important}@media(max-width:700px){main{grid-template-columns:1fr}body{padding:10px}section{padding:12px}button{font-size:13px;padding:7px}#cells{flex-direction:column}label{margin:5px 0}h1{margin:8px 0}}
-input[type=number]{background:#100c15;border:1px solid #854f73;color:white;font:16px monospace;width:100%;padding:7px}
-.eq{padding:9px 0;border-bottom:1px solid #433046;font-family:monospace;overflow-wrap:anywhere}
-.eq b{color:#d5e876}#live{font:14px/1.65 monospace;color:#d5e876}
-#flow{width:100%;border-collapse:collapse;font-size:clamp(13px,2vw,16px)}
-#flow td,#flow th{padding:9px 3px;text-align:right;border-bottom:1px solid #433046}
-#flow :is(td,th):first-child{text-align:left}
-#flow td:nth-child(2){color:#d5e876;font:bold 15px monospace}
-#flow th{color:#feb3d8}#fluxPanel{max-width:620px}
-</style><body>
-<a href="https://sajgrav.github.io/scientific-portfolio/index.html#labs">← Labs</a><h1>CELL POLARITY / 05</h1>
-<nav id="tabs"></nav>
-<main id="basic">
-<section><h2>Gravity & radiation</h2><div id="controls"></div>
-<div id="environment" hidden><h2>Medium</h2><div id="media"></div><small>Total osmolarity includes glucose. Adjust it separately.</small></div>
-<div id="live"></div><small id="status"></small>
-<details><summary>Absorbed dose · Gy</summary><small>Optional constant dose rate. Calculated separately from the illustrative radiation index.</small>
-<label>Dose rate (Gy/h)<input id="rate" type="number" min="0" step="any"></label>
-<label>Exposure time (hours)<input id="duration" type="number" min="0" step="any"></label></details>
-<details><summary>Medium glucose · calculator</summary><div id="assay"></div>
-<small>Example values. Replace with paired medium measurements at constant volume. Positive means net disappearance.</small>
-<label>Initial glucose (mM)<input id="before" type="number" min="0" step="any" value="5.5"></label>
-<label>Final glucose (mM)<input id="after" type="number" min="0" step="any" value="5"></label>
-<label>Time (hours)<input id="hours" type="number" min="0" step="any" value="1"></label>
-<small>Independent of the sliders. This is a rate per litre of medium, not an intracellular pathway flux.</small></details>
-<div class="flex"><button id="reset">Reset</button><button id="showFlux" class="primary">Flux →</button><button id="study">Radiation data ↗</button></div>
-<details><summary>Control cell</summary>
-<label><input type="checkbox" id="compare"> Show control cell</label>
-<small>Same medium, metabolism and antioxidant settings at 1 g and zero radiation index.</small>
-</details>
-</section>
-<section><div id="cells"><div id="sample"><h2 id="caption">Generic mammalian cell</h2><svg viewBox="0 0 560 380"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#302338"/></pattern></defs><rect width="560" height="380" fill="url(#grid)"/><g id="rays"/><ellipse cx="282" cy="190" rx="165" ry="119" fill="#211329" stroke="#ba82a8" stroke-width="3"/><ellipse id="lipid" cx="282" cy="190" rx="161" ry="115" fill="none" stroke="#e64ea9" stroke-width="8" stroke-dasharray="3 8"/><ellipse cx="235" cy="190" rx="53" ry="46" fill="#332347" stroke="#cc53e5"/><g id="mito"/><g id="ros"/><g id="proteins"/><g id="oxid"/><line id="vector" x1="282" y1="190" stroke="#d5e876" stroke-width="3"/><polygon id="head" fill="#d5e876"/></svg><div id="metrics"></div></div></div>
-<small>Pink · ROS and rays &nbsp; Green · mitochondria and polarity arrow &nbsp; Purple · proteins &nbsp; Orange · oxidation</small>
-<p>Illustrative scores from 0 to 1. The radiation slider has no dose units. Use Experiments for published measurements.</p></section></main>
-<section id="exp" hidden><h2>Choose an experiment</h2><select id="mode" aria-label="Experiment"><optgroup label="Published measurements"><option>X-rays · 6 Gy</option><option>Carbon ions · 2 Gy</option><option>Cell polarity · Golgi orientation</option></optgroup><optgroup label="Physical conditions"><option>Parabolic flight</option><option>Centrifugation</option><option>Compression & shear</option><option>Hypergravity</option><option>Osmotic shift</option></optgroup></select>
-<p id="guide"></p><div id="knobs"></div><div class="flex"><button class="primary" id="start">Show results →</button></div></section>
-<section id="results" hidden><h2 id="title"></h2><div id="fluxPanel">
-<label>Radiation index <output id="sweepValue"></output><input type="range" id="sweep" min="0" max="100" step="1"></label>
-<table id="flow" aria-label="Simulated metabolic rates"></table>
-<small>1× = each pathway’s default rate. This scenario redistributes glucose at fixed input. The changes are illustrative, not measured effects.</small>
-<details><summary>Flux equations & assumptions</summary><div id="fluxMath"></div></details></div>
-<details id="cellMath"><summary>Cell equations & glucose measurements</summary><div id="cellAnswer"></div></details>
-<div id="answer"></div><svg id="chart" viewBox="0 0 540 236" role="img" aria-label="Relative DHE signal over time"></svg>
-<label id="errors"><input id="sem" type="checkbox"> Show published standard errors</label>
-<div id="source"></div>
-<details><summary>More equations & assumptions</summary><div id="equations"></div></details>
-<details id="counts" hidden><summary>Compare independent replicates</summary><p>Enter the percentage facing forward for each independent culture, one per line. Use the same scoring definition. Each culture has equal weight.</p><textarea aria-label="Culture percentages" id="reps" placeholder="One percentage per line"></textarea><label><input type="checkbox" id="se"> Show standard error</label><p id="stats"></p></details>
-<div class="flex"><button id="back">Edit settings</button><button id="csv">Save CSV</button></div></section>
-<section id="refs" hidden><h2>Measurements</h2><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4572590/">Increased effectiveness of carbon ions in the production of reactive oxygen species in normal human fibroblasts ↗</a><p>Table 1 · AG1522 fluorescence ratios, reported SEM and sample sizes. The only fitted curves here connect the published means.</p>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2150589/">Nobes & Hall (1999) · Fibroblast polarity ↗</a><p>Figure 5 and accompanying text · forward Golgi orientation, rat embryo fibroblasts. A separate population endpoint.</p>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6204100/">Glucose uptake kinetics in human mesenchymal stem cells ↗</a><p>Background on glucose consumption. Example concentrations are for arithmetic only.</p><a href="https://www-pub.iaea.org/MTCD/publications/PDF/trs461_web.pdf">IAEA · absorbed dose ↗</a><h2>Metabolic flux scenario</h2>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10628945/">Radiation and glucose metabolism in glioblastoma (2023)</a><p>Motivates the PPP hypothesis in a tumour model. No generic cell dose response was fitted.</p>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5636945/">Oxidative PPP stoichiometry</a> · <a href="https://rogersal.people.charleston.edu/HortonChapter12.pdf#page=23">Idealised ATP yield</a><h2>Background</h2><p>These sources inform the concepts and equations. The original slider coefficients are illustrative.</p><div id="books"></div></section>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cell Polarity Lab · sajgaj</title>
+<style>
+*{box-sizing:border-box}body{background:#0b090e;color:#f5eaf1;margin:auto;padding:clamp(12px,4vw,44px);max-width:1050px;font:16px/1.48 system-ui}header,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,h2,button,small,output,b,.key,aside,footer{font-family:ui-monospace,monospace}
+h1{font-size:clamp(19px,4vw,29px);margin:0;color:#ffb7d8;letter-spacing:-1px}
+h2{font-size:17px;margin:0 0 10px}small,footer{font-size:12px;letter-spacing:.04em;color:#ceafc4}header small{border:1px solid #68445b;padding:3px 7px}nav{justify-content:start;flex-wrap:wrap;margin:19px 0}button{background:#21151f;color:#ffc1de;border:1px solid #70445f;padding:10px 15px;font-size:15px;border-radius:3px;cursor:pointer}button[aria-pressed=true],button:hover{background:#ffb3d6;color:#21121a}main{display:grid;grid-template-columns:35% 1fr;gap:16px;align-items:start}
+article,figure,section{border:1px solid #5c394f;background:#151017;padding:20px;margin:0;border-radius:4px;min-width:0}figure{padding:12px}
+p{margin:10px 0;font-size:15px;color:#deceda}output,b,a{color:#d8ec86}output{font-weight:bold}input{width:100%;margin:12px 0;accent-color:#ff8ec6;cursor:pointer;min-height:25px}
+#diagram{width:100%;display:block;background:#100c14}aside{color:#f6bad7;border-top:1px solid #58384f;margin-top:18px;padding-top:16px;font-size:14px}b{font-size:25px;display:block;margin:4px 0}label{font-size:14px}.key{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 4px 2px;font-size:13px}.key span{display:flex;align-items:center;gap:9px}.key svg{width:38px;flex-shrink:0}footer{margin-top:14px}section p{margin-bottom:20px}a{overflow-wrap:anywhere}#kind{color:#fdaecf}#model{margin:3px 0 18px}#hint{color:#d3c2cf;font-size:14px}#formula{font:14px/1.6 monospace;color:#f6bad7}
+@media(max-width:710px){main{grid-template-columns:1fr;gap:10px}nav{gap:4px;margin:12px 0}button{padding:8px 7px;font-size:13px}article{padding:13px}figure{padding:8px}.key{font-size:12px;gap:6px}.key svg{width:30px}#model{margin:0 0 8px}aside{margin:4px 0;padding-top:8px}input{margin:4px 0}b{font-size:21px}p{margin:4px 0}h2{margin-bottom:2px}}
+[hidden]{display:none!important}
+nav{align-items:center}.toggle{margin-left:auto;display:flex;align-items:center;gap:8px;cursor:pointer;color:#ffc1de;font:14px monospace}
+.toggle input{appearance:none;width:36px;min-height:20px;height:20px;margin:0;border:1px solid #926584;background:#302132;border-radius:12px;padding:3px}
+.toggle input:before{content:"";display:block;width:12px;height:12px;background:#ffd2e7;border-radius:50%}
+.toggle input:checked{background:#d5e876;border-color:#d5e876}.toggle input:checked:before{background:#241627;transform:translateX(16px)}
+article{padding:10px}.setting{border-left:3px solid transparent;padding:10px 12px;cursor:pointer;border-radius:3px}
+.setting+.setting{margin-top:5px}.setting.selected{border-color:#ff91c3;background:#281926}
+.setting label{font: bold 15px monospace;color:#ffb7da;cursor:pointer}.setting input{display:block;margin:3px 0}.setting small{display:block;letter-spacing:0}output{font-size:13px}
+main{grid-template-columns:minmax(270px,33%) 1fr;gap:12px}
+#views{display:flex;gap:8px}.view{min-width:0;flex:1}.view svg{width:100%;display:block;background:#100c14}
+.reading{padding:6px 0 10px}.reading b{font-size:clamp(15px,2vw,23px);line-height:1.2}.reading small{letter-spacing:0}
+#model{margin:2px 0 8px;font-size:14px}#topic{margin:0}#key{border-top:1px solid #58384f;padding-top:10px;margin-top:10px}
+#hint{margin:4px 0}#formula{font-size:13px}#kind{letter-spacing:0}footer{letter-spacing:0}
+@media(max-width:720px){main{grid-template-columns:1fr}article{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px}.setting{padding:6px;min-width:0}.setting+.setting{margin:0}.setting label,.setting output{font-size:12px}.setting small{font-size:11px}.setting input{margin:0}.setting .between{flex-wrap:wrap;gap:2px}.toggle{font-size:12px;gap:4px}.toggle input{width:32px}.toggle input:checked:before{transform:translateX(12px)}nav button{padding:7px 6px}.reading small{font-size:11px}#hint{font-size:13px}#model{font-size:13px}}
+#key{grid-template-columns:repeat(3,1fr)}.setting{cursor:default}.setting label{cursor:default}.reading{display:none}#settings button{margin:7px 10px;font-size:13px;padding:6px 12px}
+#views{gap:12px}.bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;margin:7px 3px;font:14px monospace}
+.bar i{grid-column:1/-1;height:5px;background:#392a3c;border-radius:5px;overflow:hidden}.bar em{display:block;height:100%;background:#d8ec86}
+.bar output{font-size:14px}.cellname{display:block;margin:0 0 5px;color:#ffbddb}
+#hint{margin:12px 0 6px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 4px;border-bottom:1px solid #55334c;text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}td:nth-child(2){color:#d5e876}summary{cursor:pointer;color:#ffb7da}details{margin-top:16px}#equations{white-space:pre-wrap;font:14px/1.65 monospace;color:#f8c2df}
+@media(max-width:720px){#key{grid-template-columns:repeat(2,1fr)}.toggle{margin-left:0}nav{flex-wrap:wrap}#settings button{grid-column:1/-1;margin:0 auto;padding:3px 8px;font-size:12px}.bar,.bar output{font-size:12px}.bar{gap:3px}#kind{font-size:10px}#views{gap:7px}#topic{font-size:15px}#model{font-size:12px}section{padding:13px}td,th{font-size:13px}}
+#timebox{padding:10px 0 6px;border-top:1px solid #56364e}#timebox input,#refTime{margin:2px 0;display:block}#timebox label{color:#ffb7da;font:bold 14px monospace}.ticks{display:flex;justify-content:space-between;color:#cdaec5;font:11px monospace}#timebox .ticks{margin-bottom:8px}#timebox output{font-size:15px}#curve{display:block;width:100%;max-width:660px;background:#100c14}#read,#stats{font:14px/1.6 monospace;color:#d5e876;margin:8px 0}#refs h2{margin-top:16px}#refs p{margin:8px 0 14px}#refs summary{padding:4px 0}#refpanel{max-width:660px}#refpanel small{letter-spacing:0}#refpanel b{display:inline;font-size:14px}
+#key span{min-width:0;overflow-wrap:anywhere}#equations,td,th{overflow-wrap:anywhere}
+#key{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+@media(max-width:720px){#key{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) auto}.bar span{overflow-wrap:anywhere}header small{white-space:nowrap}}
+</style>
+<header><h1>CELL POLARITY LAB</h1><small><a href="https://sajgrav.github.io/scientific-portfolio/index.html#labs">← Labs</a></small></header>
+<nav aria-label="Topics"><button id="cell">Cell</button><button id="results">Results</button><button id="sources">References</button><label class="toggle" id="toggle"><input type="checkbox" role="switch" id="compare">Show control cell</label></nav>
+<main><article id="settings"></article><figure><small id="kind"></small><h2 id="topic"></h2><p id="model"></p>
+<div id="timebox"><div class="between"><label for="day">Time after irradiation</label><output for="day" id="dayText">Day 4</output></div><input type="range" id="day" min="1" max="11" value="4" step="1"><div class="ticks"><span>Day 1</span><span>Day 11</span></div></div><div id="views"><div class="view"><small id="testName" class="cellname">Test cell</small><svg viewBox="0 0 560 338" id="diagram" role="img" aria-label="Illustrated cell">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#302338"/></pattern></defs>
+<rect width="560" height="338" fill="url(#grid)"/>
+<path d="M12 32V12H32M528 12H548V32M12 306V326H32M528 326H548V306" stroke="#ae7395" fill="none"/>
+<g id="base"></g><g id="scene"></g></svg><div id="live" aria-live="polite"></div></div>
+<div class="view" id="control" hidden><small class="cellname">Control cell</small><div id="copy"></div><div id="standard"></div></div></div>
+<p id="hint"></p>
+<figcaption class="key" id="key"></figcaption></figure></main>
+<section hidden id="report"><h2>Metabolic flux & polarity</h2><p id="inputs"></p>
+<table id="data"></table><p>Each × value compares a rate with the fixed control at zero radiation, 1 g, 5.5 mM glucose and 50% antioxidant capacity. ROS and polarity are scores from 0 to 1. All results are illustrative.</p>
+<details><summary>Equations & assumptions</summary><div id="equations"></div></details></section>
+<section hidden id="refs"><div id="refpanel"><small>CALIBRATION REFERENCE · HUMAN SKIN FIBROBLASTS</small><h2>AG1522 · 6 Gy X-rays</h2>
+<p>Dihydroethidium (DHE) fluorescence relative to unirradiated cells. This is an indirect oxidative signal. The Cell view uses the timing of this curve. The reference data stay fixed when you change the cell settings.</p>
+<small><span style="color:#ffadd2">● Published mean ± SEM</span> &nbsp; <span style="color:#d5e876">━ Fitted time course</span></small>
+<svg id="curve" role="img" viewBox="0 0 560 246"></svg>
+<label for="refTime">Time after irradiation</label><input type="range" id="refTime" min="1" max="11" step="1" value="4">
+<div id="read" aria-live="polite"></div><div id="stats"></div>
+<small>Errors are in multiples of the control signal. They describe agreement with the fitting data only.</small>
+<details><summary>Measurements and fit method</summary><table id="points"></table><p>SEM is the standard error of the mean. A dash indicates missing SEM. The day 11 SEM was reported as 0.0 at the precision shown.</p><p id="fitInfo"></p><p>MAE is mean absolute error. RMSE is root mean square error. Both use the seven means above. No independent validation dataset was used.</p></details></div>
+<h2>Evidence behind the model</h2>
+<p><b style="font-size:15px">Fitted</b> The shape of the oxidative response over time for this one dose and cell line.</p>
+<p><b style="font-size:15px">Calculated</b> ATP and NADPH yields under the assumptions in Results. <a href="https://pubmed.ncbi.nlm.nih.gov/28270511/">How ATP rates are measured experimentally ↗</a></p>
+<p><b style="font-size:15px">Hypothetical</b> The radiation index, ROS score, redistribution of glucose and changes to polarity. Neither the dose response nor these downstream effects have been calibrated.</p>
+<p>The studies used different cell types. This teaching model combines their concepts. Its numerical weights and gravity response are assumptions and have no fitted dose scale.</p>
+<a href="https://academic.oup.com/view-large/80972635">Radiation · human skin fibroblasts, Table 1 ↗</a>
+<p>Source of the seven measurements above. <a href="https://academic.oup.com/jrr/article/56/1/67/2580727">Full paper ↗</a>. The ROS score here is an illustration, in arbitrary units.</p>
+<a href="https://academic.oup.com/neuro-oncology/article/25/11/1989/7190326">Glucose routing · glioblastoma cells, Fig. 3 ↗</a>
+<p>Researchers found increased pentose phosphate pathway flux after irradiation in the glioblastoma models studied. This model assumes fixed glucose supply at each glucose setting.</p>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8721747/">NADPH sources · liver metabolism ↗</a><p>We track only the oxidative pentose phosphate pathway (PPP). Other sources of NADPH are omitted.</p>
+<a href="https://pubmed.ncbi.nlm.nih.gov/42134543/">Odoom et al. (2026) · radiation, lactate and the PPP in lung fibroblasts ↗</a><p>Context for metabolic changes in lung fibroblasts. These data were excluded from the skin fibroblast fit.</p>
+<a href="https://www.nature.com/articles/s41598-017-00119-6">Gravity · oxidative burst in rat macrophages aboard the ISS ↗</a><p>Macrophages adapted within seconds. The day slider describes the radiation response only. These observations cannot calibrate polarity.</p>
+<a href="https://pubmed.ncbi.nlm.nih.gov/23548630/">Altered gravity · endothelial cells in parabolic flight ↗</a>
+<p>The gravity term explores a possible effect on organisation. The symmetric penalty around 1 g is a modelling choice.</p>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2150589/">Cell polarity · Nobes & Hall, Fig. 5 ↗</a><p>Golgi orientation is a marker of polarity in migrating fibroblasts. Here the arrow length represents a hypothetical score.</p></section>
+<footer id="foot">Teaching model · Relative responses only · No calibrated dose predictions</footer>
 <script>
-'use strict';
+const $=id=>document.getElementById(id);
+const icons={
+ membrane:['Cell membrane','<path d="M-15 3Q0 -6 15 3" stroke="#ff89c5" stroke-width="5" stroke-dasharray="2 4" fill="none"/>'],
+ nucleus:['Nucleus','<ellipse rx="12" ry="10" fill="#38234d" stroke="#ce77fb"/><circle r="4" cx="-2" fill="#9356b5"/>'],
+ mito:['Mitochondrion','<ellipse rx="16" ry="8" fill="#303a16" stroke="#d5e876"/><path d="M-12 0l4 -4 4 8 4 -8 4 8 4 -8 4 4" fill="none" stroke="#d5e876"/>'],
+ rays:['X-rays','<path d="M0 -10L-13 10M7 -10L-6 10M14 -10L1 10" stroke="#ffae75" stroke-width="2.5"/>'],
+ dhe:['DHE signal','<circle r="8" fill="#fa4f9e" opacity=".22"/><circle r="4" fill="#ff6bb2"/>'],
+ ros:['Released ROS','<path d="M0 -9V9M-9 0H9M-6 -6L6 6M-6 6L6 -6" stroke="#ff8dc3" stroke-width="3"/>'],
+ grav:['Gravity','<path d="M0 -10V9M-6 3L0 9L6 3" stroke="#82dbff" stroke-width="3" fill="none"/>'],
+ golgi:['Golgi apparatus','<path d="M-12 -7Q0 -1 12 -7M-10 -1Q0 5 10 -1M-8 5Q0 11 8 5" stroke="#ffad70" stroke-width="3" fill="none"/>'],
+ sector:['Forward sector','<path d="M-8 0L9 -10V10Z" fill="#48512c" stroke="#d5e876"/>'],
+ g6p:['Glucose 6-P supply','<path d="M-10 0L-5 -9H5L10 0L5 9H-5Z" stroke="#82dbff" fill="#21354c" stroke-width="2"/>'],
+ nadph:['NADPH','<path d="M0 -8L8 0L0 8L-8 0Z" fill="#ffd476"/>']
+};
+const icon=(k,x,y,s=1,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')">'+icons[k][1]+'</g>';
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="15" font-family="monospace" text-anchor="middle" fill="#fff0f7">'+t+'</text>';
+const line=(d,c='#d5e876')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2"/>';
+$('base').innerHTML='<ellipse cx="280" cy="169" rx="188" ry="124" fill="#22152b" stroke="#bb7da6" stroke-width="3"/><ellipse cx="280" cy="169" rx="183" ry="119" stroke="#ff89c5" stroke-width="6" stroke-dasharray="2 6" fill="none"/>'+icon('nucleus',225,169,4.3)+icon('mito',155,114,1.4,-38)+icon('mito',195,244,1.55,25)+icon('mito',328,264,1.4,-12);
+icons.rays[0]='Radiation';icons.ros[0]='ROS';icons.nadph[0]='PPP · NADPH';
+icons.arrow=['Polarity','<path d="M-16 0H13L5 -7M13 0L5 7" stroke="#d5e876" stroke-width="3" fill="none"/>'];
+icons.fibre=['Cytoskeleton','<path d="M-16 7Q0 -8 16 -3M-16 2Q0 -13 16 -8" stroke="#a99adb" stroke-width="2" fill="none"/>'];
+const copy=$('diagram').outerHTML.replaceAll('grid','grid2').replace('id="diagram"','id="other"').replace('id="base"','id="base2"').replace('id="scene"','id="scene2"');
+$('copy').innerHTML=copy;
+const spec=[
+ ['Radiation',0,100,1,25,'Index · 0–100',''],
+ ['Gravity',0,2,.05,1,'Effective acceleration',' g'],
+ ['Glucose',0,15,.5,5.5,'Available in medium',' mM'],
+ ['Antioxidants',0,100,1,50,'Defence capacity','%']
+];
+const baseline=[0,1,5.5,50];
+// Table 1, ROS columns only. Ratios relative to matched controls.
+const measured=[[1,1,null,1],[3,1.6,.2,3],[4,2.1,.2,3],[5,1.7,.2,6],[7,1.5,.1,6],[10,1.5,.1,2],[11,1.1,0,3]];
+// Constrained rise to the observed peak day, followed by exponential decay.
+// Fit amplitude analytically for each candidate decay rate.
+function shape(t,k){return t<=4?(t-1)/3:Math.exp(-k*(t-4))}
+function fitCurve(rows){
+ let best={sse:Infinity};
+ for(let i=0;i<=1000;i++){
+  const k=i/1000;
+  let xy=0,xx=0;
+  for(const [t,y] of rows){const x=shape(t,k);xy+=x*(y-1);xx+=x*x}
+  const a=xy/xx;
+  const sse=rows.reduce((s,[t,y])=>s+(1+a*shape(t,k)-y)**2,0);
+  if(sse<best.sse)best={a,k,sse};
+ }
+ return best;
+}
+const fit=fitCurve(measured);
+const predicted=t=>1+fit.a*shape(t,fit.k);
+const mae=measured.reduce((s,[t,y])=>s+Math.abs(predicted(t)-y),0)/measured.length;
+const rmse=Math.sqrt(fit.sse/measured.length);
+function chart(day){
+ const X=t=>49+48*(t-1),Y=v=>191-99*(v-.8);
+ let s='<g font-size="14" font-family="monospace" fill="#e7d8e6" text-anchor="middle">';
+ for(const v of [1,1.5,2,2.5])s+='<path d="M49 '+Y(v)+'H529" stroke="#544055"/><text x="23" y="'+(Y(v)+5)+'">'+v+'×</text>';
+ for(let t=1;t<=11;t++)s+='<text x="'+X(t)+'" y="211">'+t+'</text>';
+ s+='<text x="289" y="234">Days after 6 Gy X-rays</text><path stroke="#aa91c7" stroke-dasharray="4 3" d="M'+X(day)+' 14V191"/>';
+ s+='<polyline fill="none" stroke="#d5e876" stroke-width="2.5" points="'+Array.from({length:101},(_,i)=>[X(1+i/10),Y(predicted(1+i/10))].join(',')).join(' ')+'"/>';
+ for(const [t,y,e] of measured){
+  if(e!==null)s+='<path stroke="#ffadd2" stroke-width="2" d="M'+X(t)+' '+Y(y-e)+'V'+Y(y+e)+'m-5 0h10M'+(X(t)-5)+' '+Y(y-e)+'h10"/>';
+  s+='<circle fill="#ffadd2" cx="'+X(t)+'" cy="'+Y(y)+'" r="4"/>';
+ }
+ $('curve').innerHTML=s+'<circle fill="none" stroke="#d5e876" stroke-width="2" cx="'+X(day)+'" cy="'+Y(predicted(day))+'" r="7"/></g>';
+ const row=measured.find(r=>r[0]===day);
+ const reading='Day '+day+' · Fit '+predicted(day).toFixed(2)+'× · '+(row?'Observed '+row[1].toFixed(1)+'×'+(row[2]===null?' (SEM unavailable)': ' ± '+row[2].toFixed(1)+(row[2]===0?' (rounded)':''))+' · n = '+row[3]:'No mean reported for this day');
+ $('read').textContent=reading;$('curve').setAttribute('aria-label',reading);
+ $('stats').textContent='MAE '+mae.toFixed(3)+' · RMSE '+rmse.toFixed(3)+' · 7 published means';
+ $('fitInfo').textContent='Fit = 1 + '+fit.a.toFixed(3)+' × w(t). From day 1 to 4, w = (t − 1)/3. After day 4, w = exp[−'+fit.k.toFixed(3)+'(t − 4)]. We fixed the day 1 baseline and day 4 peak timing from the observations, then fitted amplitude and decay by unweighted least squares. Days without samples have fitted values only.';
+ $('points').innerHTML='<tr><th>Day</th><th>Mean</th><th>SEM</th><th>n</th><th>Fit</th></tr>'+measured.map(([t,y,e,n])=>'<tr><td>'+t+'</td><td>'+y.toFixed(1)+'</td><td>'+(e===null?'—':e.toFixed(1))+'</td><td>'+n+'</td><td>'+predicted(t).toFixed(2)+'</td></tr>').join('');
+}
 
-const $=x=>document.getElementById(x),cl=(x,l=0,h=1)=>Math.max(l,Math.min(h,x)),defs=[['g','Gravity (g)',0,2,.01,1],['r','Radiation index (0–100)',0,100,1,0],['j','Metabolic activity (relative)',0,2,.01,1],['a','Antioxidant capacity (%)',0,100,1,50],['t','Temperature (°C)',30,42,.1,37],['ph','Media pH',6.5,8,.1,7.4],['glu','Glucose (mM)',0,25,.5,5.5],['o','Oxygen (%)',1,21,1,5],['osm','Osmolarity (mOsm/L)',240,380,5,300]];
-defs.forEach(([id,n,min,max,step,val],i)=>{$(i<4?'controls':'media').insertAdjacentHTML('beforeend','<label>'+n+' <output id="v'+id+'"></output><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>')});
-
-const labels=['Polarity','ROS','Mitochondrial potential','Lipid oxidation','Protein oxidation','Antioxidant capacity','Entropy proxy','Medium stress'];
-function mount($){
-const pts=[[210,151],[260,133],[312,153],[350,188],[284,245],[201,224],[386,220],[326,267],[176,184],[400,166],[242,273],[302,109]];
-$('ros').innerHTML=pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" fill="#e64ea9"/>').join('');$('proteins').innerHTML=pts.map(()=>'<circle r="5" fill="#cc53e5"/>').join('');$('oxid').innerHTML=pts.slice(0,5).map(([x,y])=>'<rect x="'+x+'" y="'+(y+10)+'" width="7" height="7" fill="#ffab76"/>').join('');$('rays').innerHTML=Array.from({length:8},(_,i)=>'<line x1="'+(378+i*17)+'" y1="28" x2="'+(334+i*17)+'" y2="83" stroke="#e64ea9" stroke-width="2"/>').join('');$('mito').innerHTML=[[330,125],[365,240],[180,250]].map(([x,y])=>'<g transform="translate('+x+' '+y+') rotate(-25)"><ellipse rx="24" ry="11" fill="#303a16" stroke="#d5e876"/><path d="M-17 0l6 -6 6 12 6 -12 6 12 6 -6" fill="none" stroke="#d5e876"/></g>').join('');
-$('metrics').innerHTML=labels.map((n,i)=>'<label>'+n+' <output id="m'+i+'"></output><meter id="b'+i+'" min="0" max="1"></meter></label>').join('');
-
+function solve([rad,g,glc,ant],day=4){
+ const u=glc/(glc+2)*7.5/5.5;
+ const source=.08+.12*u+.72*rad/100*shape(day,fit.k);
+ // Solve for steady ROS with PPP-derived NADPH supporting clearance.
+ let lo=0,hi=1;
+ for(let i=0;i<48;i++){
+  const r=(lo+hi)/2,n=2*u*(.1+.35*r);
+  const clearance=.25+ant/100*(.6+1.2*n);
+  if(r*(source+clearance)<source)lo=r;else hi=r
+ }
+ const ros=(lo+hi)/2,ppp=u*(.1+.35*ros),gly=u-ppp,nad=2*ppp;
+ const resp=gly*.8*(1-.65*ros),ox=28*resp,atp=2*gly+2*resp+ox-ppp;
+ const pol=atp/(atp+4)*(1-.6*ros)*(1-.35*Math.abs(g-1));
+ return {ros,ppp,gly,nad,ox,atp,pol,u}
 }
-const ctrl=$('sample').cloneNode(true);
-ctrl.id='reference';
-ctrl.querySelectorAll('[id]').forEach(el=>el.id='ref_'+el.id);
-ctrl.querySelector('[fill^="url"]').setAttribute('fill','url(#ref_grid)');
-$('cells').append(ctrl);
-const ref=id=>$('ref_'+id);
-mount($);mount(ref);
-ref("metrics").querySelectorAll("[id]").forEach(el=>el.id="ref_"+el.id);
-function compute(v){
-let r=v.r/100,a=v.a/100,j=v.j,m=cl((Math.abs(v.t-37)/5+Math.abs(v.ph-7.4)/.9+Math.abs(v.glu-5.5)/19.5+Math.abs(v.o-5)/16+Math.abs(v.osm-300)/80)/5),ros=cl((.08+.58*r+.22*j+.35*m)/(.65+1.2*a),.02),dp=cl(.38+.42*Math.min(1,j)-.48*ros-.2*m,.05),lp=cl(.06+.73*ros-.28*a,.01),po=cl(.05+.66*ros-.24*a,.01),stress=cl(.45*ros+.25*lp+.2*po+.25*Math.abs(v.g-1)+.25*m),p=cl(.25+.62*dp-.68*stress,.05);
-return {values:[p,ros,dp,lp,po,a,cl(j/2*(1+.8*r+ros)/1.5),m],stress,r,ros,po,lp,dp,p}
+const base=solve(baseline),ratio=(x,k)=>x[k]/base[k],fmt=n=>n.toFixed(2);
+function picture(x,params){
+ const [r,g]=params;
+ let s=label(51,45,g+' g')+icon('grav',51,72,1.4*g);
+ for(let i=0;i<Math.ceil(r/20);i++)s+=icon('rays',345+27*i,32,1.12);
+ for(let i=0;i<5;i++){
+ const y=111+i*26,d=(1-x.pol)*27*Math.cos(4*i);
+ s+='<g opacity=".53">'+line('M285 '+y+' Q345 '+(y+d)+' '+(340+97*x.pol)+' '+(y-d/2),'#ad93e0')+'</g>';
+ }
+ for(let i=0;i<Math.round(8*x.u);i++)s+=icon('g6p',125+7*Math.abs(3-i),144+i*10,.48);
+ const pts=[[189,211],[271,82],[317,95],[380,198],[290,215],[233,102],[345,129],[260,249],[402,140],[370,93],[193,127],[350,215],[415,189],[167,214],[302,132],[293,241],[319,193],[412,221],[261,120],[335,78],[383,122],[185,164],[211,237],[242,224]];
+ pts.forEach(([a,b],i)=>{const power=Math.min(1,Math.max(0,x.ros*pts.length-i));if(power)s+='<g opacity="'+power+'">'+icon('ros',a,b,.7+.55*x.ros)+'</g>'});
+ for(let i=0;i<Math.round(12*x.nad);i++)s+=icon('nadph',271+i*10,63+Math.pow(i/14,2)*36,.62);
+ const start=283+25*x.pol,length=160*x.pol,end=start+length,tip=Math.min(10,length*.45);
+ s+=icon('golgi',265+25*x.pol,169,1.36,90)+(length>0?line('M'+start+' 169H'+end+'m-'+tip+' -'+tip*.6+'L'+end+' 169l-'+tip+' '+tip*.6):'');
+ return s
 }
-function paint($,v){
-const {values,stress,r,ros,po,lp,dp,p}=compute(v);
-let angle=(-18+(v.g-1)*55+r*12+ros*16)*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),len=46+p*120,x=282+c*len,y=190+s*len;$('vector').setAttribute('x2',x);$('vector').setAttribute('y2',y);$('head').setAttribute('points',x+','+y+' '+(x-c*18-s*9)+','+(y-s*18+c*9)+' '+(x-c*18+s*9)+','+(y-s*18-c*9));[...$('proteins').children].forEach((e,i)=>{let along=35+i*7,spread=Math.sin(i*2.4)*(20+stress*75),dx=c*along-s*spread,dy=s*along+c*spread,scale=Math.max(1,Math.hypot(dx/150,dy/105));e.setAttribute('cx',282+dx/scale);e.setAttribute('cy',190+dy/scale)});[...$('ros').children].forEach(e=>{e.setAttribute('opacity',.08+ros*.92);e.setAttribute('r',2+ros*5)});[...$('rays').children].forEach(e=>e.setAttribute('opacity',.06+r*.94));[...$('oxid').children].forEach(e=>e.setAttribute('opacity',po));$('lipid').setAttribute('opacity',lp);$('mito').style.opacity=.25+dp*.75;values.forEach((n,i)=>{$('m'+i).textContent=n.toFixed(2);$('b'+i).value=n})}
-
-let current,control,source=0,tab=0,csv='';
-const fluxIds=['before','after','hours'];
-function glucose(){
- const [start,end,h]=fluxIds.map(id=>$(id).valueAsNumber);
- const J=(start-end)/h;
- return {start,end,h,J:start>=0&&end>=0&&h>0&&Number.isFinite(J)?J:null,example:start===5.5&&end===5&&h===1}
+function bars(x){
+ return ['ros','atp','pol'].map((k,i)=>{
+ const val=i===1?ratio(x,k):x[k],pct=i===1?val/1.5:val;
+ return '<div class="bar"><span>'+['ROS','ATP rate','Polarity'][i]+'</span><output>'+fmt(val)+(i===1?'×':'')+'</output><i><em style="width:'+Math.min(100,pct*100)+'%;background:'+['#ff8dc3','#ffd476','#d5e876'][i]+'"></em></i></div>'
+ }).join('')
 }
-const fmt=n=>Number(n.toPrecision(5)).toString();
-function fluxLabel(f){
- return f.J===null?'Enter valid glucose values and time > 0':(f.example?'Example · ':'')+'Jglu = '+fmt(f.J)+' mM/h'
+function draw(){
+ const day=+$('day').value;
+ $('dayText').textContent='Day '+day;$('refTime').value=day;chart(day);
+ for(const id of ['day','refTime'])$(id).setAttribute('aria-valuetext','Day '+day);
+ const params=spec.map((a,i)=>+$('s'+i).value),x=solve(params,day),on=$('compare').checked;
+ params.forEach((n,i)=>$('v'+i).textContent=n+spec[i][6]);
+ $('control').hidden=$('testName').hidden=!on;
+ $('scene').innerHTML=picture(x,params);$('live').innerHTML=bars(x);
+ $('diagram').setAttribute('aria-label','Test cell, ROS '+fmt(x.ros)+', polarity '+fmt(x.pol));
+ $('hint').textContent=(params[0]===0?'No radiation · Time has no effect. ':day===1?'Day 1 · Assumed baseline. ':day===4?'Day 4 · Peak modelled response. ':day<4?'Rising modelled response. ':'Declining modelled response. ')+(on?'Fixed control · No radiation, 1 g, 5.5 mM glucose, 50% antioxidant capacity.':'Move a slider to see how the same cell responds. See References for the fibroblast curve.');
+ $('inputs').textContent='Day '+day+' · '+params.map((v,i)=>spec[i][0]+' '+v+spec[i][6]).join('  ·  ');
+ const names={gly:'Glycolysis',ppp:'Oxidative PPP',nad:'NADPH from PPP',ox:'Oxidative phosphorylation',atp:'Net ATP equivalents',ros:'ROS score',pol:'Polarity score'};
+ $('data').innerHTML='<tr><th>Readout</th><th>Cell</th>'+(on?'<th>Control</th>':'')+'</tr>'+Object.keys(names).map(k=>{
+ const val=a=>['ros','pol'].includes(k)?fmt(a[k]):fmt(ratio(a,k))+'×';
+ return '<tr><td>'+names[k]+'</td><td>'+val(x)+'</td>'+(on?'<td>'+val(base)+'</td>':'')+'</tr>'
+ }).join('');
 }
-function dose(){
- const r=$('rate').valueAsNumber,t=$('duration').valueAsNumber;
- return r>=0&&t>=0&&Number.isFinite(r*t)?r*t:null
-}
-[...fluxIds,'rate','duration'].forEach(id=>$(id).oninput=update);
-function update(){
- current={};defs.forEach(([id])=>{$('v'+id).textContent=current[id]=+$(id).value});
- $('live').innerHTML='a = '+fmt(current.g*9.80665)+' m/s²<br>r = '+current.r+'/100'+(dose()===null?'':' · D = '+fmt(dose())+' Gy')+'<br>ATP · '+relative(current)[3].toFixed(2)+'× default (model)';
- $('assay').textContent=fluxLabel(glucose());
- control={...current,g:1,r:0};paint($,current);paint(ref,control);
- ctrl.hidden=!$('compare').checked;ref('caption').textContent='Control · 1 g';
- $('caption').textContent=ctrl.hidden?'Generic mammalian cell':'Test · generic mammalian';
- $('status').textContent=defs.slice(4).some(([id,,,,,d])=>current[id]!==d)?'Custom medium active':'Default medium';
-}
-defs.forEach(([id])=>$(id).oninput=update);$('compare').onchange=update;
-$('reset').onclick=()=>{[...fluxIds,'rate','duration'].forEach(id=>$(id).value=$(id).defaultValue);defs.forEach(([id,,,,,val])=>$(id).value=val);update()};
-function openTab(i){
- tab=i;if(i<3)source=i;
- [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
- $('basic').hidden=i>1;$('environment').hidden=i!==1;
- ['exp','results','refs'].forEach((id,k)=>$(id).hidden=i!==k+2);
- if(i===3)report();
-
- window.scrollTo(0,0);
-}
-['Cell','Environment','Experiments','Results','References'].forEach((s,i)=>{
- const b=document.createElement('button');b.textContent=s;b.onclick=()=>openTab(i);$('tabs').append(b)
+spec.forEach(([name,min,max,step,v,hint],i)=>{
+ const box=document.createElement('div');box.className='setting';
+ box.innerHTML='<div class="between"><label for="s'+i+'">'+name+'</label><output id="v'+i+'" for="s'+i+'"></output></div><input id="s'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><small>'+hint+'</small>';
+ $('settings').append(box);$('s'+i).oninput=draw;
 });
+const reset=document.createElement('button');reset.textContent='Reset to control';reset.onclick=()=>{$('day').value=4;baseline.forEach((n,i)=>$('s'+i).value=n);draw()};$('settings').append(reset);
+$('kind').textContent='GENERIC MAMMALIAN CELL';$('topic').textContent='Oxidative stress & polarity';
+$('model').textContent='Reactive oxygen species (ROS) and polarity are scores. ATP rate is relative to control.';
+$('scene2').innerHTML=picture(base,baseline);$('standard').innerHTML=bars(base);$('other').setAttribute('aria-label','Fixed reference cell');
+$('key').innerHTML=['rays','ros','arrow','g6p','nadph','fibre','mito','golgi','nucleus','grav','membrane'].map(k=>'<span><svg viewBox="-19 -12 38 24" aria-hidden="true">'+icons[k][1]+'</svg>'+icons[k][0]+'</span>').join('');
+$('equations').textContent=`
+Glucose supply U = [glucose] / ([glucose] + 2 mM), scaled to 1 at 5.5 mM.
+Radiation r and antioxidant capacity A are divided by 100.
 
-$('back').onclick=()=>openTab(source);
-$('showFlux').onclick=$('start').onclick=()=>openTab(3);
-$('study').onclick=()=>{$('mode').selectedIndex=0;setup();openTab(2)};
-const data=[
- [[1,1,null,1],[3,1.6,.2,3],[4,2.1,.2,3],[5,1.7,.2,6],[7,1.5,.1,6],[10,1.5,.1,2],[11,1.1,0,3]],
- [[3,2.4,.3,3],[5,1.6,.1,3],[7,1.2,.2,2],[9,1,.4,2]]
-];
-function predict(rows,t){
- const k=rows.findIndex(row=>row[0]>=t);
- if(k<0||t<rows[0][0])throw Error('Outside published time range');
- if(rows[k][0]===t)return rows[k][1];
- const [a,y]=rows[k-1],[b,z]=rows[k];return y+(z-y)*(t-a)/(b-a)
-}
-function mae(rows){return rows.slice(1,-1).reduce((sum,[t,y])=>sum+Math.abs(y-predict(rows.filter(r=>r[0]!==t),t)),0)/(rows.length-2)}
-const settings=[
- [['Days after exposure',1,11,.1,4]],[['Days after exposure',3,9,.1,3]],[['Cells scored',10,1000,10,100]],
- [['Flight time (s)',0,62,1,30]],[['Rotor radius (cm)',1,30,.5,10],['Speed (rpm)',0,15000,10,1000]],
- [['Axial compression (Pa)',0,500,1,50],['XY shear (Pa)',-250,250,1,0],['Hydrostatic pressure (Pa)',0,500,1,0]],
- [['Acceleration (×g)',1,10,.1,2]],[['External osmolarity (mOsm/L)',200,450,1,320],['Internal osmolarity (mOsm/L)',200,450,1,300]]
-];
-const guidance=['AG1522 human skin fibroblasts · fixed published exposure. Slide through time to estimate the oxidative signal. Cell sliders do not apply.','AG1522 human skin fibroblasts · fixed published exposure. The two radiation types have different doses. Cell sliders do not apply.','Rat embryo fibroblasts · compare the published 2 h wound-edge result with random orientation or your own replicate percentages.','Illustrative flight profile · 20 seconds at 1.8 g, 22 in free fall, 20 at 1.8 g.','Radial acceleration at the selected distance from the rotor axis.','Uniform imposed stress with compression taken as negative.','Constant acceleration.','Initial ideal pressure difference at the Environment temperature.'];
-const mode=()=>$('mode').selectedIndex;
-function setup(){
- const m=mode();$('guide').textContent=guidance[m]+(m>=3?' Calculates the load only.':'');
- $('knobs').innerHTML=settings[m].map(([n,l,h,s,v],i)=>'<label>'+n+'<output id="o'+i+'">'+v+'</output><input type="range" id="k'+i+'" min="'+l+'" max="'+h+'" step="'+s+'" value="'+v+'"></label>').join('');
- settings[m].forEach((_,i)=>$('k'+i).oninput=()=>$('o'+i).textContent=$('k'+i).value);
-}
-$('mode').onchange=setup;
-function chart(rows,t,y){
- const X=d=>54+464*(d-rows[0][0])/(rows.at(-1)[0]-rows[0][0]),Y=v=>187-v*55;
- let s='<g fill="#ded4e1" font-size="14" text-anchor="middle">';
- for(let i=0;i<=3;i++)s+='<path d="M54 '+Y(i)+'H518" stroke="'+(i===1?'#d5e876':'#47334a')+'"/><text x="26" y="'+(Y(i)+5)+'">'+i+'×</text>';
- s+='<polyline stroke="#feb3d8" stroke-width="2" fill="none" points="'+rows.map(([d,v])=>X(d)+','+Y(v)).join(' ')+'"/>';
- for(const [d,v,e] of rows){
- let x=X(d);s+='<text x="'+x+'" y="207">'+d+'</text><circle cx="'+x+'" cy="'+Y(v)+'" r="4" fill="#feb3d8"/>';
- if($('sem').checked&&e!=null)s+='<path stroke="#fff" d="M'+x+' '+Y(v+e)+'V'+Y(v-e)+'m-5 0h10M'+(x-5)+' '+Y(v+e)+'h10"/>';
- }
- $('chart').innerHTML=s+'<circle cx="'+X(t)+'" cy="'+Y(y)+'" r="8" fill="none" stroke="#d5e876" stroke-width="2"/><text x="280" y="231">Days after exposure</text></g>';
-}
-const pressure=(out,inside,temp)=>8.314462618*(temp+273.15)*(out-inside)/1000;
-// One-pass glucose allocation scenario. No link to the independent medium assay.
-const pathways=[
- ['Glycolysis','glycolysis'],['Oxidative PPP','oxidative_ppp'],
- ['Oxidative phosphorylation','oxphos_atp'],['Net ATP production','net_atp_equiv'],
- ['NADPH from PPP','ppp_nadph']
-];
-function pathwaysAt(v){
- const {ros,dp}=compute(v);
- const input=v.j*Math.min(1,v.glu/5.5);
- const ppp=input*(.10+.30*ros),gly=input-ppp;
- const oxidised=gly*dp,oxphos=28*oxidised;
- return {input,oxidised,rates:[gly,ppp,oxphos,2*gly+2*oxidised+oxphos-ppp,2*ppp]};
-}
-const normal=pathwaysAt(Object.fromEntries(defs.map(([k,,,,,d])=>[k,d]))).rates;
-function relative(v){return pathwaysAt(v).rates.map((x,i)=>x/normal[i])}
-function displayFlux(v,lines){
- const test=relative(v),refRates=relative(control);
- $('sweep').value=v.r;$('sweepValue').textContent=v.r;
- let rows='<tr><th>Modelled rate</th><th>Cell</th>'+(ctrl.hidden?'':'<th>Control</th>')+'</tr>';
- pathways.forEach(([label,key],i)=>{
-   const cell=x=>'<td>'+x.toFixed(2)+'×</td>';
-   rows+='<tr><td>'+label+'</td>'+cell(test[i])+(ctrl.hidden?'':cell(refRates[i]))+'</tr>';
-   lines.push(['scenario_'+key+'_fold_default',test[i],...(ctrl.hidden?[]:[refRates[i]])]);
- });
- $('flow').innerHTML=rows;
-}
-$('sweep').oninput=()=>{$('r').value=$('sweep').value;update();report()};
-const assumptions=`<p>Each value is divided by the same pathway’s rate at the original default settings. Compare each row with its own baseline. The optional control uses your current medium and cell settings at 1 g with radiation set to zero.</p>
-<p>One possible response at fixed glucose input. Radiation changes the ROS and mitochondrial scores. We assume that higher ROS diverts more glucose to the oxidative pentose phosphate pathway (PPP) and that the potential score scales the fraction fully oxidised. These choices and weights are illustrative. Gravity affects polarity only. The Gy calculator and medium measurements are independent.</p>
-<div class="eq">Relative glucose input U = j × min(1, glucose in mM / 5.5)<br>
-PPP flux B = U × (0.10 + 0.30R)<br>
-Glycolysis G = U − B<br>
-Fully oxidised glucose F = G × V<br>
-Oxidative phosphorylation = 28F<br>
-Net ATP equivalents = 2G + 2F + 28F − B<br>
-PPP NADPH = 2B</div>
-<p>R = ROS score, V = mitochondrial potential score, j = relative activity. This single pass assumes pentoses leave the system, one ATP spent per glucose entering the PPP, and fermentation of remaining unoxidised pyruvate. For full oxidation we assume an idealised 28 ATP from respiration and two GTP equivalents in addition to two net glycolytic ATP. Other fuels, recycling and cellular ATP demand are excluded.</p>`;
+ROS input S = 0.08 + 0.12U + 0.72r × w(t)
 
-$('fluxMath').innerHTML=assumptions;
-function report(){
- const m=source===2?mode():-1,study=m===0||m===1;
- $('chart').hidden=!study;$('chart').style.display=study?'block':'none';$('errors').hidden=!study;$('counts').hidden=m!==2;
- $('title').textContent=m<0?'Metabolic flux':$('mode').selectedOptions[0].textContent;
- let a='',note='',math='',lines=[];
- if(m<0){
- const v=current,b=compute(v).values,c=compute(control).values,dp=pressure(v.osm,300,v.t);
- const f=glucose(),q=compute(v),ang=-18+(v.g-1)*55+v.r*.12+16*b[1];
- const eq=(label,expr)=>'<div class="eq">'+label+'<br><b>'+expr+'</b></div>';
- a=eq('Gravity','a = '+v.g+' × 9.80665 = '+fmt(v.g*9.80665)+' m/s²')+
- eq('Radiation index','r = '+v.r+'/100 = '+fmt(v.r/100))+
- (dose()===null?'':eq('Absorbed dose','D = '+$('rate').valueAsNumber+' Gy/h × '+$('duration').valueAsNumber+' h = '+fmt(dose())+' Gy'))+
- eq('Metabolic flux · medium glucose',f.J===null?fluxLabel(f):(f.example?'Example · ':'')+'Jglu = ('+f.start+' − '+f.end+') / '+f.h+' = '+fmt(f.J)+' mM/h')+
- eq('ROS score','R = clip[(0.08 + 0.58r + 0.22j + 0.35M)/(0.65 + 1.2A)] = '+b[1].toFixed(3))+
- eq('Polarity score','P = clip[0.25 + 0.62V − 0.68S] = '+b[0].toFixed(3)+(ctrl.hidden?'':' · control '+c[0].toFixed(3)))+
- eq('Polarity direction','θ = −18° + 55°(g − 1) + 12°r + 16°R = '+ang.toFixed(2)+'°')+
- eq('Initial osmotic pressure difference','ΔΠ = RT(Cout − Cin) = '+dp.toFixed(2)+' kPa');
- note='<small>Glucose loss uses paired concentrations. Gravity and radiation change illustrative scores only. Radiation index has no conversion to Gy. Internal osmolarity assumed 300 mOsm/L.</small>';
- math='Conceptual polarity field P⃗(x,y,z,t,g,r,Jmet,ρredox). The diagram shows a 2D snapshot. Positive angles point clockwise.<p>Relative activity j = '+v.j+', antioxidant fraction A = '+b[5]+', medium stress M = '+fmt(b[7])+', combined stress S = '+fmt(q.stress)+'.</p>'+
- eq('Mitochondrial potential score','V = clip[0.38 + 0.42 min(1,j) − 0.48R − 0.2M] = '+b[2].toFixed(3))+
- eq('Lipid oxidation','L = clip[0.06 + 0.73R − 0.28A] = '+b[3].toFixed(3))+
- eq('Protein oxidation','O = clip[0.05 + 0.66R − 0.24A] = '+b[4].toFixed(3))+
- eq('Stress','S = clip[0.45R + 0.25L + 0.2O + 0.25|g − 1| + 0.25M]')+
- '<p>clip limits each score to 1 with floors of 0.02 for R, 0.05 for P and V, 0.01 for L and O, and zero for stress. All score weights are illustrative. Ideal osmotic pressure uses absolute temperature and impermeant solutes.</p>'+
- eq('Absorbed dose','D = ΔE / Δm · 1 Gy = 1 J/kg')+
- eq('Reaction flux at fixed volume','Jᵢ = (1/volume) dξᵢ/dt')+
- eq('ATP balance at fixed volume','d[ATP]/dt = Jproduction − Juse')+
- eq('Reaction entropy production per volume','σ = −Σ JᵢΔGᵢ / T')+
- '<p>These equations require independent physical inputs. The entropy proxy is unitless.</p>';
- lines=[['setting_or_score','test',...(ctrl.hidden?[]:['control'])],...defs.map(([k,n])=>[n,v[k],...(ctrl.hidden?[]:[control[k]])]),...labels.map((n,i)=>[n+' index',b[i],...(ctrl.hidden?[]:[c[i]])]),['ideal_delta_pi_kPa',dp,...(ctrl.hidden?[]:[dp])]];
- const add=(name,val)=>lines.push([name,val,...(ctrl.hidden?[]:[''])]);
- add('gravity_m_s2',v.g*9.80665);add('angle_deg_clockwise',ang);
- if(dose()!==null){add('dose_rate_Gy_h',$('rate').valueAsNumber);add('exposure_h',$('duration').valueAsNumber);add('dose_Gy',dose())}
- if(f.J!==null){add('glucose_source',f.example?'example':'entered');add('start_mM',f.start);add('end_mM',f.end);add('time_h',f.h);add('net_glucose_loss_mM_h',f.J)}
- }else{
- const [x,y,z]=settings[m].map((_,i)=>+$('k'+i).value);
- if(study){
- const rows=data[m],v=predict(rows,x),hit=rows.find(r=>r[0]===x);
- a='<p>D = '+(m===0?6:2)+' Gy = '+(m===0?6:2)+' J/kg</p><strong>'+v.toFixed(2)+'× control</strong> · '+Math.round((v-1)*100)+'% above baseline on day '+x+'<br>'+ (hit?'Published mean · n = '+hit[3]+($('sem').checked?(hit[2]==null?' · SEM unavailable':' · SEM '+hit[2].toFixed(1)+(hit[2]===0?' (rounded)':'')):''):'Interpolated estimate · no measured SEM');
- chart(rows,x,v);
- note='<p>Pink dots are published means. The green ring marks your day. The green line is the unirradiated control.</p>AG1522 human fibroblasts · relative DHE fluorescence, an indirect oxidative signal. This does not measure absolute ROS or loss of polarity. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4572590/">Table 1 ↗</a>';
- math='Linear interpolation between adjacent days only. y = y₁ + (y₂ − y₁)(t − t₁)/(t₂ − t₁). Withholding each interior mean in turn gives a mean absolute error of '+mae(rows).toFixed(2)+'× control across '+(rows.length-2)+' points. This internal check cannot establish predictive accuracy. SEMs are as printed and apply only to measured means.';
- lines=[['PMC4572590_Table1','day','DHE_fold_control','SEM','n','status'],...rows.map(row=>[$('title').textContent,...row,'published']),[$('title').textContent,x,v,hit?.[2],hit?.[3],hit?'selected published':'interpolated']];
- }else if(m===2){
- a='<strong>49% facing the wound at 2 h</strong><p>About 16 percentage points above the 33.3% random expectation.</p>For '+x+' cells under those study conditions, expect roughly '+Math.round(.49*x)+' facing forward, compared with '+Math.round(x/3)+' under random orientation. These are expected counts, not observations.';
- note='Rat embryo fibroblasts · proportion of first-row control cells with the Golgi in the forward 120° sector. This population measure is separate from the single-cell polarity score. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2150589/">Nobes & Hall · Fig. 5 ↗</a>';
- math='Random expectation = 120° / 360°. Percentage = 100 × forward cells / total scored. Expected count = cells scored × proportion. SEM = sample SD / √n for independent culture percentages. Individual cells within a culture are not independent replicates.';
- lines=[['source','time_h','forward_percent','total','expected_count'],['PMC2150589',2,49,x,.49*x],['random','',100/3,x,x/3]];
- }else{
- const vm=Math.hypot(x,Math.sqrt(3)*y),g=m===3?(x<20||x>=42?1.8:0):m===4?(Math.PI*y/30)**2*x/980.665:x;
- const [name,value,eq]=m===5?['von Mises stress (Pa)',vm,'σxx = −compression − pressure, σyy = σzz = −pressure, σxy = shear. Equivalent stress = √(compression² + 3 shear²). Hydrostatic pressure cancels in this measure.']:m===7?['Initial Δπ (kPa)',pressure(x,y,current.t),'Δπ = RT(Cout − Cin) / 1000 at '+current.t+' °C in kPa. Ideal, impermeant solutes. Positive means higher external osmotic pressure.']:['Acceleration (×g)',g,m===4?'RCF = (π × rpm / 30)² × radius in metres / 9.80665. Radial component only.':guidance[m]];
- a='<strong>'+name+' · '+Number(value.toPrecision(5))+'</strong><p>'+eq+'</p>';math=eq;note='<p>Applied physical conditions only. No calibrated cell response is available for this load.</p>';
- lines=[['experiment',...settings[m].map(r=>r[0]),...(m===7?['temp_C']:[]),name],[$('title').textContent,...[x,y,z].slice(0,settings[m].length),...(m===7?[current.t]:[]),value]];
- }
- }
- $('fluxPanel').hidden=$('cellMath').hidden=m>=0;
- if(m<0){
-   displayFlux(current,lines);
-   $('cellAnswer').innerHTML=a+note;
-   a='';note='';
- }
- $('equations').parentElement.hidden=m>=3;
- $('answer').innerHTML=a;$('source').innerHTML=note;$('equations').innerHTML=math;csv=lines.map(r=>r.join(',')).join('\n');
-}
-function stats(){
- const raw=$('reps').value.trim(),arr=raw?raw.split(/\n/).filter(x=>x.trim()).map(Number):[],n=arr.length;
- if(!n||arr.some(v=>!Number.isFinite(v)||v<0||v>100))return $('stats').textContent='Enter percentages between 0 and 100.';
- const mean=arr.reduce((a,b)=>a+b,0)/n;
- $('stats').textContent='Mean '+mean.toFixed(2)+'% · n = '+n+' · '+(mean-49).toFixed(2)+' percentage points vs study'+($('se').checked?(n<2?' · SEM requires at least two cultures':' · SEM '+Math.sqrt(arr.reduce((s,v)=>s+(v-mean)**2,0)/(n*(n-1))).toFixed(2)+' percentage points'):'');
-}
-$('se').onchange=$('reps').oninput=stats;$('sem').onchange=report;
-$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='cell-polarity-05.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-const citations=[
-['Cell biology & quantitative foundations','Macmillan · Lodish et al., Molecular Cell Biology, 9th ed.','https://www.macmillanlearning.com/ed/au/product/Molecular-Cell-Biology--9th-edition/p/1319365485','Membranes, signalling and bioenergetics.'],
-['','Pearson · Urry et al., Campbell Biology, 12th ed.','https://www.pearson.com/en-us/subject-catalog/p/campbell-biology/P200000007019','Cellular structure, transport and metabolism.'],
-['','Julian Pakay · Foundations of Biomedical Science: Quantitative Literacy Theory and Problems','https://www.latrobe.edu.au/library/ebureau/publications/foundations-of-biomedical-science','Quantitative reasoning, mathematical notation and units.'],
-['Experimental studies','Mookerjee et al. · Quantifying intracellular rates of glycolytic and oxidative ATP production and consumption','https://pubmed.ncbi.nlm.nih.gov/28270511/','Distinguishes measurable metabolic rates from this model’s illustrative production and use.'],
-['','Etienne-Manneville & Hall · Integrin-mediated activation of Cdc42 controls cell polarity','https://pubmed.ncbi.nlm.nih.gov/11525734/','Polarity in migrating astrocytes. This lab does not simulate a Cdc42 network.'],
-['','Lo et al. · Cell movement is guided by the rigidity of the substrate','https://pubmed.ncbi.nlm.nih.gov/10866943/','Fibroblast mechanosensitivity.'],
-['','The mechanism of melanocyte dendrite formation','https://pubmed.ncbi.nlm.nih.gov/9523333/','Melanocyte morphology.'],
-['','Morphogenetic clonal growth of kidney epithelial cell line MDCK','https://pubmed.ncbi.nlm.nih.gov/3578840/','Epithelial organisation.'],
-['','The effects of osmotic stress on the structure and function of the cell nucleus','https://pmc.ncbi.nlm.nih.gov/articles/PMC3616882/','Osmotic response and limitations of ideal osmometry.'],
-['Equations, experiments & uncertainty','IUPAC Gold Book · Osmotic pressure','https://goldbook.iupac.org/terms/view/O04344','Ideal dilute limit.'],
-['','Self-Organization of Enzyme-Catalyzed Reactions Studied by the Maximum Entropy Production Principle','https://pmc.ncbi.nlm.nih.gov/articles/PMC10218605/','Reaction flux × affinity divided by temperature. No maximisation assumption.'],
-['','ESA · Parabolic manoeuvres','https://education.esa.int/parabolic_manoeuvres/','Approximate flight phases, simplified as steps.'],
-['','Eppendorf · Rotor calculations','https://www.eppendorf.com/product-media/doc/en/6545737/Centrifugation_Operating-manual_Rotors_Tubes-Bottles-Caps-Ultracentrifuges.pdf#page=15','Radius, rotational speed and RCF.'],
-['','Lord et al. · SuperPlots','https://pmc.ncbi.nlm.nih.gov/articles/PMC7265319/','Independent experimental units and variability.']];
+w(t) is the fitted fibroblast signal above baseline, scaled to 1 at day 4. Transferring its shape to this generic cell is a teaching assumption. Each day is a new steady-state estimate. The radiation index has no conversion to Gy. Day 1 is the assumed baseline. Earlier responses are outside this model.
+Clearance C = 0.25 + A(0.6 + 1.2N)
+ROS score R = S / (S + C)
 
-$('books').innerHTML=citations.map(([,n,u,d])=>'<a href="'+u+'">'+n+' ↗</a><small>'+d+'</small>').join('');
+Oxidative PPP B = U(0.10 + 0.35R)
+NADPH rate N = 2B
+Glycolysis G = U − B
 
-setup();update();openTab(0);
-</script></body></html>
+NADPH supports antioxidant clearance. The model solves this feedback at steady state. A larger fraction can enter the PPP even when total glucose is low.
+
+Fully oxidised glucose F = 0.8G(1 − 0.65R)
+Oxidative ATP = 28F
+Net ATP equivalents T = 2G + 30F − B
+Polarity = T/(T+4) × (1−0.6R) × (1−0.35|g−1|)
+
+One pass only. Pentoses leave the pathway. The example assumes two net ATP per glycolytic glucose, two GTP and 28 oxidative ATP per fully oxidised glucose, and one ATP spent for each glucose routed to the PPP. Other fuels, ATP consumption by the rest of the cell and adaptation over time are omitted.
+
+Gravity changes the organisation score only. Here g is the selected acceleration in multiples of Earth gravity. The arrow and fibres illustrate this score. Symbol counts are schematic. These equations describe a hypothesis, not a fitted response for a real cell.`;
+function tab(i){
+ ['cell','results','sources'].forEach((k,j)=>$(k).setAttribute('aria-pressed',i===j));
+ document.querySelector('main').hidden=i!==0;$('report').hidden=i!==1;$('refs').hidden=i!==2;$('toggle').hidden=i===2;
+}
+['cell','results','sources'].forEach((k,i)=>$(k).onclick=()=>tab(i));$('compare').onchange=draw;$('day').oninput=draw;$('refTime').oninput=()=>{$('day').value=$('refTime').value;draw()};tab(0);draw();
+</script></html>
