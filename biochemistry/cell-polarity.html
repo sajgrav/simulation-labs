@@ -33,6 +33,13 @@ main{grid-template-columns:minmax(270px,33%) 1fr;gap:12px}
 #key span{min-width:0;overflow-wrap:anywhere}#equations,td,th{overflow-wrap:anywhere}
 #key{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
 @media(max-width:720px){#key{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) auto}.bar span{overflow-wrap:anywhere}header small{white-space:nowrap}}
+#dna{border-top:1px solid #68445b;margin-top:20px;padding-top:15px}
+#dna h2{margin:4px 0}#dna p{font-size:14px;margin:8px 0}
+#dna button{padding:7px 10px;font-size:13px}
+#dna .assays{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#dna .bar{margin:10px 0}#dna .bar i{height:7px}
+#dna .bar span{overflow-wrap:anywhere}
+#dna #finding{color:#d8ec86}#hek{scroll-margin-top:14px}
 </style>
 <header><h1>CELL POLARITY LAB</h1><small><a href="https://sajgrav.github.io/scientific-portfolio/index.html#labs">← Labs</a></small></header>
 <nav aria-label="Topics"><button id="cell">Cell</button><button id="results">Results</button><button id="sources">References</button><label class="toggle" id="toggle"><input type="checkbox" role="switch" id="compare">Show control cell</label></nav>
@@ -46,8 +53,23 @@ main{grid-template-columns:minmax(270px,33%) 1fr;gap:12px}
 <p id="hint"></p>
 <figcaption class="key" id="key"></figcaption></figure></main>
 <section hidden id="report"><h2>Metabolic flux & polarity</h2><p id="inputs"></p>
-<table id="data"></table><p>Each × value compares a rate with the fixed control at zero radiation, 1 g, 5.5 mM glucose and 50% antioxidant capacity. ROS and polarity are scores from 0 to 1. All results are illustrative.</p>
-<details><summary>Equations & assumptions</summary><div id="equations"></div></details></section>
+<table id="data"></table><p>Each × value compares a rate with the fixed control at zero radiation, 1 g, 5.5 mM glucose and 50% antioxidant capacity. ROS and polarity are scores from 0 to 1. These model outputs are illustrative.</p>
+<details><summary>Equations & assumptions</summary><div id="equations"></div></details>
+<div id="dna">
+<small>HEK293 · PUBLISHED COMPARISON</small>
+<h2>DNA damage</h2>
+<p>Both groups received the same X-ray dose within each experiment. These measurements stay fixed when you adjust the cell sliders.</p>
+<div class="assays" role="group" aria-label="DNA damage assay">
+<button id="comet" aria-pressed="true">Comet · 10 Gy</button>
+<button id="foci" aria-pressed="false">γ-H2AX · 1 Gy</button>
+</div>
+<div aria-live="polite">
+<p id="assayName"></p>
+<div id="dnaBars"></div>
+<p id="finding"></p>
+</div>
+<a href="https://doi.org/10.1038/ncomms12808" target="_blank" rel="noopener">Hashimoto et al. (2016) · Figs. 4a and 5a ↗</a>
+</div></section>
 <section hidden id="refs"><div id="refpanel"><small>CALIBRATION REFERENCE · HUMAN SKIN FIBROBLASTS</small><h2>AG1522 · 6 Gy X-rays</h2>
 <p>Dihydroethidium (DHE) fluorescence relative to unirradiated cells. This is an indirect oxidative signal. The Cell view uses the timing of this curve. The reference data stay fixed when you change the cell settings.</p>
 <small><span style="color:#ffadd2">● Published mean ± SEM</span> &nbsp; <span style="color:#d5e876">━ Fitted time course</span></small>
@@ -56,6 +78,12 @@ main{grid-template-columns:minmax(270px,33%) 1fr;gap:12px}
 <div id="read" aria-live="polite"></div><div id="stats"></div>
 <small>Errors are in multiples of the control signal. They describe agreement with the fitting data only.</small>
 <details><summary>Measurements and fit method</summary><table id="points"></table><p>SEM is the standard error of the mean. A dash indicates missing SEM. The day 11 SEM was reported as 0.0 at the precision shown.</p><p id="fitInfo"></p><p>MAE is mean absolute error. RMSE is root mean square error. Both use the seven means above. No independent validation dataset was used.</p></details></div>
+<h2 id="hek">HEK293 · DNA damage and reflectin</h2>
+<a href="https://doi.org/10.1038/ncomms12808" target="_blank" rel="noopener">Hashimoto et al. (2016) · Dsup and X-ray damage ↗</a>
+<p>Nature Communications 7, 12808. Figure 4a reports the fraction of DNA in the comet tail after 10 Gy. Figure 5a counts γ-H2AX foci per nucleus one hour after 1 Gy. Both compare human HEK293 cells expressing the tardigrade protein Dsup with irradiated, untransfected HEK293 cells. Neither assay measures the fraction of cells damaged. The two doses cannot be combined into a dose-response curve.</p>
+<a href="https://doi.org/10.1038/s41467-020-16151-6" target="_blank" rel="noopener">Chatterjee et al. (2020) · Cephalopod-inspired optical engineering of human cells ↗</a>
+<p>Nature Communications. Reflectin A1 changed the optical properties of HEK293 cells, including light scattering. This study did not establish protection against X-rays. The DNA damage data above concern Dsup alone.</p>
+<p>The HEK293 study controls are separate from the generic model control and the AG1522 fibroblast time course.</p>
 <h2>Evidence behind the model</h2>
 <p><b style="font-size:15px">Fitted</b> The shape of the oxidative response over time for this one dose and cell line.</p>
 <p><b style="font-size:15px">Calculated</b> ATP and NADPH yields under the assumptions in Results. <a href="https://pubmed.ncbi.nlm.nih.gov/28270511/">How ATP rates are measured experimentally ↗</a></p>
@@ -233,6 +261,19 @@ Polarity = T/(T+4) × (1−0.6R) × (1−0.35|g−1|)
 One pass only. Pentoses leave the pathway. The example assumes two net ATP per glycolytic glucose, two GTP and 28 oxidative ATP per fully oxidised glucose, and one ATP spent for each glucose routed to the PPP. Other fuels, ATP consumption by the rest of the cell and adaptation over time are omitted.
 
 Gravity changes the organisation score only. Here g is the selected acceleration in multiples of Earth gravity. The arrow and fibres illustrate this score. Symbol counts are schematic. These equations describe a hypothesis, not a fitted response for a real cell.`;
+// Independent published endpoints. Never infer DNA damage from the model's ROS score.
+function showAssay(foci){
+ $('comet').setAttribute('aria-pressed',!foci);
+ $('foci').setAttribute('aria-pressed',foci);
+ $('assayName').textContent=foci?'γ-H2AX foci per nucleus at 1 hour · control normalised to 1.00×':'Alkaline comet assay · percentage of DNA in the tail';
+ const groups=foci?[[100,'1.00×'],[60,'≈0.60×']]:[[33,'33%'],[16,'16%']];
+ $('dnaBars').innerHTML=groups.map(([width,amount],i)=>
+ '<div class="bar"><span>'+(i?'Dsup-expressing':'Untransfected control')+'</span><output>'+amount+'</output><i aria-hidden="true"><em style="width:'+width+'%;background:'+(i?'#d5e876':'#ff8dc3')+'"></em></i></div>').join('');
+ $('finding').textContent=foci?'About 40% fewer foci with Dsup. The bars show relative counts, not absolute counts.':'The Dsup group had 17 percentage points less tail DNA than the control group.';
+}
+$('comet').onclick=()=>showAssay(false);
+$('foci').onclick=()=>showAssay(true);
+showAssay(false);
 function tab(i){
  ['cell','results','sources'].forEach((k,j)=>$(k).setAttribute('aria-pressed',i===j));
  document.querySelector('main').hidden=i!==0;$('report').hidden=i!==1;$('refs').hidden=i!==2;$('toggle').hidden=i===2;
