@@ -2,8 +2,13 @@
 input[type=number]{background:#100c15;border:1px solid #854f73;color:white;font:16px monospace;width:100%;padding:7px}
 .eq{padding:9px 0;border-bottom:1px solid #433046;font-family:monospace;overflow-wrap:anywhere}
 .eq b{color:#d5e876}#live{font:14px/1.65 monospace;color:#d5e876}
+#flow{width:100%;border-collapse:collapse;font-size:clamp(13px,2vw,16px)}
+#flow td,#flow th{padding:9px 3px;text-align:right;border-bottom:1px solid #433046}
+#flow :is(td,th):first-child{text-align:left}
+#flow td:nth-child(2){color:#d5e876;font:bold 15px monospace}
+#flow th{color:#feb3d8}#fluxPanel{max-width:620px}
 </style><body>
-<a href="https://sajgrav.github.io/scientific-portfolio/index.html#labs">← Labs</a><h1>CELL POLARITY / 04</h1>
+<a href="https://sajgrav.github.io/scientific-portfolio/index.html#labs">← Labs</a><h1>CELL POLARITY / 05</h1>
 <nav id="tabs"></nav>
 <main id="basic">
 <section><h2>Gravity & radiation</h2><div id="controls"></div>
@@ -12,13 +17,13 @@ input[type=number]{background:#100c15;border:1px solid #854f73;color:white;font:
 <details><summary>Absorbed dose · Gy</summary><small>Optional constant dose rate. Calculated separately from the illustrative radiation index.</small>
 <label>Dose rate (Gy/h)<input id="rate" type="number" min="0" step="any"></label>
 <label>Exposure time (hours)<input id="duration" type="number" min="0" step="any"></label></details>
-<details><summary>Metabolic flux · glucose</summary>
+<details><summary>Medium glucose · calculator</summary><div id="assay"></div>
 <small>Example values. Replace with paired medium measurements at constant volume. Positive means net disappearance.</small>
 <label>Initial glucose (mM)<input id="before" type="number" min="0" step="any" value="5.5"></label>
 <label>Final glucose (mM)<input id="after" type="number" min="0" step="any" value="5"></label>
 <label>Time (hours)<input id="hours" type="number" min="0" step="any" value="1"></label>
 <small>Independent of the sliders. This is a rate per litre of medium, not an intracellular pathway flux.</small></details>
-<div class="flex"><button id="reset">Reset</button><button id="study">Radiation data ↗</button></div>
+<div class="flex"><button id="reset">Reset</button><button id="showFlux" class="primary">Flux →</button><button id="study">Radiation data ↗</button></div>
 <details><summary>Control cell</summary>
 <label><input type="checkbox" id="compare"> Show control cell</label>
 <small>Same medium, metabolism and antioxidant settings at 1 g and zero radiation index.</small>
@@ -29,7 +34,13 @@ input[type=number]{background:#100c15;border:1px solid #854f73;color:white;font:
 <p>Illustrative scores from 0 to 1. The radiation slider has no dose units. Use Experiments for published measurements.</p></section></main>
 <section id="exp" hidden><h2>Choose an experiment</h2><select id="mode" aria-label="Experiment"><optgroup label="Published measurements"><option>X-rays · 6 Gy</option><option>Carbon ions · 2 Gy</option><option>Cell polarity · Golgi orientation</option></optgroup><optgroup label="Physical conditions"><option>Parabolic flight</option><option>Centrifugation</option><option>Compression & shear</option><option>Hypergravity</option><option>Osmotic shift</option></optgroup></select>
 <p id="guide"></p><div id="knobs"></div><div class="flex"><button class="primary" id="start">Show results →</button></div></section>
-<section id="results" hidden><h2 id="title"></h2><div id="answer"></div><svg id="chart" viewBox="0 0 540 236" role="img" aria-label="Relative DHE signal over time"></svg>
+<section id="results" hidden><h2 id="title"></h2><div id="fluxPanel">
+<label>Radiation index <output id="sweepValue"></output><input type="range" id="sweep" min="0" max="100" step="1"></label>
+<table id="flow" aria-label="Simulated metabolic rates"></table>
+<small>1× = each pathway’s default rate. This scenario redistributes glucose at fixed input. The changes are illustrative, not measured effects.</small>
+<details><summary>Flux equations & assumptions</summary><div id="fluxMath"></div></details></div>
+<details id="cellMath"><summary>Cell equations & glucose measurements</summary><div id="cellAnswer"></div></details>
+<div id="answer"></div><svg id="chart" viewBox="0 0 540 236" role="img" aria-label="Relative DHE signal over time"></svg>
 <label id="errors"><input id="sem" type="checkbox"> Show published standard errors</label>
 <div id="source"></div>
 <details><summary>More equations & assumptions</summary><div id="equations"></div></details>
@@ -37,7 +48,9 @@ input[type=number]{background:#100c15;border:1px solid #854f73;color:white;font:
 <div class="flex"><button id="back">Edit settings</button><button id="csv">Save CSV</button></div></section>
 <section id="refs" hidden><h2>Measurements</h2><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4572590/">Increased effectiveness of carbon ions in the production of reactive oxygen species in normal human fibroblasts ↗</a><p>Table 1 · AG1522 fluorescence ratios, reported SEM and sample sizes. The only fitted curves here connect the published means.</p>
 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2150589/">Nobes & Hall (1999) · Fibroblast polarity ↗</a><p>Figure 5 and accompanying text · forward Golgi orientation, rat embryo fibroblasts. A separate population endpoint.</p>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6204100/">Glucose uptake kinetics in human mesenchymal stem cells ↗</a><p>Background on glucose consumption. Example concentrations are for arithmetic only.</p><a href="https://www-pub.iaea.org/MTCD/publications/PDF/trs461_web.pdf">IAEA · absorbed dose ↗</a><h2>Background</h2><p>These sources inform the concepts and equations. The original slider coefficients are illustrative.</p><div id="books"></div></section>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6204100/">Glucose uptake kinetics in human mesenchymal stem cells ↗</a><p>Background on glucose consumption. Example concentrations are for arithmetic only.</p><a href="https://www-pub.iaea.org/MTCD/publications/PDF/trs461_web.pdf">IAEA · absorbed dose ↗</a><h2>Metabolic flux scenario</h2>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10628945/">Radiation and glucose metabolism in glioblastoma (2023)</a><p>Motivates the PPP hypothesis in a tumour model. No generic cell dose response was fitted.</p>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5636945/">Oxidative PPP stoichiometry</a> · <a href="https://rogersal.people.charleston.edu/HortonChapter12.pdf#page=23">Idealised ATP yield</a><h2>Background</h2><p>These sources inform the concepts and equations. The original slider coefficients are illustrative.</p><div id="books"></div></section>
 <script>
 'use strict';
 
@@ -85,7 +98,8 @@ function dose(){
 [...fluxIds,'rate','duration'].forEach(id=>$(id).oninput=update);
 function update(){
  current={};defs.forEach(([id])=>{$('v'+id).textContent=current[id]=+$(id).value});
- $('live').innerHTML='a = '+fmt(current.g*9.80665)+' m/s²<br>r = '+current.r+'/100'+(dose()===null?'':' · D = '+fmt(dose())+' Gy')+'<br>'+fluxLabel(glucose());
+ $('live').innerHTML='a = '+fmt(current.g*9.80665)+' m/s²<br>r = '+current.r+'/100'+(dose()===null?'':' · D = '+fmt(dose())+' Gy')+'<br>ATP · '+relative(current)[3].toFixed(2)+'× default (model)';
+ $('assay').textContent=fluxLabel(glucose());
  control={...current,g:1,r:0};paint($,current);paint(ref,control);
  ctrl.hidden=!$('compare').checked;ref('caption').textContent='Control · 1 g';
  $('caption').textContent=ctrl.hidden?'Generic mammalian cell':'Test · generic mammalian';
@@ -107,7 +121,7 @@ function openTab(i){
 });
 
 $('back').onclick=()=>openTab(source);
-$('start').onclick=()=>openTab(3);
+$('showFlux').onclick=$('start').onclick=()=>openTab(3);
 $('study').onclick=()=>{$('mode').selectedIndex=0;setup();openTab(2)};
 const data=[
  [[1,1,null,1],[3,1.6,.2,3],[4,2.1,.2,3],[5,1.7,.2,6],[7,1.5,.1,6],[10,1.5,.1,2],[11,1.1,0,3]],
@@ -146,10 +160,49 @@ function chart(rows,t,y){
  $('chart').innerHTML=s+'<circle cx="'+X(t)+'" cy="'+Y(y)+'" r="8" fill="none" stroke="#d5e876" stroke-width="2"/><text x="280" y="231">Days after exposure</text></g>';
 }
 const pressure=(out,inside,temp)=>8.314462618*(temp+273.15)*(out-inside)/1000;
+// One-pass glucose allocation scenario. No link to the independent medium assay.
+const pathways=[
+ ['Glycolysis','glycolysis'],['Oxidative PPP','oxidative_ppp'],
+ ['Oxidative phosphorylation','oxphos_atp'],['Net ATP production','net_atp_equiv'],
+ ['NADPH from PPP','ppp_nadph']
+];
+function pathwaysAt(v){
+ const {ros,dp}=compute(v);
+ const input=v.j*Math.min(1,v.glu/5.5);
+ const ppp=input*(.10+.30*ros),gly=input-ppp;
+ const oxidised=gly*dp,oxphos=28*oxidised;
+ return {input,oxidised,rates:[gly,ppp,oxphos,2*gly+2*oxidised+oxphos-ppp,2*ppp]};
+}
+const normal=pathwaysAt(Object.fromEntries(defs.map(([k,,,,,d])=>[k,d]))).rates;
+function relative(v){return pathwaysAt(v).rates.map((x,i)=>x/normal[i])}
+function displayFlux(v,lines){
+ const test=relative(v),refRates=relative(control);
+ $('sweep').value=v.r;$('sweepValue').textContent=v.r;
+ let rows='<tr><th>Modelled rate</th><th>Cell</th>'+(ctrl.hidden?'':'<th>Control</th>')+'</tr>';
+ pathways.forEach(([label,key],i)=>{
+   const cell=x=>'<td>'+x.toFixed(2)+'×</td>';
+   rows+='<tr><td>'+label+'</td>'+cell(test[i])+(ctrl.hidden?'':cell(refRates[i]))+'</tr>';
+   lines.push(['scenario_'+key+'_fold_default',test[i],...(ctrl.hidden?[]:[refRates[i]])]);
+ });
+ $('flow').innerHTML=rows;
+}
+$('sweep').oninput=()=>{$('r').value=$('sweep').value;update();report()};
+const assumptions=`<p>Each value is divided by the same pathway’s rate at the original default settings. Compare each row with its own baseline. The optional control uses your current medium and cell settings at 1 g with radiation set to zero.</p>
+<p>One possible response at fixed glucose input. Radiation changes the ROS and mitochondrial scores. We assume that higher ROS diverts more glucose to the oxidative pentose phosphate pathway (PPP) and that the potential score scales the fraction fully oxidised. These choices and weights are illustrative. Gravity affects polarity only. The Gy calculator and medium measurements are independent.</p>
+<div class="eq">Relative glucose input U = j × min(1, glucose in mM / 5.5)<br>
+PPP flux B = U × (0.10 + 0.30R)<br>
+Glycolysis G = U − B<br>
+Fully oxidised glucose F = G × V<br>
+Oxidative phosphorylation = 28F<br>
+Net ATP equivalents = 2G + 2F + 28F − B<br>
+PPP NADPH = 2B</div>
+<p>R = ROS score, V = mitochondrial potential score, j = relative activity. This single pass assumes pentoses leave the system, one ATP spent per glucose entering the PPP, and fermentation of remaining unoxidised pyruvate. For full oxidation we assume an idealised 28 ATP from respiration and two GTP equivalents in addition to two net glycolytic ATP. Other fuels, recycling and cellular ATP demand are excluded.</p>`;
+
+$('fluxMath').innerHTML=assumptions;
 function report(){
  const m=source===2?mode():-1,study=m===0||m===1;
  $('chart').hidden=!study;$('chart').style.display=study?'block':'none';$('errors').hidden=!study;$('counts').hidden=m!==2;
- $('title').textContent=m<0?'Cell equations':$('mode').selectedOptions[0].textContent;
+ $('title').textContent=m<0?'Metabolic flux':$('mode').selectedOptions[0].textContent;
  let a='',note='',math='',lines=[];
  if(m<0){
  const v=current,b=compute(v).values,c=compute(control).values,dp=pressure(v.osm,300,v.t);
@@ -201,6 +254,12 @@ function report(){
  lines=[['experiment',...settings[m].map(r=>r[0]),...(m===7?['temp_C']:[]),name],[$('title').textContent,...[x,y,z].slice(0,settings[m].length),...(m===7?[current.t]:[]),value]];
  }
  }
+ $('fluxPanel').hidden=$('cellMath').hidden=m>=0;
+ if(m<0){
+   displayFlux(current,lines);
+   $('cellAnswer').innerHTML=a+note;
+   a='';note='';
+ }
  $('equations').parentElement.hidden=m>=3;
  $('answer').innerHTML=a;$('source').innerHTML=note;$('equations').innerHTML=math;csv=lines.map(r=>r.join(',')).join('\n');
 }
@@ -211,7 +270,7 @@ function stats(){
  $('stats').textContent='Mean '+mean.toFixed(2)+'% · n = '+n+' · '+(mean-49).toFixed(2)+' percentage points vs study'+($('se').checked?(n<2?' · SEM requires at least two cultures':' · SEM '+Math.sqrt(arr.reduce((s,v)=>s+(v-mean)**2,0)/(n*(n-1))).toFixed(2)+' percentage points'):'');
 }
 $('se').onchange=$('reps').oninput=stats;$('sem').onchange=report;
-$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='cell-polarity-04.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='cell-polarity-05.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 const citations=[
 ['Cell biology & quantitative foundations','Macmillan · Lodish et al., Molecular Cell Biology, 9th ed.','https://www.macmillanlearning.com/ed/au/product/Molecular-Cell-Biology--9th-edition/p/1319365485','Membranes, signalling and bioenergetics.'],
 ['','Pearson · Urry et al., Campbell Biology, 12th ed.','https://www.pearson.com/en-us/subject-catalog/p/campbell-biology/P200000007019','Cellular structure, transport and metabolism.'],
