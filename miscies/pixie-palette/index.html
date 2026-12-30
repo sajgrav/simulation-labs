@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXIE PALETTE — 8-Bit Colour Picker</title>
+  <style>
+    :root {
+      --font-pixel: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      /* Dark moody cozy plum palette (default) */
+      --bg: #17111f;
+      --bg-dot: rgba(190, 155, 210, 0.10);
+      --surface: #231a30;
+      --surface-2: #302442;
+      --surface-3: #3c2e52;
+      --border: #5a4673;
+      --border-hi: #b5e61d;
+      --text: #f3ecf9;
+      --text-muted: #b7a5c8;
+      --accent: #b5e61d;
+      --accent-ink: #17111f;
+      --accent-2: #ff5fa2;
+      --accent-2-ink: #1b0b14;
+      --accent-3: #7a9cc6;
+      --accent-4: #7da36f;
+      --orchid: #c196cf;
+      --mauve: #b389a2;
+      --shadow: #0b0710;
+      --toast-bg: #b5e61d;
+      --toast-ink: #17111f;
+      --danger: #ff5c7c;
+      --danger-ink: #1c080d;
+      --overlay: rgba(12, 8, 18, 0.78);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4ecef;
+      --bg-dot: rgba(74, 52, 89, 0.11);
+      --surface: #fffdfb;
+      --surface-2: #efe4ea;
+      --surface-3: #e3d3dc;
+      --border: #483556;
+      --border-hi: #e03e86;
+      --text: #251a2e;
+      --text-muted: #665275;
+      --accent: #8dc612;
+      --accent-ink: #1a2405;
+      --accent-2: #ff5fa2;
+      --accent-2-ink: #250b16;
+      --accent-3: #5b7fa8;
+      --accent-4: #5f8753;
+      --orchid: #9b6fa8;
+      --mauve: #996c87;
+      --shadow: #483556;
+      --toast-bg: #251a2e;
+      --toast-ink: #d4f56b;
+      --danger: #d9385a;
+      --danger-ink: #fff7f9;
+      --overlay: rgba(37, 26, 46, 0.56);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-pixel);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      color: var(--text);
+      line-height: 1.4;
+      -webkit-font-smoothing: none;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    svg.px-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      shape-rendering: crispEdges;
+      flex-shrink: 0;
+    }
+
+    svg.px-icon.lg {
+      width: 22px;
+      height: 22px;
+    }
+
+    svg.px-icon.sm {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Pixel frame & buttons */
+    .px-box {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+
+    .px-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border: 3px solid var(--border);
+      box-shadow: 3px 3px 0 var(--shadow);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.1s ease;
+      user-select: none;
+    }
+
+    .px-btn:hover:not(:disabled) {
+      background: var(--surface-3);
+    }
+
+    .px-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+
+    .px-btn:focus-visible,
+    .px-input:focus-visible,
+    .mood-pill:focus-visible,
+    .swatch-hit:focus-visible,
+    .ramp-stop:focus-visible {
+      outline: 3px dashed var(--accent);
+      outline-offset: 2px;
+    }
+
+    .px-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .px-btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--border);
+    }
+
+    .px-btn.primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .px-btn.pink {
+      background: var(--accent-2);
+      color: var(--accent-2-ink);
+    }
+
+    .px-btn.pink:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .px-btn.danger {
+      background: var(--danger);
+      color: var(--danger-ink);
+    }
+
+    .px-btn.active {
+      background: var(--orchid);
+      color: #17111f;
+    }
+
+    .px-btn.icon-only {
+      padding: 6px 8px;
+    }
+
+    .px-btn.sm {
+      padding: 5px 8px;
+      font-size: 11px;
+      border-width: 2px;
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .px-input {
+      background: var(--bg);
+      border: 3px solid var(--border);
+      padding: 8px 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      min-width: 0;
+    }
+
+    .badge-count {
+      display: inline-block;
+      background: var(--accent-2);
+      color: var(--accent-2-ink);
+      padding: 1px 5px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-left: 2px;
+      border: 2px solid var(--shadow);
+    }
+
+    /* App shell */
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      background: var(--surface-2);
+      border: 3px solid var(--border);
+      box-shadow: 3px 3px 0 var(--shadow);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin: 0;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Generator bar */
+    .generator-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+    }
+
+    .mood-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mood-pill {
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.08s ease, color 0.08s ease;
+    }
+
+    .mood-pill:hover {
+      color: var(--text);
+      background: var(--surface-3);
+    }
+
+    .mood-pill.active {
+      background: var(--accent-2);
+      color: var(--accent-2-ink);
+      border-color: var(--border);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .gen-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-counter {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .kbd-hint {
+      font-size: 10px;
+      padding: 1px 4px;
+      border: 2px solid currentColor;
+      opacity: 0.85;
+    }
+
+    /* Main Palette Strip */
+    .palette-stage {
+      display: grid;
+      grid-template-columns: repeat(var(--swatch-count, 5), minmax(0, 1fr));
+      gap: 10px;
+      min-height: 330px;
+    }
+
+    @media (max-width: 1040px) {
+      .palette-stage {
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .palette-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .swatch-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: 4px 4px 0 var(--shadow);
+      min-width: 0;
+      position: relative;
+      transition: border-color 0.1s ease, transform 0.08s ease;
+    }
+
+    .swatch-card.selected {
+      border-color: var(--border-hi);
+      box-shadow: 4px 4px 0 var(--shadow), 0 0 0 2px var(--border-hi);
+    }
+
+    .swatch-color-area {
+      position: relative;
+      flex: 1;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      border-bottom: 3px solid var(--border);
+    }
+
+    .swatch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .swatch-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      border: 2px solid currentColor;
+      background: rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(2px);
+    }
+
+    .swatch-tag.light-ink {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .swatch-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .sw-mini-btn {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      background: rgba(23, 17, 31, 0.72);
+      color: #f3ecf9;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+      font-size: 11px;
+      font-weight: 800;
+      transition: transform 0.06s ease, background-color 0.08s ease;
+    }
+
+    .sw-mini-btn:hover:not(:disabled) {
+      background: #17111f;
+      border-color: #b5e61d;
+      color: #b5e61d;
+    }
+
+    .sw-mini-btn.locked {
+      background: #b5e61d;
+      color: #17111f;
+      border-color: #17111f;
+    }
+
+    .sw-mini-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .swatch-hit {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swatch-copy-hint {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border: 2px solid currentColor;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      pointer-events: none;
+    }
+
+    .swatch-hit:hover .swatch-copy-hint,
+    .swatch-hit:focus-visible .swatch-copy-hint {
+      opacity: 0.92;
+      transform: translateY(0);
+    }
+
+    .swatch-bottom-badge {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
+    .wcag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border: 2px solid currentColor;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .wcag-pill.good {
+      background: rgba(0, 0, 0, 0.14);
+    }
+
+    .wcag-pill.warn {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    /* Swatch Dock */
+    .swatch-dock {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+    }
+
+    .hex-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .color-picker-wrap {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0 var(--shadow);
+      flex-shrink: 0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .color-picker-wrap input[type="color"] {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .hex-input {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      padding: 6px 7px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .rgb-line {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px;
+      background: var(--surface-2);
+      border: 2px solid transparent;
+    }
+
+    .rgb-line:hover {
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .select-indicator {
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .swatch-card.selected .select-indicator {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Shade Ramp Panel */
+    .ramp-panel {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ramp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .ramp-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 3px solid var(--border);
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    @media (max-width: 520px) {
+      .ramp-strip {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .ramp-stop {
+      border: none;
+      border-right: 2px solid var(--border);
+      height: 58px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      transition: transform 0.08s ease;
+    }
+
+    .ramp-stop:last-child {
+      border-right: none;
+    }
+
+    .ramp-stop:hover {
+      filter: brightness(1.06);
+    }
+
+    .ramp-stop .stop-label {
+      font-size: 9px;
+      opacity: 0.85;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 480px) {
+      .ramp-stop {
+        font-size: 9px;
+        height: 52px;
+        padding: 3px;
+      }
+    }
+
+    /* Quick footer hint bar */
+    .quick-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 4px 2px;
+    }
+
+    .quick-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Drawer (Saved Palettes) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 100vw);
+      background: var(--surface);
+      border-left: 4px solid var(--border);
+      box-shadow: -6px 0 0 var(--shadow);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.16s ease-out;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 12px 14px;
+      border-bottom: 3px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+    }
+
+    .drawer-save-form {
+      padding: 12px 14px;
+      border-bottom: 3px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .drawer-save-form .px-input {
+      flex: 1;
+    }
+
+    .drawer-list {
+      padding: 12px 14px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saved-item {
+      background: var(--bg);
+      border: 3px solid var(--border);
+      box-shadow: 3px 3px 0 var(--shadow);
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .saved-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .saved-name {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .starter-badge {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 4px;
+      background: var(--accent-3);
+      color: #101822;
+      border: 2px solid var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .mini-strip {
+      display: flex;
+      height: 26px;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .mini-strip span {
+      flex: 1;
+    }
+
+    .saved-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .saved-actions-right {
+      display: flex;
+      gap: 5px;
+    }
+
+    .rename-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .rename-row .px-input {
+      flex: 1;
+      padding: 5px 7px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(620px, 100%);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 4px solid var(--border);
+      box-shadow: 6px 6px 0 var(--shadow);
+    }
+
+    .modal-head {
+      padding: 12px 14px;
+      border-bottom: 3px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-preview {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      border: 3px solid var(--border);
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--accent);
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 240px;
+    }
+
+    html[data-theme="light"] .code-preview {
+      color: #2c1e38;
+    }
+
+    .export-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 3px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 2px solid var(--shadow);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .step-card h4 {
+      margin: 0 0 3px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      background: var(--toast-bg);
+      color: var(--toast-ink);
+      border: 3px solid var(--shadow);
+      box-shadow: 4px 4px 0 var(--shadow);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: toastPop 0.16s ease-out;
+    }
+
+    @keyframes toastPop {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="px-box topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="px-icon lg" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="7" y="1" width="2" height="3"/>
+            <rect x="7" y="12" width="2" height="3"/>
+            <rect x="1" y="7" width="3" height="2"/>
+            <rect x="12" y="7" width="3" height="2"/>
+            <rect x="5" y="5" width="6" height="6" fill="#ff5fa2"/>
+            <rect x="6" y="6" width="4" height="4" fill="currentColor"/>
+            <rect x="7" y="7" width="2" height="2" fill="#17111f"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Pixie Palette</h1>
+          <div class="brand-sub">8-bit colour lab · zero-dependency</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="px-btn" id="btnToggleRgb" type="button" title="Toggle RGB values">RGB: OFF</button>
+        <button class="px-btn" id="btnToggleTheme" type="button" title="Toggle day / night mode">
+          <span id="themeIcon"></span>
+          <span id="themeLabel">DAY</span>
+        </button>
+        <button class="px-btn" id="btnOpenSaved" type="button" title="Open saved palettes drawer">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="3" y="2" width="10" height="2"/>
+            <rect x="3" y="4" width="2" height="10"/>
+            <rect x="11" y="4" width="2" height="10"/>
+            <rect x="5" y="10" width="2" height="2"/>
+            <rect x="9" y="10" width="2" height="2"/>
+            <rect x="7" y="8" width="2" height="2"/>
+          </svg>
+          <span>SAVED</span>
+          <span class="badge-count" id="savedCountBadge">5</span>
+        </button>
+        <button class="px-btn pink" id="btnOpenExport" type="button" title="Export CSS, JSON, Tailwind, or PNG">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="7" y="2" width="2" height="7"/>
+            <rect x="5" y="7" width="6" height="2"/>
+            <rect x="6" y="9" width="4" height="1"/>
+            <rect x="7" y="10" width="2" height="1"/>
+            <rect x="2" y="12" width="12" height="2"/>
+          </svg>
+          <span>EXPORT</span>
+        </button>
+        <button class="px-btn" id="btnOpenGuide" type="button" title="How to use Pixie Palette">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="5" y="2" width="6" height="2"/>
+            <rect x="3" y="4" width="2" height="2"/>
+            <rect x="11" y="4" width="2" height="3"/>
+            <rect x="9" y="7" width="2" height="2"/>
+            <rect x="7" y="8" width="2" height="2"/>
+            <rect x="7" y="12" width="2" height="2"/>
+          </svg>
+          <span>HELP</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Generator Controls -->
+    <section class="px-box generator-bar" aria-label="Palette generator controls">
+      <div class="mood-group" id="moodGroup" role="group" aria-label="Harmony and mood presets"></div>
+
+      <div class="gen-controls">
+        <span class="swatch-counter" id="swatchCounter">5 / 8</span>
+        <button class="px-btn sm" id="btnAddSwatch" type="button" title="Add swatch (max 8)">+ ADD</button>
+        <button class="px-btn sm" id="btnQuickPng" type="button" title="Download palette card as PNG">PNG</button>
+        <button class="px-btn primary" id="btnRandomise" type="button" title="Randomise unlocked swatches (Space)">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="2" y="2" width="12" height="12"/>
+            <rect x="4" y="4" width="2" height="2" fill="var(--accent)"/>
+            <rect x="10" y="4" width="2" height="2" fill="var(--accent)"/>
+            <rect x="7" y="7" width="2" height="2" fill="var(--accent)"/>
+            <rect x="4" y="10" width="2" height="2" fill="var(--accent)"/>
+            <rect x="10" y="10" width="2" height="2" fill="var(--accent)"/>
+          </svg>
+          <span>RANDOMISE</span>
+          <span class="kbd-hint">SPACE</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Palette Swatch Strip -->
+    <main class="palette-stage" id="paletteStage" aria-label="Active colour palette"></main>
+
+    <!-- Shade Ramp for Selected Swatch -->
+    <section class="px-box ramp-panel" aria-label="Shade ramp">
+      <div class="ramp-header">
+        <h2 class="section-title">
+          <svg class="px-icon" style="color: var(--accent-2);" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="6" y="1" width="4" height="2"/>
+            <rect x="7" y="3" width="2" height="2"/>
+            <rect x="5" y="5" width="6" height="2"/>
+            <rect x="3" y="7" width="10" height="5"/>
+            <rect x="4" y="12" width="8" height="2"/>
+            <rect x="5" y="8" width="2" height="2" fill="#fff"/>
+          </svg>
+          <span>SHADE RAMP</span>
+        </h2>
+        <span class="section-meta" id="rampMeta">Selected swatch 01 · click any stop to copy</span>
+      </div>
+      <div class="ramp-strip" id="rampStrip"></div>
+    </section>
+
+    <!-- Footer Tip Line -->
+    <footer class="quick-footer">
+      <div class="quick-footer-left">
+        <span id="paletteNameBadge">Active: Midnight Plum &amp; Moss</span>
+        <span>·</span>
+        <span>Click any swatch to copy HEX · Lock colours to keep them on Spacebar</span>
+      </div>
+      <span><a style="color:inherit" href="https://sajgrav.github.io/scientific-portfolio/index.html#labs">← simulation labs</a></span>
+    </footer>
+  </div>
+
+  <!-- Saved Palettes Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="savedDrawer" aria-label="Saved palettes drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="section-title">
+        <svg class="px-icon" style="color: var(--accent);" viewBox="0 0 16 16" fill="currentColor">
+          <rect x="2" y="4" width="3" height="3"/>
+          <rect x="5" y="3" width="2" height="2"/>
+          <rect x="9" y="3" width="2" height="2"/>
+          <rect x="11" y="4" width="3" height="3"/>
+          <rect x="2" y="7" width="12" height="2"/>
+          <rect x="4" y="9" width="8" height="2"/>
+          <rect x="6" y="11" width="4" height="2"/>
+          <rect x="7" y="13" width="2" height="1"/>
+        </svg>
+        <span>SAVED PALETTES</span>
+      </h2>
+      <button class="px-btn sm" id="btnCloseSaved" type="button" aria-label="Close saved drawer">✕ CLOSE</button>
+    </div>
+
+    <form class="drawer-save-form" id="saveForm">
+      <input class="px-input" id="saveNameInput" type="text" maxlength="36" placeholder="Name this palette..." aria-label="Palette name">
+      <button class="px-btn primary" type="submit">SAVE</button>
+    </form>
+
+    <div class="drawer-list" id="savedList"></div>
+  </aside>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="exportModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="section-title" id="exportModalTitle">
+          <svg class="px-icon" style="color: var(--accent-2);" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="2" y="2" width="12" height="12"/>
+            <rect x="4" y="4" width="8" height="4" fill="#17111f"/>
+            <rect x="5" y="10" width="6" height="2" fill="#17111f"/>
+          </svg>
+          <span>EXPORT PALETTE</span>
+        </h2>
+        <button class="px-btn sm" id="btnCloseExport" type="button" aria-label="Close export modal">✕ CLOSE</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-row" id="exportTabs">
+          <button class="px-btn sm active" data-export="css" type="button">CSS VARS</button>
+          <button class="px-btn sm" data-export="json" type="button">JSON</button>
+          <button class="px-btn sm" data-export="hex" type="button">HEX LIST</button>
+          <button class="px-btn sm" data-export="tailwind" type="button">TAILWIND</button>
+        </div>
+
+        <pre class="code-preview" id="exportCodePreview"></pre>
+
+        <div class="export-footer">
+          <button class="px-btn pink" id="btnDownloadPng" type="button">
+            <svg class="px-icon" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="7" y="2" width="2" height="7"/>
+              <rect x="5" y="7" width="6" height="2"/>
+              <rect x="2" y="12" width="12" height="2"/>
+            </svg>
+            <span>DOWNLOAD PNG CARD</span>
+          </button>
+          <button class="px-btn primary" id="btnCopyExport" type="button">COPY SNIPPET</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick guide -->
+  <div class="modal-backdrop" id="guideModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="section-title" id="guideModalTitle">
+          <svg class="px-icon" style="color: var(--accent);" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="3" y="2" width="10" height="2"/>
+            <rect x="2" y="4" width="12" height="8"/>
+            <rect x="4" y="6" width="2" height="2" fill="#17111f"/>
+            <rect x="10" y="6" width="2" height="2" fill="#17111f"/>
+            <rect x="5" y="10" width="6" height="1" fill="#17111f"/>
+            <rect x="4" y="12" width="8" height="2"/>
+          </svg>
+          <span>QUICK GUIDE</span>
+        </h2>
+        <button class="px-btn sm" id="btnCloseGuide" type="button" aria-label="Close guide modal">✕ CLOSE</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Pick a colour</h4><p>Use a colour chip or enter a three- or six-digit hex code. Select a swatch to see its tints and shades.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Build a palette</h4><p>Choose a mood and randomise. Lock colours you want to keep. The contrast badge compares each swatch with the suggested text colour.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Save or export</h4><p>Save a named palette in this browser or export a PNG card, CSS, JSON, hex list or Tailwind snippet. Export a copy before clearing your browser data.</p>
+          </div>
+        </div>
+        <div class="export-footer">
+          <span class="section-meta">Saved palettes stay inside your browser's local storage.</span>
+          <button class="px-btn primary" id="btnDoneGuide" type="button">GOT IT!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY_SAVED = 'pixie_palette_saved_v1';
+      const STORAGE_KEY_PREFS = 'pixie_palette_prefs_v1';
+
+      const PIXEL_ICONS = {
+        star: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="7" y="1" width="2" height="3"/><rect x="6" y="4" width="4" height="2"/><rect x="2" y="6" width="12" height="2"/><rect x="4" y="8" width="8" height="2"/><rect x="5" y="10" width="2" height="2"/><rect x="9" y="10" width="2" height="2"/><rect x="3" y="12" width="2" height="2"/><rect x="11" y="12" width="2" height="2"/></svg>',
+        heart: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="3" height="2"/><rect x="10" y="3" width="3" height="2"/><rect x="2" y="5" width="12" height="3"/><rect x="3" y="8" width="10" height="2"/><rect x="5" y="10" width="6" height="2"/><rect x="7" y="12" width="2" height="2"/></svg>',
+        sparkle: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="7" y="1" width="2" height="4"/><rect x="7" y="11" width="2" height="4"/><rect x="1" y="7" width="4" height="2"/><rect x="11" y="7" width="4" height="2"/><rect x="5" y="5" width="6" height="6"/></svg>',
+        flask: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="6" y="2" width="4" height="2"/><rect x="7" y="4" width="2" height="3"/><rect x="4" y="7" width="8" height="2"/><rect x="3" y="9" width="10" height="4"/><rect x="4" y="13" width="8" height="1"/></svg>',
+        flower: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="6" y="2" width="4" height="3"/><rect x="6" y="11" width="4" height="3"/><rect x="2" y="6" width="3" height="4"/><rect x="11" y="6" width="3" height="4"/><rect x="6" y="6" width="4" height="4" fill="#17111f"/></svg>',
+        smiley: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="2" width="8" height="2"/><rect x="2" y="4" width="2" height="8"/><rect x="12" y="4" width="2" height="8"/><rect x="4" y="12" width="8" height="2"/><rect x="5" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="10" width="4" height="1"/><rect x="10" y="9" width="1" height="1"/></svg>',
+        sun: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="7" y="1" width="2" height="2"/><rect x="7" y="13" width="2" height="2"/><rect x="1" y="7" width="2" height="2"/><rect x="13" y="7" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="11" y="3" width="2" height="2"/><rect x="3" y="11" width="2" height="2"/><rect x="11" y="11" width="2" height="2"/><rect x="5" y="5" width="6" height="6"/></svg>',
+        moon: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="6" y="2" width="5" height="2"/><rect x="4" y="4" width="3" height="2"/><rect x="3" y="6" width="3" height="4"/><rect x="4" y="10" width="3" height="2"/><rect x="6" y="12" width="6" height="2"/><rect x="10" y="10" width="3" height="2"/><rect x="7" y="4" width="2" height="6"/></svg>',
+        lock: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="5" y="2" width="6" height="2"/><rect x="4" y="4" width="2" height="3"/><rect x="10" y="4" width="2" height="3"/><rect x="3" y="7" width="10" height="7"/><rect x="7" y="10" width="2" height="2" fill="var(--shadow)"/></svg>',
+        unlock: '<svg class="px-icon sm" viewBox="0 0 16 16" fill="currentColor"><rect x="5" y="1" width="6" height="2"/><rect x="10" y="3" width="2" height="4"/><rect x="3" y="7" width="10" height="7"/><rect x="7" y="10" width="2" height="2" fill="var(--shadow)"/></svg>'
+      };
+
+      const SWATCH_DECOR_KEYS = ['star', 'heart', 'sparkle', 'flask', 'flower', 'smiley', 'star', 'heart'];
+
+      const MOODS = [
+        { id: 'surprise', label: 'Surprise Me' },
+        { id: 'pastel', label: 'Cute Pastel' },
+        { id: 'moody', label: 'Dark Moody' },
+        { id: 'retro', label: 'Retro 8-Bit' },
+        { id: 'analogous', label: 'Analogous' },
+        { id: 'complementary', label: 'Complementary' },
+        { id: 'triadic', label: 'Triadic' },
+        { id: 'mono', label: 'Mono' }
+      ];
+
+      const STARTER_PRESETS = [
+        {
+          id: 'starter-plum-moss',
+          name: 'Midnight Plum & Moss',
+          colors: ['#23192D', '#4A3859', '#617C9B', '#64835D', '#B5E61D'],
+          icon: 'flask',
+          starter: true
+        },
+        {
+          id: 'starter-pixel-pop',
+          name: 'Pixel Chartreuse Pop',
+          colors: ['#1E1429', '#B5E61D', '#FF5FA2', '#A87CA0', '#6E8CA8'],
+          icon: 'sparkle',
+          starter: true
+        },
+        {
+          id: 'starter-dusty-orchid',
+          name: 'Dusty Orchid Tea',
+          colors: ['#9B778F', '#BA8FB0', '#6E849C', '#718A68', '#F0E6EA'],
+          icon: 'flower',
+          starter: true
+        },
+        {
+          id: 'starter-pocket-green',
+          name: 'Pocket Console 94',
+          colors: ['#0F380F', '#306230', '#6B8F4E', '#9BBC0F', '#D4E89B'],
+          icon: 'smiley',
+          starter: true
+        },
+        {
+          id: 'starter-witch-shop',
+          name: 'Cozy Potion Shop',
+          colors: ['#1A1324', '#3D2B52', '#E85298', '#8FE06C', '#5B7FB3'],
+          icon: 'heart',
+          starter: true
+        }
+      ];
+
+      // State
+      let state = {
+        swatches: STARTER_PRESETS[0].colors.map((hex, i) => ({
+          id: 'sw-' + (Date.now() + i),
+          hex,
+          locked: false
+        })),
+        selectedIndex: 0,
+        activeName: STARTER_PRESETS[0].name,
+        mood: 'moody',
+        theme: 'dark',
+        showRgb: false,
+        exportFormat: 'css',
+        savedPalettes: [],
+        editingRenameId: null,
+        pendingDeleteId: null
+      };
+
+      // DOM helpers
+      const $ = (id) => document.getElementById(id);
+
+      // Safe localStorage
+      function loadStorage(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      // Colour math
+      function clamp(n, min, max) {
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function normalizeHex(input) {
+        if (!input) return null;
+        let h = String(input).trim().replace(/^#/, '');
+        if (/^[0-9a-fA-F]{3}$/.test(h)) {
+          h = h.split('').map((c) => c + c).join('');
+        }
+        if (/^[0-9a-fA-F]{6}$/.test(h)) {
+          return '#' + h.toUpperCase();
+        }
+        return null;
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return {
+          r: (num >> 16) & 255,
+          g: (num >> 8) & 255,
+          b: num & 255
+        };
+      }
+
+      function rgbToHex(r, g, b) {
+        const toHex = (v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0');
+        return ('#' + toHex(r) + toHex(g) + toHex(b)).toUpperCase();
+      }
+
+      function hslToHex(h, s, l) {
+        const hh = ((h % 360) + 360) % 360;
+        const ss = clamp(s, 0, 100) / 100;
+        const ll = clamp(l, 0, 100) / 100;
+        const c = (1 - Math.abs(2 * ll - 1)) * ss;
+        const x = c * (1 - Math.abs(((hh / 60) % 2) - 1));
+        const m = ll - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (hh < 60) { r = c; g = x; }
+        else if (hh < 120) { r = x; g = c; }
+        else if (hh < 180) { g = c; b = x; }
+        else if (hh < 240) { g = x; b = c; }
+        else if (hh < 300) { r = x; b = c; }
+        else { r = c; b = x; }
+        return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
+      }
+
+      function hexToHsl(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const rn = r / 255, gn = g / 255, bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
+            case gn: h = (bn - rn) / d + 2; break;
+            default: h = (rn - gn) / d + 4; break;
+          }
+          h *= 60;
+        }
+        return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+      }
+
+      function relLuminance(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const ch = [r, g, b].map((v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+      }
+
+      function contrastRatio(hexA, hexB) {
+        const l1 = relLuminance(hexA);
+        const l2 = relLuminance(hexB);
+        const lighter = Math.max(l1, l2);
+        const darker = Math.min(l1, l2);
+        return (lighter + 0.05) / (darker + 0.05);
+      }
+
+      function getBestInkInfo(hex) {
+        const darkInk = '#17111F';
+        const lightInk = '#FFFFFF';
+        const crDark = contrastRatio(hex, darkInk);
+        const crLight = contrastRatio(hex, lightInk);
+        const useDark = crDark >= crLight;
+        const ratio = useDark ? crDark : crLight;
+        let grade = 'LOW';
+        if (ratio >= 7) grade = 'AAA';
+        else if (ratio >= 4.5) grade = 'AA';
+        return {
+          ink: useDark ? darkInk : lightInk,
+          inkLabel: useDark ? 'DARK INK' : 'LIGHT INK',
+          isLightInk: !useDark,
+          ratio: ratio.toFixed(1),
+          grade
+        };
+      }
+
+      function generateShadeRamp(hex) {
+        const { h, s, l } = hexToHsl(hex);
+        const up=Math.min(20,(100-l)/2),down=Math.min(20,l/2);
+        const stops=['TINT 2','TINT 1','BASE','SHADE 1','SHADE 2'].map((label,i)=>({
+          label,l:l+(2-i)*(i<2?up:down),s:s===0?0:clamp(s+[ -10,-4,0,4,10 ][i],0,100)
+        }));
+        return stops.map((st, idx) => ({
+          hex: idx === 2 ? hex : hslToHex(h, st.s, st.l),
+          label: st.label
+        }));
+      }
+
+      // Smart Generators
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function randInt(min, max) {
+        return Math.floor(rand(min, max + 1));
+      }
+
+      function generatePaletteColors(count, mood) {
+        const actualMood = mood === 'surprise'
+          ? ['pastel', 'moody', 'retro', 'analogous', 'complementary', 'triadic', 'mono'][randInt(0, 6)]
+          : mood;
+
+        const baseHue = rand(0, 360);
+        const out = [];
+
+        if (actualMood === 'pastel') {
+          const step = rand(28, 62);
+          for (let i = 0; i < count; i++) {
+            out.push(hslToHex(baseHue + i * step + rand(-8, 8), rand(45, 76), rand(76, 88)));
+          }
+        } else if (actualMood === 'moody') {
+          const anchors = [275, 295, 212, 118, 328, 76, 250, 145];
+          const shift = rand(-18, 18);
+          for (let i = 0; i < count; i++) {
+            const h = anchors[i % anchors.length] + shift + rand(-10, 10);
+            const isPop = (i === count - 1) || (i === 2 && Math.random() > 0.5);
+            const s = isPop ? rand(48, 82) : rand(20, 44);
+            const l = isPop ? rand(50, 68) : (i === 0 ? rand(13, 22) : rand(26, 48));
+            out.push(hslToHex(h, s, l));
+          }
+        } else if (actualMood === 'retro') {
+          const retroPool = [
+            '#1D122C', '#3A1D52', '#7E378C', '#FF5FA2', '#FF9F1C',
+            '#FFE66D', '#B5E61D', '#2EC4B6', '#4A7BC7', '#6E9A5C',
+            '#C86FA0', '#F4F1DE', '#0F380F', '#306230', '#9BBC0F',
+            '#E63946', '#7209B7', '#4CC9F0'
+          ];
+          const shuffled = retroPool.slice().sort(() => Math.random() - 0.5);
+          for (let i = 0; i < count; i++) {
+            out.push(shuffled[i % shuffled.length]);
+          }
+        } else if (actualMood === 'analogous') {
+          const spread = rand(18, 34);
+          const startL = rand(24, 38);
+          const endL = rand(66, 80);
+          for (let i = 0; i < count; i++) {
+            const t = count === 1 ? 0.5 : i / (count - 1);
+            out.push(hslToHex(baseHue + (i - Math.floor(count / 2)) * spread, rand(42, 76), startL + (endL - startL) * t + rand(-5, 5)));
+          }
+        } else if (actualMood === 'complementary') {
+          for (let i = 0; i < count; i++) {
+            const useComp = i >= Math.ceil(count / 2);
+            const h = baseHue + (useComp ? 180 : 0) + rand(-14, 14);
+            const l = useComp ? rand(44, 72) : rand(22, 62);
+            out.push(hslToHex(h, rand(46, 82), l));
+          }
+        } else if (actualMood === 'triadic') {
+          const tri = [baseHue, baseHue + 120, baseHue + 240];
+          for (let i = 0; i < count; i++) {
+            const h = tri[i % 3] + rand(-12, 12);
+            const l = rand(26, 76);
+            out.push(hslToHex(h, rand(45, 82), l));
+          }
+        } else {
+          // Mono
+          const baseSat = rand(28, 72);
+          for (let i = 0; i < count; i++) {
+            const t = count === 1 ? 0.5 : i / (count - 1);
+            out.push(hslToHex(baseHue + rand(-4, 4), clamp(baseSat + rand(-8, 8), 16, 86), 16 + t * 70));
+          }
+        }
+
+        return out;
+      }
+
+      // Clipboard helper with fallback
+      function copyText(text, label) {
+        const finish = () => showToast(label || ('COPIED ' + text));
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+        } else {
+          fallbackCopy(text, finish);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (_err) {
+          // Ignore copy errors in restricted contexts
+        }
+        document.body.removeChild(ta);
+        if(copied) cb(); else showToast('COPY BLOCKED · SELECT TEXT MANUALLY');
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const wrap = $('toastWrap');
+        wrap.innerHTML = '';
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = PIXEL_ICONS.sparkle + '<span>' + escapeHtml(message) + '</span>';
+        wrap.appendChild(el);
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          wrap.innerHTML = '';
+        }, 1600);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Exports
+      function buildExportSnippet(format) {
+        const colors = state.swatches.map((s) => s.hex);
+        const slug = (state.activeName || 'pixie-palette')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'pixie-palette';
+
+        if (format === 'css') {
+          const lines = colors.map((hex, i) => `  --color-${i + 1}: ${hex};`).join('\n');
+          return `/* ${slug} */\n:root {\n${lines}\n}`;
+        }
+        if (format === 'json') {
+          return JSON.stringify({
+            name: state.activeName || 'Pixie Palette',
+            slug,
+            colors
+          }, null, 2);
+        }
+        if (format === 'hex') {
+          return colors.join('\n');
+        }
+        // Tailwind config snippet
+        const entries = colors.map((hex, i) => `        ${(i + 1) * 100}: '${hex}',`).join('\n');
+        return `// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n        '${slug}': {\n${entries}\n        },\n      },\n    },\n  },\n};`;
+      }
+
+      function downloadPalettePng() {
+        const width = 1200;
+        const height = 680;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const isLight = state.theme === 'light';
+        const bg = isLight ? '#F4ECEF' : '#17111F';
+        const frame = isLight ? '#FFFDFB' : '#231A30';
+        const border = isLight ? '#483556' : '#5A4673';
+        const text = isLight ? '#251A2E' : '#F3ECF9';
+        const muted = isLight ? '#665275' : '#B7A5C8';
+        const accent = '#B5E61D';
+        const pink = '#FF5FA2';
+        const shadow = isLight ? '#483556' : '#0B0710';
+
+        // Background + pixel dots
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = isLight ? 'rgba(72,53,86,0.10)' : 'rgba(190,155,210,0.10)';
+        for (let y = 12; y < height; y += 24) {
+          for (let x = 12; x < width; x += 24) {
+            ctx.fillRect(x, y, 4, 4);
+          }
+        }
+
+        // Main pixel card frame shadow
+        ctx.fillStyle = shadow;
+        ctx.fillRect(58, 58, width - 96, height - 96);
+
+        // Main card frame
+        ctx.fillStyle = frame;
+        ctx.fillRect(46, 46, width - 96, height - 96);
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = border;
+        ctx.strokeRect(46, 46, width - 96, height - 96);
+
+        // Cute pixel star emblem
+        ctx.fillStyle = accent;
+        ctx.fillRect(92, 82, 8, 12);
+        ctx.fillRect(92, 118, 8, 12);
+        ctx.fillRect(72, 102, 12, 8);
+        ctx.fillRect(108, 102, 12, 8);
+        ctx.fillStyle = pink;
+        ctx.fillRect(84, 94, 24, 24);
+        ctx.fillStyle = accent;
+        ctx.fillRect(90, 100, 12, 12);
+
+        // Title
+        ctx.fillStyle = text;
+        ctx.font = 'bold 34px "Courier New", monospace';
+        ctx.fillText((state.activeName || 'PIXIE PALETTE').toUpperCase(), 138, 110);
+
+        ctx.fillStyle = muted;
+        ctx.font = 'bold 16px "Courier New", monospace';
+        ctx.fillText('PIXIE PALETTE  ·  8-BIT COLOUR LAB  ·  ' + state.swatches.length + ' SWATCHES', 138, 138);
+
+        // Swatches
+        const padX = 78;
+        const gap = 14;
+        const count = state.swatches.length;
+        const innerW = width - padX * 2;
+        const swW = Math.floor((innerW - gap * (count - 1)) / count);
+        const swY = 178;
+        const swH = 382;
+
+        state.swatches.forEach((sw, i) => {
+          const x = padX + i * (swW + gap);
+          const inkInfo = getBestInkInfo(sw.hex);
+          const rgb = hexToRgb(sw.hex);
+
+          // Swatch shadow
+          ctx.fillStyle = shadow;
+          ctx.fillRect(x + 6, swY + 6, swW, swH);
+
+          // Swatch fill
+          ctx.fillStyle = sw.hex;
+          ctx.fillRect(x, swY, swW, swH - 96);
+
+          // Dock fill
+          ctx.fillStyle = bg;
+          ctx.fillRect(x, swY + swH - 96, swW, 96);
+
+          // Borders
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = border;
+          ctx.strokeRect(x, swY, swW, swH);
+          ctx.beginPath();
+          ctx.moveTo(x, swY + swH - 96);
+          ctx.lineTo(x + swW, swY + swH - 96);
+          ctx.stroke();
+
+          // Index & contrast badge on swatch
+          ctx.fillStyle = inkInfo.ink;
+          ctx.font = 'bold 15px "Courier New", monospace';
+          ctx.fillText(String(i + 1).padStart(2, '0'), x + 12, swY + 26);
+
+          ctx.font = 'bold 13px "Courier New", monospace';
+          ctx.fillText(inkInfo.ratio + ':1 ' + inkInfo.grade, x + 12, swY + swH - 110);
+
+          // HEX & RGB text
+          ctx.fillStyle = text;
+          ctx.font = 'bold ' + (count >= 7 ? '18' : '22') + 'px "Courier New", monospace';
+          ctx.fillText(sw.hex, x + 12, swY + swH - 60);
+
+          ctx.fillStyle = muted;
+          ctx.font = 'bold ' + (count >= 7 ? '11' : '13') + 'px "Courier New", monospace';
+          ctx.fillText(`rgb(${rgb.r},${rgb.g},${rgb.b})`, x + 12, swY + swH - 30);
+        });
+
+        // Bottom cute footer bar
+        ctx.fillStyle = muted;
+        ctx.font = 'bold 14px "Courier New", monospace';
+        const stamp = new Date().toISOString().slice(0, 10);
+        ctx.fillText('MADE WITH PIXIE PALETTE  ·  ' + stamp, 78, 606);
+
+        // Mini pixel hearts on right
+        const hx = width - 122;
+        ctx.fillStyle = pink;
+        ctx.fillRect(hx, 594, 8, 8);
+        ctx.fillRect(hx + 16, 594, 8, 8);
+        ctx.fillRect(hx - 4, 598, 32, 8);
+        ctx.fillRect(hx, 606, 24, 6);
+        ctx.fillRect(hx + 6, 612, 12, 6);
+
+        const slug = (state.activeName || 'pixie-palette')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'pixie-palette';
+
+        try {
+          const link = document.createElement('a');
+          link.download = slug + '-palette.png';
+          link.href = canvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('PNG CARD SAVED!');
+        } catch (_err) {
+          showToast('PNG READY FAILED');
+        }
+      }
+
+      // Render functions
+      function renderTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        $('themeIcon').innerHTML = state.theme === 'dark' ? PIXEL_ICONS.sun : PIXEL_ICONS.moon;
+        $('themeLabel').textContent = state.theme === 'dark' ? 'DAY' : 'NIGHT';
+      }
+
+      function renderMoods() {
+        const group = $('moodGroup');
+        group.innerHTML = '';
+        MOODS.forEach((m) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mood-pill' + (state.mood === m.id ? ' active' : '');
+          btn.textContent = m.label;
+          btn.addEventListener('click', () => {
+            state.mood = m.id;
+            savePrefs();
+            renderMoods();
+            randomisePalette();
+          });
+          group.appendChild(btn);
+        });
+      }
+
+      function renderPalette() {
+        const stage = $('paletteStage');
+        const count = state.swatches.length;
+        stage.style.setProperty('--swatch-count', String(count));
+        $('swatchCounter').textContent = count + ' / 8';
+        $('btnAddSwatch').disabled = count >= 8;
+        $('paletteNameBadge').textContent = 'Active: ' + (state.activeName || 'Untitled Palette');
+        $('btnToggleRgb').textContent = 'RGB: ' + (state.showRgb ? 'ON' : 'OFF');
+        $('btnToggleRgb').classList.toggle('active', state.showRgb);
+
+        if (state.selectedIndex >= count) state.selectedIndex = count - 1;
+        if (state.selectedIndex < 0) state.selectedIndex = 0;
+
+        stage.innerHTML = '';
+
+        state.swatches.forEach((sw, idx) => {
+          const ink = getBestInkInfo(sw.hex);
+          const rgb = hexToRgb(sw.hex);
+          const isSelected = idx === state.selectedIndex;
+          const decorIcon = PIXEL_ICONS[SWATCH_DECOR_KEYS[idx % SWATCH_DECOR_KEYS.length]];
+
+          const card = document.createElement('article');
+          card.className = 'swatch-card' + (isSelected ? ' selected' : '');
+          card.dataset.index = String(idx);
+
+          const area = document.createElement('div');
+          area.className = 'swatch-color-area';
+          area.style.backgroundColor = sw.hex;
+          area.style.color = ink.ink;
+
+          // Full-area copy button
+          const hitBtn = document.createElement('button');
+          hitBtn.type = 'button';
+          hitBtn.className = 'swatch-hit';
+          hitBtn.setAttribute('aria-label', `Copy ${sw.hex} from swatch ${idx + 1}`);
+          hitBtn.style.color = ink.ink;
+          hitBtn.innerHTML = `<span class="swatch-copy-hint">COPY ${sw.hex}</span>`;
+          hitBtn.addEventListener('click', () => {
+            state.selectedIndex = idx;
+            copyText(sw.hex, 'COPIED ' + sw.hex + '!');
+            renderPalette();
+            renderRamp();
+          });
+
+          // Top bar
+          const top = document.createElement('div');
+          top.className = 'swatch-top';
+
+          const tag = document.createElement('span');
+          tag.className = 'swatch-tag' + (ink.isLightInk ? '' : ' light-ink');
+          tag.innerHTML = `${decorIcon}<span>${String(idx + 1).padStart(2, '0')}</span>`;
+
+          const actions = document.createElement('div');
+          actions.className = 'swatch-actions';
+
+          const leftBtn = document.createElement('button');
+          leftBtn.type = 'button';
+          leftBtn.className = 'sw-mini-btn';
+          leftBtn.textContent = '◀';
+          leftBtn.title = 'Move left';
+          leftBtn.disabled = idx === 0;
+          leftBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            moveSwatch(idx, -1);
+          });
+
+          const rightBtn = document.createElement('button');
+          rightBtn.type = 'button';
+          rightBtn.className = 'sw-mini-btn';
+          rightBtn.textContent = '▶';
+          rightBtn.title = 'Move right';
+          rightBtn.disabled = idx === count - 1;
+          rightBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            moveSwatch(idx, 1);
+          });
+
+          const lockBtn = document.createElement('button');
+          lockBtn.type = 'button';
+          lockBtn.className = 'sw-mini-btn' + (sw.locked ? ' locked' : '');
+          lockBtn.innerHTML = sw.locked ? PIXEL_ICONS.lock : PIXEL_ICONS.unlock;
+          lockBtn.title = sw.locked ? 'Unlock swatch' : 'Lock swatch';
+          lockBtn.setAttribute('aria-label', sw.locked ? `Unlock swatch ${idx + 1}` : `Lock swatch ${idx + 1}`);
+          lockBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sw.locked = !sw.locked;
+            showToast(sw.locked ? 'LOCKED ' + sw.hex : 'UNLOCKED ' + sw.hex);
+            renderPalette();
+          });
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'sw-mini-btn';
+          removeBtn.textContent = '✕';
+          removeBtn.title = 'Remove swatch (min 3)';
+          removeBtn.disabled = count <= 3;
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeSwatch(idx);
+          });
+
+          actions.appendChild(leftBtn);
+          actions.appendChild(rightBtn);
+          actions.appendChild(lockBtn);
+          actions.appendChild(removeBtn);
+
+          top.appendChild(tag);
+          top.appendChild(actions);
+
+          // Bottom WCAG contrast badge
+          const bottom = document.createElement('div');
+          bottom.className = 'swatch-bottom-badge';
+          bottom.innerHTML = `
+            <span class="wcag-pill ${ink.grade === 'LOW' ? 'warn' : 'good'}">${ink.ratio}:1 ${ink.grade}</span>
+            <span>${ink.inkLabel}</span>
+          `;
+
+          area.appendChild(hitBtn);
+          area.appendChild(top);
+          area.appendChild(bottom);
+
+          // Bottom dock
+          const dock = document.createElement('div');
+          dock.className = 'swatch-dock';
+
+          const hexRow = document.createElement('div');
+          hexRow.className = 'hex-row';
+
+          const pickerWrap = document.createElement('label');
+          pickerWrap.className = 'color-picker-wrap';
+          pickerWrap.style.backgroundColor = sw.hex;
+          pickerWrap.title = 'Pick colour live';
+
+          const colorInput = document.createElement('input');
+          colorInput.type = 'color';
+          colorInput.value = sw.hex;
+          colorInput.setAttribute('aria-label', `Color picker for swatch ${idx + 1}`);
+          colorInput.addEventListener('input', (e) => {
+            const val = e.target.value.toUpperCase();
+            sw.hex = val;
+            state.selectedIndex = idx;
+            state.activeName = 'Custom Palette';
+            area.style.backgroundColor = val;
+            pickerWrap.style.backgroundColor = val;
+            hexInput.value = val;
+            const liveInk = getBestInkInfo(val);
+            area.style.color = liveInk.ink;
+            hitBtn.style.color = liveInk.ink;
+            hitBtn.setAttribute('aria-label', 'Copy ' + val + ' from swatch ' + (idx+1));
+            hitBtn.innerHTML = `<span class="swatch-copy-hint">COPY ${val}</span>`;
+            bottom.innerHTML = `
+              <span class="wcag-pill ${liveInk.grade === 'LOW' ? 'warn' : 'good'}">${liveInk.ratio}:1 ${liveInk.grade}</span>
+              <span>${liveInk.inkLabel}</span>
+            `;
+            if (state.showRgb) {
+              const liveRgb = hexToRgb(val);
+              const rgbText = `rgb(${liveRgb.r}, ${liveRgb.g}, ${liveRgb.b})`;
+              rgbLine.firstChild.textContent = rgbText;
+            }
+            $('paletteNameBadge').textContent = 'Active: Custom Palette';
+            renderRamp();
+          });
+
+          pickerWrap.appendChild(colorInput);
+
+          const hexInput = document.createElement('input');
+          hexInput.type = 'text';
+          hexInput.className = 'hex-input';
+          hexInput.value = sw.hex;
+          hexInput.maxLength = 7;
+          hexInput.setAttribute('aria-label', `Hex code for swatch ${idx + 1}`);
+          hexInput.addEventListener('focus', () => {
+            state.selectedIndex = idx;
+            renderRamp();
+          });
+          hexInput.addEventListener('change', () => {
+            const parsed = normalizeHex(hexInput.value);
+            if (parsed) {
+              sw.hex = parsed;
+              state.activeName = 'Custom Palette';
+              renderPalette();
+              renderRamp();
+            } else {
+              hexInput.value = sw.hex;
+              showToast('INVALID HEX');
+            }
+          });
+
+          hexRow.appendChild(pickerWrap);
+          hexRow.appendChild(hexInput);
+
+          const rgbText = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+          const rgbLine = document.createElement('button');
+          rgbLine.type = 'button';
+          rgbLine.className = 'rgb-line';
+          rgbLine.style.display = state.showRgb ? 'flex' : 'none';
+          rgbLine.innerHTML = `<span>${rgbText}</span><span>COPY</span>`;
+          rgbLine.addEventListener('click', () => copyText(rgbLine.firstChild.textContent, 'COPIED RGB!'));
+
+          const selIndicator = document.createElement('div');
+          selIndicator.className = 'select-indicator';
+          selIndicator.innerHTML = `<span>${isSelected ? '★ RAMP ACTIVE' : 'PEEK RAMP'}</span><span>${sw.locked ? 'LOCKED' : ''}</span>`;
+          selIndicator.addEventListener('click', () => {
+            state.selectedIndex = idx;
+            renderPalette();
+            renderRamp();
+          });
+
+          dock.appendChild(hexRow);
+          dock.appendChild(rgbLine);
+          dock.appendChild(selIndicator);
+
+          card.appendChild(area);
+          card.appendChild(dock);
+          stage.appendChild(card);
+        });
+      }
+
+      function renderRamp() {
+        document.querySelectorAll('.swatch-card').forEach((card,i)=>{
+          card.classList.toggle('selected',i===state.selectedIndex);
+          card.querySelector('.select-indicator span').textContent=i===state.selectedIndex?'★ RAMP ACTIVE':'PEEK RAMP';
+        });
+        const sw = state.swatches[state.selectedIndex] || state.swatches[0];
+        if (!sw) return;
+        $('rampMeta').textContent = `Swatch ${String(state.selectedIndex + 1).padStart(2, '0')} (${sw.hex}) · click any stop to copy`;
+
+        const strip = $('rampStrip');
+        strip.innerHTML = '';
+        const stops = generateShadeRamp(sw.hex);
+
+        stops.forEach((st) => {
+          const ink = getBestInkInfo(st.hex);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ramp-stop';
+          btn.style.backgroundColor = st.hex;
+          btn.style.color = ink.ink;
+          btn.innerHTML = `<span>${st.hex}</span><span class="stop-label">${st.label}</span>`;
+          btn.addEventListener('click', () => copyText(st.hex, 'COPIED ' + st.hex + '!'));
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderSavedDrawer() {
+        $('savedCountBadge').textContent = String(state.savedPalettes.length);
+        const list = $('savedList');
+        list.innerHTML = '';
+
+        if (state.savedPalettes.length === 0) {
+          list.innerHTML = '<div class="section-meta">No saved palettes yet. Name your current palette above!</div>';
+          return;
+        }
+
+        state.savedPalettes.forEach((pal) => {
+          const item = document.createElement('div');
+          item.className = 'saved-item';
+
+          const top = document.createElement('div');
+          top.className = 'saved-item-top';
+
+          if (state.editingRenameId === pal.id) {
+            const renameRow = document.createElement('div');
+            renameRow.className = 'rename-row';
+            renameRow.style.width = '100%';
+
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'px-input';
+            inp.maxLength = 36;
+            inp.value = pal.name;
+
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.className = 'px-btn sm primary';
+            saveBtn.textContent = 'OK';
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'px-btn sm';
+            cancelBtn.textContent = '✕';
+
+            const commit = () => {
+              const cleaned = inp.value.trim();
+              if (cleaned) {
+                pal.name = cleaned;
+                if(persistSaved()) showToast('RENAMED!');
+              }
+              state.editingRenameId = null;
+              renderSavedDrawer();
+            };
+
+            saveBtn.addEventListener('click', commit);
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') commit();
+              if (e.key === 'Escape') {
+                state.editingRenameId = null;
+                renderSavedDrawer();
+              }
+            });
+            cancelBtn.addEventListener('click', () => {
+              state.editingRenameId = null;
+              renderSavedDrawer();
+            });
+
+            renameRow.appendChild(inp);
+            renameRow.appendChild(saveBtn);
+            renameRow.appendChild(cancelBtn);
+            top.appendChild(renameRow);
+            setTimeout(() => inp.focus(), 20);
+          } else {
+            const iconKey = pal.icon && PIXEL_ICONS[pal.icon] ? pal.icon : 'star';
+            const nameWrap = document.createElement('div');
+            nameWrap.className = 'saved-name-wrap';
+            nameWrap.innerHTML = PIXEL_ICONS[iconKey] + `<span class="saved-name" title="${escapeHtml(pal.name)}">${escapeHtml(pal.name)}</span>` + (pal.starter ? '<span class="starter-badge">STARTER</span>' : '');
+            top.appendChild(nameWrap);
+          }
+
+          const strip = document.createElement('div');
+          strip.className = 'mini-strip';
+          strip.title = 'Load palette';
+          pal.colors.forEach((hex) => {
+            const seg = document.createElement('span');
+            seg.style.backgroundColor = hex;
+            strip.appendChild(seg);
+          });
+          strip.addEventListener('click', () => loadPalette(pal));
+
+          const actions = document.createElement('div');
+          actions.className = 'saved-actions';
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'px-btn sm primary';
+          loadBtn.textContent = 'LOAD';
+          loadBtn.addEventListener('click', () => loadPalette(pal));
+
+          const right = document.createElement('div');
+          right.className = 'saved-actions-right';
+
+          const renameBtn = document.createElement('button');
+          renameBtn.type = 'button';
+          renameBtn.className = 'px-btn sm';
+          renameBtn.textContent = 'RENAME';
+          renameBtn.addEventListener('click', () => {
+            state.editingRenameId = pal.id;
+            state.pendingDeleteId = null;
+            renderSavedDrawer();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-btn sm' + (state.pendingDeleteId === pal.id ? ' danger' : '');
+          delBtn.textContent = state.pendingDeleteId === pal.id ? 'SURE?' : 'DEL';
+          delBtn.addEventListener('click', () => {
+            if (state.pendingDeleteId === pal.id) {
+              state.savedPalettes = state.savedPalettes.filter((p) => p.id !== pal.id);
+              state.pendingDeleteId = null;
+              if(persistSaved()) showToast('DELETED PALETTE');
+              renderSavedDrawer();
+            } else {
+              state.pendingDeleteId = pal.id;
+              renderSavedDrawer();
+              setTimeout(() => {
+                if (state.pendingDeleteId === pal.id) {
+                  state.pendingDeleteId = null;
+                  renderSavedDrawer();
+                }
+              }, 3000);
+            }
+          });
+
+          right.appendChild(renameBtn);
+          right.appendChild(delBtn);
+
+          actions.appendChild(loadBtn);
+          actions.appendChild(right);
+
+          item.appendChild(top);
+          item.appendChild(strip);
+          item.appendChild(actions);
+          list.appendChild(item);
+        });
+      }
+
+      function renderExportModal() {
+        const tabs = $('exportTabs').querySelectorAll('button[data-export]');
+        tabs.forEach((b) => {
+          b.classList.toggle('active', b.dataset.export === state.exportFormat);
+        });
+        $('exportCodePreview').textContent = buildExportSnippet(state.exportFormat);
+      }
+
+      // Mutations
+      function randomisePalette() {
+        const allLocked = state.swatches.every((s) => s.locked);
+        if (allLocked) {
+          showToast('ALL LOCKED!');
+          return;
+        }
+        const fresh = generatePaletteColors(state.swatches.length, state.mood);
+        state.swatches.forEach((sw, i) => {
+          if (!sw.locked) {
+            sw.hex = fresh[i];
+          }
+        });
+        const label = (MOODS.find((m) => m.id === state.mood) || MOODS[0]).label;
+        state.activeName = label + ' Mix';
+        renderPalette();
+        renderRamp();
+      }
+
+      function addSwatch() {
+        if (state.swatches.length >= 8) return;
+        const last = state.swatches[state.swatches.length - 1];
+        const { h, s, l } = hexToHsl(last.hex);
+        const nextHex = hslToHex(h + rand(22, 50), clamp(s + rand(-8, 12), 24, 86), clamp(l + rand(-14, 18), 18, 84));
+        state.activeName = 'Custom Palette';
+        state.swatches.push({
+          id: 'sw-' + Date.now() + '-' + Math.random().toString(16).slice(2, 6),
+          hex: nextHex,
+          locked: false
+        });
+        state.selectedIndex = state.swatches.length - 1;
+        renderPalette();
+        renderRamp();
+        showToast('ADDED SWATCH ' + state.swatches.length);
+      }
+
+      function removeSwatch(idx) {
+        if (state.swatches.length <= 3) return;
+        state.activeName = 'Custom Palette';
+        state.swatches.splice(idx, 1);
+        if(idx < state.selectedIndex) state.selectedIndex--;
+        if (state.selectedIndex >= state.swatches.length) {
+          state.selectedIndex = state.swatches.length - 1;
+        }
+        renderPalette();
+        renderRamp();
+        showToast('REMOVED SWATCH');
+      }
+
+      function moveSwatch(idx, delta) {
+        const target = idx + delta;
+        if (target < 0 || target >= state.swatches.length) return;
+        state.activeName = 'Custom Palette';
+        const temp = state.swatches[idx];
+        state.swatches[idx] = state.swatches[target];
+        state.swatches[target] = temp;
+        if (state.selectedIndex === idx) state.selectedIndex = target;
+        else if (state.selectedIndex === target) state.selectedIndex = idx;
+        renderPalette();
+        renderRamp();
+      }
+
+      function loadPalette(pal) {
+        state.swatches = pal.colors.slice(0, 8).map((hex, i) => ({
+          id: 'sw-' + Date.now() + '-' + i,
+          hex: normalizeHex(hex) || '#5B7FB3',
+          locked: false
+        }));
+        while (state.swatches.length < 3) {
+          state.swatches.push({ id: 'sw-pad-' + state.swatches.length, hex: '#B5E61D', locked: false });
+        }
+        state.selectedIndex = 0;
+        state.activeName = pal.name;
+        closeDrawer();
+        renderPalette();
+        renderRamp();
+        showToast('LOADED ' + pal.name.toUpperCase());
+      }
+
+      function persistSaved() {
+        const ok = saveStorage(STORAGE_KEY_SAVED, state.savedPalettes);
+        if(!ok) showToast('CHANGES ONLY IN THIS TAB · STORAGE UNAVAILABLE');
+        return ok;
+      }
+
+      function savePrefs() {
+        saveStorage(STORAGE_KEY_PREFS, {
+          theme: state.theme,
+          showRgb: state.showRgb,
+          mood: state.mood
+        });
+      }
+
+      // Drawer & modal open/close
+      function openDrawer() {
+        $('drawerBackdrop').classList.add('open');
+        $('savedDrawer').classList.add('open');
+        $('savedDrawer').setAttribute('aria-hidden', 'false');
+        renderSavedDrawer();
+      }
+
+      function closeDrawer() {
+        $('drawerBackdrop').classList.remove('open');
+        $('savedDrawer').classList.remove('open');
+        $('savedDrawer').setAttribute('aria-hidden', 'true');
+        state.editingRenameId = null;
+        state.pendingDeleteId = null;
+      }
+
+      function openExportModal() {
+        renderExportModal();
+        $('exportModalBackdrop').classList.add('open');
+      }
+
+      function closeExportModal() {
+        $('exportModalBackdrop').classList.remove('open');
+      }
+
+      function openGuideModal() {
+        $('guideModalBackdrop').classList.add('open');
+      }
+
+      function closeGuideModal() {
+        $('guideModalBackdrop').classList.remove('open');
+      }
+
+      // Wire events
+      $('btnToggleTheme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        savePrefs();
+        renderTheme();
+      });
+
+      $('btnToggleRgb').addEventListener('click', () => {
+        state.showRgb = !state.showRgb;
+        savePrefs();
+        renderPalette();
+      });
+
+      $('btnRandomise').addEventListener('click', randomisePalette);
+      $('btnAddSwatch').addEventListener('click', addSwatch);
+      $('btnQuickPng').addEventListener('click', downloadPalettePng);
+
+      $('btnOpenSaved').addEventListener('click', openDrawer);
+      $('btnCloseSaved').addEventListener('click', closeDrawer);
+      $('drawerBackdrop').addEventListener('click', closeDrawer);
+
+      $('saveForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = $('saveNameInput');
+        const name = inp.value.trim() || ('Pixel Mix #' + (state.savedPalettes.length + 1));
+        const icons = ['star', 'heart', 'sparkle', 'flask', 'flower', 'smiley'];
+        const newPal = {
+          id: 'user-' + Date.now(),
+          name,
+          colors: state.swatches.map((s) => s.hex),
+          icon: icons[randInt(0, icons.length - 1)],
+          starter: false
+        };
+        state.savedPalettes.unshift(newPal);
+        state.activeName = name;
+        inp.value = '';
+        if(persistSaved()) showToast('SAVED!');
+        renderSavedDrawer();
+        renderPalette();
+      });
+
+      $('btnOpenExport').addEventListener('click', openExportModal);
+      $('btnCloseExport').addEventListener('click', closeExportModal);
+      $('exportModalBackdrop').addEventListener('click', (e) => {
+        if (e.target === $('exportModalBackdrop')) closeExportModal();
+      });
+
+      $('exportTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-export]');
+        if (!btn) return;
+        state.exportFormat = btn.dataset.export;
+        renderExportModal();
+      });
+
+      $('btnCopyExport').addEventListener('click', () => {
+        copyText(buildExportSnippet(state.exportFormat), 'COPIED ' + state.exportFormat.toUpperCase() + '!');
+      });
+
+      $('btnDownloadPng').addEventListener('click', downloadPalettePng);
+
+      $('btnOpenGuide').addEventListener('click', openGuideModal);
+      $('btnCloseGuide').addEventListener('click', closeGuideModal);
+      $('btnDoneGuide').addEventListener('click', closeGuideModal);
+      $('guideModalBackdrop').addEventListener('click', (e) => {
+        if (e.target === $('guideModalBackdrop')) closeGuideModal();
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+        const anyModalOpen =
+          $('exportModalBackdrop').classList.contains('open') ||
+          $('guideModalBackdrop').classList.contains('open') ||
+          $('savedDrawer').classList.contains('open');
+
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeExportModal();
+          closeGuideModal();
+          return;
+        }
+
+        if (e.code === 'Space' && !isTyping && !anyModalOpen) {
+          // Allow Space to activate buttons only if a non-randomise button isn't focused
+          if (tag === 'BUTTON' && document.activeElement.id !== 'btnRandomise') return;
+          e.preventDefault();
+          randomisePalette();
+        }
+      });
+
+      // Boot
+      function init() {
+        const prefs = loadStorage(STORAGE_KEY_PREFS, null);
+        if (prefs) {
+          if (prefs.theme === 'light' || prefs.theme === 'dark') state.theme = prefs.theme;
+          if (typeof prefs.showRgb === 'boolean') state.showRgb = prefs.showRgb;
+          if (MOODS.some((m) => m.id === prefs.mood)) state.mood = prefs.mood;
+        }
+
+        const saved = loadStorage(STORAGE_KEY_SAVED, null);
+        if (Array.isArray(saved)) {
+          state.savedPalettes = saved.filter(p=>p && typeof p.id==='string' && typeof p.name==='string' && Array.isArray(p.colors) && p.colors.length>=3 && p.colors.length<=8 && p.colors.every(c=>typeof c==='string' && /^#[0-9a-f]{6}$/i.test(c)));
+        } else {
+          state.savedPalettes = STARTER_PRESETS.map((p) => ({
+            ...p,
+            colors: p.colors.slice()
+          }));
+          persistSaved();
+        }
+
+        renderTheme();
+        renderMoods();
+        renderPalette();
+        renderRamp();
+        renderSavedDrawer();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

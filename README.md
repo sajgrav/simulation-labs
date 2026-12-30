@@ -6,7 +6,7 @@ unzip the folder and open a project's HTML file in your browser.
 
 ## table of contents
 
-[biochemistry](#biochemistry) · [notebook](#notebook) · [audio players](#audioplayers)
+[biochemistry](#biochemistry) · [miscies](#miscies) · [audio players](#audioplayers)
 
 ## biochemistry
 
@@ -15,9 +15,10 @@ unzip the folder and open a project's HTML file in your browser.
 
 [open the live 3D actin replay](https://sajgrav.github.io/scientific-portfolio/labs/cell-polarity.html) and switch on 3D.
 
-## notebook
+## miscies
 
-- [notebook](miscies/notebooks/notes-index.html) — save notes and links locally in your browser
+- [cute notepad](miscies/notebooks/notes-index.html) — save notes and links locally in your browser
+- [pixie palette](miscies/pixie-palette/index.html) — pick colours and export palettes
 
 ## audioplayers
 
