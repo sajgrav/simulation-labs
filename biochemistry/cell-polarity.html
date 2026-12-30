@@ -33,13 +33,6 @@ main{grid-template-columns:minmax(270px,33%) 1fr;gap:12px}
 #key span{min-width:0;overflow-wrap:anywhere}#equations,td,th{overflow-wrap:anywhere}
 #key{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
 @media(max-width:720px){#key{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) auto}.bar span{overflow-wrap:anywhere}header small{white-space:nowrap}}
-#dna{border-top:1px solid #68445b;margin-top:20px;padding-top:15px}
-#dna h2{margin:4px 0}#dna p{font-size:14px;margin:8px 0}
-#dna button{padding:7px 10px;font-size:13px}
-#dna .assays{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-#dna .bar{margin:10px 0}#dna .bar i{height:7px}
-#dna .bar span{overflow-wrap:anywhere}
-#dna #finding{color:#d8ec86}#hek{scroll-margin-top:14px}
 </style>
 <header><h1>CELL POLARITY LAB</h1><small><a href="https://sajgrav.github.io/scientific-portfolio/index.html#labs">← Labs</a></small></header>
 <nav aria-label="Topics"><button id="cell">Cell</button><button id="results">Results</button><button id="sources">References</button><label class="toggle" id="toggle"><input type="checkbox" role="switch" id="compare">Show control cell</label></nav>
@@ -53,42 +46,21 @@ main{grid-template-columns:minmax(270px,33%) 1fr;gap:12px}
 <p id="hint"></p>
 <figcaption class="key" id="key"></figcaption></figure></main>
 <section hidden id="report"><h2>Metabolic flux & polarity</h2><p id="inputs"></p>
-<table id="data"></table><p>Each × value compares a rate with the fixed control at zero radiation, 1 g, 5.5 mM glucose and 50% antioxidant capacity. ROS and polarity are scores from 0 to 1. These model outputs are illustrative.</p>
-<details><summary>Equations & assumptions</summary><div id="equations"></div></details>
-<div id="dna">
-<small>HEK293 · PUBLISHED COMPARISON</small>
-<h2>DNA damage</h2>
-<p>Both groups received the same X-ray dose within each experiment. These measurements stay fixed when you adjust the cell sliders.</p>
-<div class="assays" role="group" aria-label="DNA damage assay">
-<button id="comet" aria-pressed="true">Comet · 10 Gy</button>
-<button id="foci" aria-pressed="false">γ-H2AX · 1 Gy</button>
-</div>
-<div aria-live="polite">
-<p id="assayName"></p>
-<div id="dnaBars"></div>
-<p id="finding"></p>
-</div>
-<a href="https://doi.org/10.1038/ncomms12808" target="_blank" rel="noopener">Hashimoto et al. (2016) · Figs. 4a and 5a ↗</a>
-</div></section>
+<table id="data"></table><p>1× is the fixed control rate for each pathway. ROS and polarity are illustrative scores from 0 to 1.</p>
+<details><summary>Equations & assumptions</summary><div id="equations"></div></details></section>
 <section hidden id="refs"><div id="refpanel"><small>CALIBRATION REFERENCE · HUMAN SKIN FIBROBLASTS</small><h2>AG1522 · 6 Gy X-rays</h2>
-<p>Dihydroethidium (DHE) fluorescence relative to unirradiated cells. This is an indirect oxidative signal. The Cell view uses the timing of this curve. The reference data stay fixed when you change the cell settings.</p>
+<p>Dihydroethidium (DHE) fluorescence relative to unirradiated cells. This is an indirect oxidative signal. Cell settings do not change these published measurements.</p>
 <small><span style="color:#ffadd2">● Published mean ± SEM</span> &nbsp; <span style="color:#d5e876">━ Fitted time course</span></small>
 <svg id="curve" role="img" viewBox="0 0 560 246"></svg>
 <label for="refTime">Time after irradiation</label><input type="range" id="refTime" min="1" max="11" step="1" value="4">
 <div id="read" aria-live="polite"></div><div id="stats"></div>
 <small>Errors are in multiples of the control signal. They describe agreement with the fitting data only.</small>
-<details><summary>Measurements and fit method</summary><table id="points"></table><p>SEM is the standard error of the mean. A dash indicates missing SEM. The day 11 SEM was reported as 0.0 at the precision shown.</p><p id="fitInfo"></p><p>MAE is mean absolute error. RMSE is root mean square error. Both use the seven means above. No independent validation dataset was used.</p></details></div>
-<h2 id="hek">HEK293 · DNA damage and reflectin</h2>
-<a href="https://doi.org/10.1038/ncomms12808" target="_blank" rel="noopener">Hashimoto et al. (2016) · Dsup and X-ray damage ↗</a>
-<p>Nature Communications 7, 12808. Figure 4a reports the fraction of DNA in the comet tail after 10 Gy. Figure 5a counts γ-H2AX foci per nucleus one hour after 1 Gy. Both compare human HEK293 cells expressing the tardigrade protein Dsup with irradiated, untransfected HEK293 cells. Neither assay measures the fraction of cells damaged. The two doses cannot be combined into a dose-response curve.</p>
-<a href="https://doi.org/10.1038/s41467-020-16151-6" target="_blank" rel="noopener">Chatterjee et al. (2020) · Cephalopod-inspired optical engineering of human cells ↗</a>
-<p>Nature Communications. Reflectin A1 changed the optical properties of HEK293 cells, including light scattering. This study did not establish protection against X-rays. The DNA damage data above concern Dsup alone.</p>
-<p>The HEK293 study controls are separate from the generic model control and the AG1522 fibroblast time course.</p>
-<h2>Evidence behind the model</h2>
+<details><summary>Measurements and fit method</summary><table id="points"></table><p>SEM is the standard error of the mean. A dash indicates missing SEM. The day 11 SEM was reported as 0.0 at the precision shown.</p><p id="fitInfo"></p><p>MAE is mean absolute error. RMSE is root mean square error. Both use the seven means above. No independent validation dataset was used.</p><p id="sensitivity"></p></details></div>
+<details><summary>Evidence behind the model</summary>
 <p><b style="font-size:15px">Fitted</b> The shape of the oxidative response over time for this one dose and cell line.</p>
 <p><b style="font-size:15px">Calculated</b> ATP and NADPH yields under the assumptions in Results. <a href="https://pubmed.ncbi.nlm.nih.gov/28270511/">How ATP rates are measured experimentally ↗</a></p>
 <p><b style="font-size:15px">Hypothetical</b> The radiation index, ROS score, redistribution of glucose and changes to polarity. Neither the dose response nor these downstream effects have been calibrated.</p>
-<p>The studies used different cell types. This teaching model combines their concepts. Its numerical weights and gravity response are assumptions and have no fitted dose scale.</p>
+<p>Only the timing of the radiation response comes from the fitted curve. The glucose half-saturation value (2 mM), pathway fractions, feedback strengths and polarity weights are teaching assumptions. Results lists the equations and yields.</p>
 <a href="https://academic.oup.com/view-large/80972635">Radiation · human skin fibroblasts, Table 1 ↗</a>
 <p>Source of the seven measurements above. <a href="https://academic.oup.com/jrr/article/56/1/67/2580727">Full paper ↗</a>. The ROS score here is an illustration, in arbitrary units.</p>
 <a href="https://academic.oup.com/neuro-oncology/article/25/11/1989/7190326">Glucose routing · glioblastoma cells, Fig. 3 ↗</a>
@@ -98,8 +70,13 @@ main{grid-template-columns:minmax(270px,33%) 1fr;gap:12px}
 <a href="https://www.nature.com/articles/s41598-017-00119-6">Gravity · oxidative burst in rat macrophages aboard the ISS ↗</a><p>Macrophages adapted within seconds. The day slider describes the radiation response only. These observations cannot calibrate polarity.</p>
 <a href="https://pubmed.ncbi.nlm.nih.gov/23548630/">Altered gravity · endothelial cells in parabolic flight ↗</a>
 <p>The gravity term explores a possible effect on organisation. The symmetric penalty around 1 g is a modelling choice.</p>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2150589/">Cell polarity · Nobes & Hall, Fig. 5 ↗</a><p>Golgi orientation is a marker of polarity in migrating fibroblasts. Here the arrow length represents a hypothetical score.</p></section>
-<footer id="foot">Teaching model · Relative responses only · No calibrated dose predictions</footer>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2150589/">Cell polarity · Nobes & Hall, Fig. 5 ↗</a><p>Golgi orientation is a marker of polarity in migrating fibroblasts. Here the arrow length represents a hypothetical score.</p></details>
+<details><summary>Related research</summary>
+<p>These HEK293 studies provide background only. Neither supplies model parameters or control values.</p>
+<p><a href="https://doi.org/10.1038/ncomms12808" target="_blank" rel="noopener">Hashimoto et al. (2016) · Dsup and X-ray exposure ↗</a></p>
+<p><a href="https://doi.org/10.1038/s41467-020-16151-6" target="_blank" rel="noopener">Chatterjee et al. (2020) · Reflectin and the optical properties of human cells ↗</a></p>
+</details></section>
+<footer id="foot">An exploratory, semi-empirical model of cellular stress and polarity. Experimental observations inform selected relationships, while hypothetical parameters support qualitative exploration.</footer>
 <script>
 const $=id=>document.getElementById(id);
 const icons={
@@ -126,7 +103,7 @@ const copy=$('diagram').outerHTML.replaceAll('grid','grid2').replace('id="diagra
 $('copy').innerHTML=copy;
 const spec=[
  ['Radiation',0,100,1,25,'Index · 0–100',''],
- ['Gravity',0,2,.05,1,'Effective acceleration',' g'],
+ ['Gravity',0,2,.05,1,'Illustrative effect on polarity',' g'],
  ['Glucose',0,15,.5,5.5,'Available in medium',' mM'],
  ['Antioxidants',0,100,1,50,'Defence capacity','%']
 ];
@@ -149,6 +126,8 @@ function fitCurve(rows){
  return best;
 }
 const fit=fitCurve(measured);
+const omitDay=d=>fitCurve(measured.filter(row=>row[0]!==d)).k.toFixed(3);
+$('sensitivity').textContent='Sensitivity check · The fitted decay rate is '+fit.k.toFixed(3)+' per day. Leaving out day 10 gives '+omitDay(10)+' per day. Leaving out day 11 gives '+omitDay(11)+' per day. The estimate depends on the last two observations, so the curve is best used to explore the overall trend.';
 const predicted=t=>1+fit.a*shape(t,fit.k);
 const mae=measured.reduce((s,[t,y])=>s+Math.abs(predicted(t)-y),0)/measured.length;
 const rmse=Math.sqrt(fit.sse/measured.length);
@@ -220,8 +199,9 @@ function draw(){
  $('scene').innerHTML=picture(x,params);$('live').innerHTML=bars(x);
  $('diagram').setAttribute('aria-label','Test cell, ROS '+fmt(x.ros)+', polarity '+fmt(x.pol));
  $('hint').textContent=(params[0]===0?'No radiation · Time has no effect. ':day===1?'Day 1 · Assumed baseline. ':day===4?'Day 4 · Peak modelled response. ':day<4?'Rising modelled response. ':'Declining modelled response. ')+(on?'Fixed control · No radiation, 1 g, 5.5 mM glucose, 50% antioxidant capacity.':'Move a slider to see how the same cell responds. See References for the fibroblast curve.');
+ if(params[1]!==1)$('hint').textContent='Gravity changes polarity only. Equal shifts above and below 1 g have the same assumed effect.'+(on?' The control stays at 1 g.':'');
  $('inputs').textContent='Day '+day+' · '+params.map((v,i)=>spec[i][0]+' '+v+spec[i][6]).join('  ·  ');
- const names={gly:'Glycolysis',ppp:'Oxidative PPP',nad:'NADPH from PPP',ox:'Oxidative phosphorylation',atp:'Net ATP equivalents',ros:'ROS score',pol:'Polarity score'};
+ const names={gly:'Glycolysis',ppp:'Oxidative PPP',nad:'PPP-derived NADPH',ox:'ATP from oxidative phosphorylation',atp:'Net ATP equivalents',ros:'ROS score',pol:'Polarity score'};
  $('data').innerHTML='<tr><th>Readout</th><th>Cell</th>'+(on?'<th>Control</th>':'')+'</tr>'+Object.keys(names).map(k=>{
  const val=a=>['ros','pol'].includes(k)?fmt(a[k]):fmt(ratio(a,k))+'×';
  return '<tr><td>'+names[k]+'</td><td>'+val(x)+'</td>'+(on?'<td>'+val(base)+'</td>':'')+'</tr>'
@@ -238,6 +218,9 @@ $('model').textContent='Reactive oxygen species (ROS) and polarity are scores. A
 $('scene2').innerHTML=picture(base,baseline);$('standard').innerHTML=bars(base);$('other').setAttribute('aria-label','Fixed reference cell');
 $('key').innerHTML=['rays','ros','arrow','g6p','nadph','fibre','mito','golgi','nucleus','grav','membrane'].map(k=>'<span><svg viewBox="-19 -12 38 24" aria-hidden="true">'+icons[k][1]+'</svg>'+icons[k][0]+'</span>').join('');
 $('equations').textContent=`
+Inputs
+g is acceleration in multiples of standard gravity. Time t is in days. The ROS and polarity scores, substrate supply and pathway rates use relative units. The control uses zero radiation, 1 g, 5.5 mM glucose and 50% antioxidant capacity.
+
 Glucose supply U = [glucose] / ([glucose] + 2 mM), scaled to 1 at 5.5 mM.
 Radiation r and antioxidant capacity A are divided by 100.
 
@@ -248,10 +231,10 @@ Clearance C = 0.25 + A(0.6 + 1.2N)
 ROS score R = S / (S + C)
 
 Oxidative PPP B = U(0.10 + 0.35R)
-NADPH rate N = 2B
+PPP-derived NADPH rate N = 2B
 Glycolysis G = U − B
 
-NADPH supports antioxidant clearance. The model solves this feedback at steady state. A larger fraction can enter the PPP even when total glucose is low.
+NADPH and PPP show identical fold changes because N = 2B. NADPH supports antioxidant clearance. The model solves this feedback at steady state. A larger fraction can enter the PPP even when total glucose is low.
 
 Fully oxidised glucose F = 0.8G(1 − 0.65R)
 Oxidative ATP = 28F
@@ -260,20 +243,7 @@ Polarity = T/(T+4) × (1−0.6R) × (1−0.35|g−1|)
 
 One pass only. Pentoses leave the pathway. The example assumes two net ATP per glycolytic glucose, two GTP and 28 oxidative ATP per fully oxidised glucose, and one ATP spent for each glucose routed to the PPP. Other fuels, ATP consumption by the rest of the cell and adaptation over time are omitted.
 
-Gravity changes the organisation score only. Here g is the selected acceleration in multiples of Earth gravity. The arrow and fibres illustrate this score. Symbol counts are schematic. These equations describe a hypothesis, not a fitted response for a real cell.`;
-// Independent published endpoints. Never infer DNA damage from the model's ROS score.
-function showAssay(foci){
- $('comet').setAttribute('aria-pressed',!foci);
- $('foci').setAttribute('aria-pressed',foci);
- $('assayName').textContent=foci?'γ-H2AX foci per nucleus at 1 hour · control normalised to 1.00×':'Alkaline comet assay · percentage of DNA in the tail';
- const groups=foci?[[100,'1.00×'],[60,'≈0.60×']]:[[33,'33%'],[16,'16%']];
- $('dnaBars').innerHTML=groups.map(([width,amount],i)=>
- '<div class="bar"><span>'+(i?'Dsup-expressing':'Untransfected control')+'</span><output>'+amount+'</output><i aria-hidden="true"><em style="width:'+width+'%;background:'+(i?'#d5e876':'#ff8dc3')+'"></em></i></div>').join('');
- $('finding').textContent=foci?'About 40% fewer foci with Dsup. The bars show relative counts, not absolute counts.':'The Dsup group had 17 percentage points less tail DNA than the control group.';
-}
-$('comet').onclick=()=>showAssay(false);
-$('foci').onclick=()=>showAssay(true);
-showAssay(false);
+Gravity affects only the polarity score. The model assumes equal penalties for equal departures from 1 g, so 0 g and 2 g each reduce this score by 35%. This symmetry and its magnitude are untested assumptions. The arrow and fibres illustrate this score. Symbol counts are schematic. These equations describe a hypothesis, not a fitted response for a real cell.`;
 function tab(i){
  ['cell','results','sources'].forEach((k,j)=>$(k).setAttribute('aria-pressed',i===j));
  document.querySelector('main').hidden=i!==0;$('report').hidden=i!==1;$('refs').hidden=i!==2;$('toggle').hidden=i===2;
