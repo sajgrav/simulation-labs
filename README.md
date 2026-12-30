@@ -13,7 +13,7 @@ Download the [project ZIP](https://github.com/sajgrav/simulation-labs/archive/re
 ## Biochemistry
 
 - [Lab Bench](biochemistry/lab-bench/index.html) — practise calculations and work through a virtual lab practical.
-- [Cell Polarity Lab](biochemistry/cell-polarity.html) — adjust environmental conditions and watch the cell’s polarity and oxidative stress indicators change.
+- [Cell Polarity Lab](biochemistry/cell-polarity.html) — explore a coupled teaching model with a time slider, optional control and published fibroblast reference data.
 
 These models illustrate biological concepts. Their outputs are simulated.
 
