@@ -1,30 +1,28 @@
-# Simulation Labs
+# simulation labs
 
-Interactive biology models, creative coding and audio visualisers at [Simulation Labs](https://sajgrav.github.io/scientific-portfolio/).
+[open the labs](https://sajgrav.github.io/scientific-portfolio/) · [download ZIP](https://github.com/sajgrav/simulation-labs/archive/refs/heads/main.zip)
 
-## Table of contents
+unzip the folder and open a project's HTML file in your browser.
 
-1. [Biochemistry](#biochemistry)
-2. [Notebook](#notebook)
-3. [Audioplayers](#audioplayers)
+## table of contents
 
-Download the [project ZIP](https://github.com/sajgrav/simulation-labs/archive/refs/heads/main.zip), extract it and open any HTML file in your browser.
+[biochemistry](#biochemistry) · [notebook](#notebook) · [audio players](#audioplayers)
 
-## Biochemistry
+## biochemistry
 
-- [Lab Bench](biochemistry/lab-bench/index.html) — practise calculations and work through a virtual lab practical.
-- [Cell Polarity Lab](biochemistry/cell-polarity.html) — explore a coupled teaching model with a time slider, optional control and published fibroblast reference data.
+- [lab bench](biochemistry/lab-bench/index.html) — practise calculations in a virtual lab
+- [cell polarity lab](biochemistry/cell-polarity.html) — compare simulated cell responses with a control
 
-These models illustrate biological concepts. Their outputs are simulated.
+[open the live 3D actin replay](https://sajgrav.github.io/scientific-portfolio/labs/cell-polarity.html) and switch on 3D.
 
-## Notebook
+## notebook
 
-- [Notebooks](miscies/notebooks/notes-index.html) — organise notes and links in a browser-based scratchpad. Notes are stored locally in your browser.
+- [notebook](miscies/notebooks/notes-index.html) — save notes and links locally in your browser
 
-## Audioplayers
+## audioplayers
 
-- [Wavi β](audioplayers/wavi-beta/index.html) — explore waveforms and frequency bands.
-- [Fewier Viewer 3D](audioplayers/fewier-viewer-3d/index.html) — explore sound in three dimensions.
-- [Plasma Studio](audioplayers/v4-acid/acid-index.html) — turn audio into moving colour patterns.
+- [wavi β](audioplayers/wavi-beta/index.html) — explore waveforms and frequency bands
+- [fewier viewer 3D](audioplayers/fewier-viewer-3d/index.html) — view sound in three dimensions
+- [plasma studio](audioplayers/v4-acid/acid-index.html) — turn audio into moving colour patterns
 
-[Back to contents](#table-of-contents)
+[back to contents](#table-of-contents)
